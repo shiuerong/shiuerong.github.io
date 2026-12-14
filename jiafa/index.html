@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加法作業單產生器</title>
+<meta name="claude:search" content="一年級加法作業單產生器。老師設定和的範圍（例如和在 10 以內或和剛好是 10）、被加數與加數範圍、題數與呈現方式（純數字、手指圖、數字加紅點），即時預覽 A4 作業單並列印或存成 PDF。介面有大字、高對比、深色與注音切換。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Bpmf+Iansui&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#2b2420;--sub:#6b5d52;--line:#d9cfc0;--acc:#e0533d;--pri:#3d7a6a;--sel:#e7f2ec;--focus:#f5a623;--ui:"Huninn","jf-openhuninn",system-ui,sans-serif;--txt:"Iansui","LXGW WenKai TC",serif;font-size:20px}
+html.f2{font-size:24px}html.f3{font-size:29px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--txt)}
+*{box-sizing:border-box;min-width:0}
+button,select,input{font:inherit;font-family:var(--ui);color:inherit}
+:focus-visible{outline:5px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.ic{display:inline-flex;width:1.6em;height:1.6em;flex:none}.ic svg{width:100%;height:100%;overflow:visible}
+body.bpmf .zy,body.bpmf .zy *{font-family:"Bpmf Iansui",var(--txt)}
+html.dark{--bg:#56655c;--card:#fbf6ea;--ink:#2b2420;--sub:#5d5248;--line:#cbbfac}
+html.hc{--bg:#000;--card:#000;--ink:#fff;--sub:#fff;--line:#fff;--sel:#333;--pri:#ffe14d;--acc:#ffe14d}
+html.hc .ic svg{background:#fffdf8;border-radius:50%;padding:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--line);padding:.4rem .8rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-family:var(--ui)}
+.bar h1{margin:0 auto 0 0;font-size:1.35rem;display:flex;align-items:center;gap:.4rem}
+.tb{min-height:64px;min-width:64px;padding:.3rem .8rem;border:3px solid var(--line);border-radius:16px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:.35rem;cursor:pointer;font-size:.95rem}
+.tb[aria-pressed=true]{background:var(--sel);border-color:var(--pri);border-width:4px;font-weight:700}
+.fs{display:flex;gap:.3rem}.fs .tb{padding:.2rem .5rem}
+html.hc .tb,html.hc .box,html.hc .opt,html.hc .seg button,html.hc select{border-color:#fff;border-width:4px}
+</style>
+<header class="bar">
+  <h1><span class="ic" data-ic="plus" aria-hidden="true"></span><span class="zy">加法作業單產生器</span></h1>
+  <div class="fs" role="group" aria-label="字級">
+    <button class="tb" data-fs="1" style="font-size:.8rem" aria-label="字級小">A</button>
+    <button class="tb" data-fs="2" style="font-size:1rem" aria-label="字級中">A</button>
+    <button class="tb" data-fs="3" style="font-size:1.25rem" aria-label="字級大">A</button>
+  </div>
+  <button class="tb" id="bHc" aria-pressed="false"><span class="ic" data-ic="half" aria-hidden="true"></span>高對比</button>
+  <button class="tb" id="bDark" aria-pressed="false"><span class="ic" data-ic="leaf" aria-hidden="true"></span>深色</button>
+  <button class="tb" id="bZy" aria-pressed="false"><span class="ic" data-ic="bpmf" aria-hidden="true"></span>注音</button>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem;max-width:1500px;margin:auto}
+@media(min-width:1100px){.wrap{grid-template-columns:minmax(0,30rem) minmax(0,1fr)}.set{position:sticky;top:6rem;max-height:calc(100vh - 7rem);overflow:auto}}
+.set{display:flex;flex-direction:column;gap:1rem}
+.box{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:1rem}
+.box h2{margin:0 0 .6rem;font:700 1.1rem var(--ui);display:flex;align-items:center;gap:.4rem}
+.hot{border-color:var(--acc);border-width:5px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem}
+.seg button,.opt{min-height:64px;padding:.3rem .9rem;border:3px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.seg button[aria-pressed=true]{background:var(--sel);border:5px solid var(--pri);font-weight:700}
+.seg button[aria-pressed=true]::before{content:"";width:.9em;height:.9em;border-radius:50%;background:var(--pri);flex:none}
+.opt{width:100%;justify-content:space-between;font-family:var(--ui)}
+.opt input{width:1.6em;height:1.6em;accent-color:var(--pri);flex:none}
+.opts{display:grid;gap:.5rem}
+.num{display:flex;align-items:center;gap:.4rem}
+.num button{width:64px;height:64px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-size:1.6rem;font-weight:700;cursor:pointer}
+.num output{min-width:3.2rem;text-align:center;font:700 1.8rem var(--ui);color:var(--acc)}
+select{min-height:64px;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:0 .6rem;font-size:1.1rem}
+input[type=text]{width:100%;min-height:64px;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:0 .8rem;font-size:1.05rem;font-family:var(--txt);color:var(--ink)}
+.note{margin:.6rem 0 0;color:var(--sub);font-size:.9rem}
+.warn{color:#b3261e;font-weight:700}html.hc .warn{color:#ffe14d}
+.big{min-height:76px;width:100%;border:0;border-radius:20px;font:700 1.25rem var(--ui);display:flex;align-items:center;justify-content:center;gap:.6rem;cursor:pointer}
+.go{background:var(--pri);color:#fff}.pr{background:#3b2a25;color:#fff}
+html.hc .go,html.hc .pr{background:#000;color:#ffe14d;border:4px solid #fff}
+.big .ic svg{background:#fffdf8;border-radius:50%;padding:2px}
+.lab{font-family:var(--ui);color:var(--sub);font-size:.9rem;margin:.6rem 0 .3rem}
+</style>
+<main class="wrap">
+<section class="set" aria-label="設定">
+  <div class="box hot">
+    <h2><span class="ic" data-ic="target" aria-hidden="true"></span><span class="zy">和的範圍</span></h2>
+    <div class="seg" id="sumMode">
+      <button data-v="max" aria-pressed="true"><span class="zy">和最多到</span></button>
+      <button data-v="eq" aria-pressed="false"><span class="zy">和剛好是</span></button>
+    </div>
+    <div class="row" style="margin-top:.7rem">
+      <div class="num"><button id="nDn" aria-label="和減少">−</button><output id="nOut" aria-live="polite">10</output><button id="nUp" aria-label="和增加">＋</button></div>
+      <div class="seg" id="nQuick"><button data-v="5">5</button><button data-v="10">10</button><button data-v="18">18</button><button data-v="20">20</button></div>
+    </div>
+    <p class="note zy" id="pairInfo"></p>
+  </div>
+
+  <div class="box">
+    <h2><span class="ic" data-ic="pencil" aria-hidden="true"></span><span class="zy">題目範圍</span></h2>
+    <div class="lab zy">被加數</div>
+    <div class="row"><select id="aMin" aria-label="被加數最小"></select><span>～</span><select id="aMax" aria-label="被加數最大"></select></div>
+    <div class="lab zy">加數</div>
+    <div class="row"><select id="bMin" aria-label="加數最小"></select><span>～</span><select id="bMax" aria-label="加數最大"></select></div>
+    <p class="note zy">加數 6 以上，手指圖會畫兩隻手。</p>
+  </div>
+
+  <div class="box">
+    <h2><span class="ic" data-ic="eyes" aria-hidden="true"></span><span class="zy">題目樣子</span></h2>
+    <div class="opts">
+      <label class="opt"><span class="zy">純數字</span><input type="checkbox" id="sNum" checked></label>
+      <label class="opt"><span class="zy">手指圖</span><input type="checkbox" id="sHand" checked></label>
+      <label class="opt"><span class="zy">紅點點在數字上</span><input type="checkbox" id="sTouch" checked></label>
+      <label class="opt"><span class="zy">數字旁邊排紅點</span><input type="checkbox" id="sDot"></label>
+    </div>
+    <p class="note zy">紅點點在數字上：小紅點數一下，有圈的紅點數兩下。</p>
+    <p class="note zy" style="font-size:.8rem">點數法參考 TouchMath，數字與點由本工具自行繪製。</p>
+  </div>
+
+  <div class="box">
+    <h2><span class="ic" data-ic="picture" aria-hidden="true"></span><span class="zy">作業單</span></h2>
+    <div class="lab zy">標題</div>
+    <input type="text" id="title" value="加法練習單">
+    <div class="lab zy">題數</div>
+    <div class="row">
+      <div class="num"><button id="cDn" aria-label="題數減少">−</button><output id="cOut" aria-live="polite">16</output><button id="cUp" aria-label="題數增加">＋</button></div>
+      <div class="seg" id="cQuick"><button data-v="8">8</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="24">24</button></div>
+    </div>
+    <div class="lab zy">每排幾題</div>
+    <div class="seg" id="cols"><button data-v="2" aria-pressed="true">2 <span class="zy">題</span></button><button data-v="3" aria-pressed="false">3 <span class="zy">題</span></button></div>
+    <div class="opts" style="margin-top:.7rem">
+      <label class="opt"><span class="zy">題目不可相同</span><input type="checkbox" id="noRep" checked></label>
+      <label class="opt"><span class="zy">顯示答案（老師用）</span><input type="checkbox" id="showAns"></label>
+    </div>
+  </div>
+
+  <button class="big go" id="bNew"><span class="ic" data-ic="retry" aria-hidden="true"></span><span class="zy">換新題目</span></button>
+  <button class="big pr" id="bPrint"><span class="ic" data-ic="printer" aria-hidden="true"></span><span class="zy">列印／存成 PDF</span></button>
+  <p class="note zy" style="margin-top:0">按「列印」後，選「另存為 PDF」就能存成檔案。按了沒反應，請按 Ctrl＋P。</p>
+</section>
+
+<style>
+.pv{display:flex;flex-direction:column;gap:.6rem;align-items:center}
+.pvh{font:700 1rem var(--ui);align-self:stretch;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:.5rem .9rem}
+.pages{display:flex;flex-direction:column;gap:14px;align-items:center}
+.page{width:210mm;height:297mm;background:#fff;color:#222;padding:11mm 12mm 9mm;box-shadow:0 2px 10px #0003;display:flex;flex-direction:column;font-family:var(--txt);overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6mm solid #333;padding-bottom:2mm}
+.ph b{font-size:19pt;font-family:var(--txt)}
+.ph small{font-size:10pt;color:#555;font-family:var(--ui)}
+.nm{display:flex;gap:6mm;font-size:12pt;margin-top:3mm}
+.nm span{width:85mm;border-bottom:.3mm solid #555;padding-bottom:1mm}
+.grid{flex:1;display:grid;gap:4mm;margin-top:4mm;align-content:start}
+.q{border:.4mm solid #bbb;border-radius:3mm;padding:1.5mm 3mm 2mm;break-inside:avoid;position:relative}
+.qn{font-size:9pt;color:#777;font-family:var(--ui)}
+.ln{display:flex;align-items:center;justify-content:center;gap:2mm;height:11.5mm;font:700 21pt/1 var(--ui);color:#222}
+.ln+.ln{border-top:.3mm dashed #ccc}
+.ln .a{min-width:9mm;text-align:right}.ln .p{color:#444}
+.rep{display:inline-flex;align-items:center;justify-content:center;min-width:12mm;height:10.5mm}
+.rep svg{height:10.5mm;width:auto}
+.dg{display:inline-flex;align-items:center;gap:1mm}
+.dg svg{height:7mm;width:auto}
+.tch svg{height:11.2mm!important;width:auto}.c3 .tch svg{height:10mm!important}
+.ans{display:inline-flex;align-items:center;justify-content:center;min-width:16mm;color:#222}
+.ans i{font-style:normal;color:#e0533d;min-width:8mm;text-align:center}
+.c3 .ln{font-size:17pt;gap:1.2mm}.c3 .rep,.c3 .rep svg{height:9mm}.c3 .ans{min-width:12mm}
+.pf{display:flex;justify-content:space-between;font:9pt var(--ui);color:#777;margin-top:2mm}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff!important}
+ .bar,.set,.pvh{display:none!important}
+ .wrap{display:block;padding:0;max-width:none}
+ .pages{gap:0;zoom:1!important}
+ .page{box-shadow:none;break-after:page;margin:0}
+ .page:last-child{break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<section class="pv" aria-label="作業單預覽">
+  <div class="pvh zy" id="pvInfo">預覽</div>
+  <div class="pages" id="pages"></div>
+</section>
+</main>
+
+<script>
+{
+const IC_O='stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const ICONS={
+ plus:'<rect x="5" y="5" width="38" height="38" rx="11" fill="#ffd45c" '+IC_O+'/><path d="M24 13v22M13 24h22" stroke="#3b2a25" stroke-width="5" stroke-linecap="round"/>',
+ half:'<circle cx="24" cy="24" r="17" fill="#fff" '+IC_O+'/><path d="M24 7a17 17 0 0 1 0 34z" fill="#3b2a25"/><circle cx="24" cy="24" r="17" fill="none" '+IC_O+'/>',
+ leaf:'<path d="M9 39C8 18 22 8 40 8c1 18-9 32-31 31z" fill="#9ccf8a" '+IC_O+'/><path d="M10 38 30 18" stroke="#3b2a25" stroke-width="2.5" stroke-linecap="round"/>',
+ bpmf:'<rect x="5" y="5" width="38" height="38" rx="10" fill="#fff3dc" '+IC_O+'/><path d="M20 11 15 22H33Q33 31 28 36L24 33" fill="none" stroke="#3b2a25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13" r="2.6" fill="#f07c6c"/>',
+ target:'<circle cx="24" cy="24" r="19" fill="#ff8f7a" '+IC_O+'/><circle cx="24" cy="24" r="12" fill="#fff" '+IC_O+'/><circle cx="24" cy="24" r="5" fill="#ff8f7a" '+IC_O+'/>',
+ pencil:'<path d="M10 38l2-9L32 9l7 7-20 20z" fill="#ffd45c" '+IC_O+'/><path d="M28 13l7 7" stroke="#3b2a25" stroke-width="3"/><path d="M10 38l2-9 7 7z" fill="#f5d6b0" '+IC_O+'/>',
+ eyes:'<ellipse cx="15" cy="24" rx="9" ry="12" fill="#fff" '+IC_O+'/><ellipse cx="33" cy="24" rx="9" ry="12" fill="#fff" '+IC_O+'/><circle cx="17" cy="26" r="4" fill="#3b2a25"/><circle cx="35" cy="26" r="4" fill="#3b2a25"/>',
+ picture:'<rect x="5" y="8" width="38" height="32" rx="5" fill="#fff" '+IC_O+'/><path d="M8 37l11-12 8 8 5-5 9 9z" fill="#8fd18a" stroke="#3b2a25" stroke-width="2.5" stroke-linejoin="round"/><circle cx="33" cy="17" r="4" fill="#ffd45c" stroke="#3b2a25" stroke-width="2.2"/>',
+ retry:'<path d="M38 22a14 14 0 1 1-5-10" fill="none" stroke="#3b2a25" stroke-width="7" stroke-linecap="round"/><path d="M38 22a14 14 0 1 1-5-10" fill="none" stroke="#8fd18a" stroke-width="3" stroke-linecap="round"/><path d="M28 6l8 6-8 5z" fill="#8fd18a" '+IC_O+'/>',
+ printer:'<rect x="13" y="5" width="22" height="12" rx="2" fill="#fff" '+IC_O+'/><rect x="5" y="16" width="38" height="18" rx="6" fill="#7cc4f0" '+IC_O+'/><rect x="13" y="27" width="22" height="15" rx="2" fill="#fff" '+IC_O+'/><path d="M18 33h12M18 37h8" stroke="#3b2a25" stroke-width="2.2" stroke-linecap="round"/><circle cx="36" cy="22" r="2" fill="#8fd18a"/>'
+};
+const icSvg=n=>ICONS[n]?'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+ICONS[n]+'</svg>':'';
+document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=icSvg(el.dataset.ic));
+
+/* 自畫手指：1 食指、2 加中指、3 加無名指、4 加小指、5 加大拇指 */
+const SK='#ffd9b8',SK2='#f3bf96',OL='stroke="#3b2a25" stroke-width="2.6" stroke-linejoin="round"';
+function hand(n,dx){
+  const F=[[12,7],[19.5,4],[27,7],[34.5,12]];let up='',down='';
+  F.forEach((f,i)=>{ if(i<Math.min(n,4)) up+=`<rect x="${f[0]+dx}" y="${f[1]}" width="7" height="${32-f[1]}" rx="3.5" fill="${SK}" ${OL}/>`;
+    else down+=`<rect x="${f[0]+dx}" y="20" width="7" height="9" rx="3.5" fill="${SK2}" ${OL}/>`; });
+  const th=n>=5?`<rect x="${1+dx}" y="22" width="8" height="19" rx="4" fill="${SK}" ${OL} transform="rotate(-28 ${9+dx} 40)"/>`:'';
+  const thDown=n<5?`<rect x="${13+dx}" y="33" width="17" height="8" rx="4" fill="${SK2}" ${OL}/>`:'';
+  return up+th+`<rect x="${9+dx}" y="24" width="33" height="28" rx="11" fill="${SK}" ${OL}/>`+down+thDown;
+}
+function handSvg(n){
+  if(n<=5) return `<svg viewBox="-11 0 57 56" role="img" aria-label="${n} 根手指">${hand(n,0)}</svg>`;
+  return `<svg viewBox="-11 0 111 56" role="img" aria-label="${n} 根手指">${hand(5,0)}${hand(n-5,54)}</svg>`;
+}
+function dotSvg(n){
+  if(n===0) return '';
+  const per=5,rows=Math.ceil(n/per);let s='';
+  for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per;s+=`<circle cx="${5+c*9}" cy="${5+r*9}" r="3.6" fill="#e0533d" stroke="#8a2a1c" stroke-width="1"/>`;}
+  const w=Math.min(n,per)*9+1;return `<svg viewBox="0 0 ${w} ${rows*9+1}" role="img" aria-label="${n} 個紅點" style="height:${rows>1?9:5}mm">${s}</svg>`;
+}
+
+/* 自畫數字＋點數觸點：1～5 單點，6～9 有圈的點數兩下 */
+const DG={
+ 1:['M13 15 20 8V53',[[20,8]],[]],
+ 2:['M9 18C9 6 31 6 31 18 31 28 9 40 9 53H32',[[9,18],[32,53]],[]],
+ 3:['M9 12C14 5 31 6 30 17 29 26 20 28 18 29 30 29 33 38 32 44 30 56 13 56 8 49',[[9,12],[18,29],[8,49]],[]],
+ 4:['M10 8V34H37M28 8V55',[[10,8],[10,34],[28,8],[37,34]],[]],
+ 5:['M31 9H11L9 28C18 22 33 25 32 39 31 54 13 55 8 48',[[31,9],[11,9],[9,28],[32,39],[8,48]],[]],
+ 6:['M27 8C17 14 8 26 8 40 8 50 14 55 21 55 29 55 33 49 33 41 33 33 27 28 20 28 14 28 9 32 8 38',[],[[26,9],[10,28],[10,49]]],
+ 7:['M8 9H32L16 54',[[8,9]],[[32,9],[24,31],[16,54]]],
+ 8:['M20 30C9 27 9 9 20 9 31 9 31 27 20 30 7 32 7 54 20 54 33 54 33 32 20 30Z',[],[[11,17],[29,17],[9,44],[31,44]]],
+ 9:['M33 20C33 11 27 5 20 5 11 5 6 12 6 20 6 28 12 34 20 34 28 34 33 28 33 20V55',[[6,20]],[[20,5],[33,20],[33,38],[33,55]]]
+};
+function touchSvg(n){
+  const d=DG[n]; if(!d) return null;
+  const one=d[1].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.4" fill="#e0533d" stroke="#8a2a1c" stroke-width="1"/>`).join('');
+  const two=d[2].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.2" fill="#fff" stroke="#e0533d" stroke-width="2.2"/><circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#e0533d"/>`).join('');
+  return `<svg viewBox="-5 -2 51 66" role="img" aria-label="數字 ${n}，${n} 個點"><path d="${d[0]}" fill="none" stroke="#2b2420" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${one}${two}</svg>`;
+}
+const $=id=>document.getElementById(id);
+const DEF={mode:'max',n:10,aMin:1,aMax:9,bMin:1,bMax:5,sNum:true,sHand:true,sTouch:true,sDot:false,title:'加法練習單',count:16,cols:2,noRep:true,showName:true,showAns:false,fs:1,hc:false,dark:false,zy:false};
+let S=Object.assign({},DEF);
+try{Object.assign(S,JSON.parse(localStorage.getItem('addSheetV1')||'{}'))}catch(e){}
+if(S.sTouch===undefined)S.sTouch=true;
+const save=()=>{try{localStorage.setItem('addSheetV1',JSON.stringify(S))}catch(e){}};
+
+function fillSel(id,lo,hi){$(id).innerHTML=Array.from({length:hi-lo+1},(_,i)=>`<option value="${lo+i}">${lo+i}</option>`).join('')}
+fillSel('aMin',0,19);fillSel('aMax',0,19);fillSel('bMin',0,10);fillSel('bMax',0,10);
+
+let probs=[];
+function pairs(){
+  const out=[];
+  for(let a=Math.min(S.aMin,S.aMax);a<=Math.max(S.aMin,S.aMax);a++)
+   for(let b=Math.min(S.bMin,S.bMax);b<=Math.max(S.bMin,S.bMax);b++){
+     const s=a+b; if(S.mode==='max'?s<=S.n:s===S.n) out.push([a,b]); }
+  return out;
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeProbs(){
+  const P=pairs();probs=[];if(!P.length) return;
+  if(S.noRep){ probs=shuffle(P.slice()).slice(0,S.count); }
+  else { let last=''; while(probs.length<S.count){ const p=P[Math.floor(Math.random()*P.length)]; if(P.length>1&&p.join()===last) continue; probs.push(p); last=p.join(); } }
+}
+
+function syncUI(){
+  document.documentElement.className=['f'+S.fs,S.hc?'hc':'',S.dark&&!S.hc?'dark':''].join(' ');
+  document.body.classList.toggle('bpmf',S.zy);
+  document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fs===S.fs));
+  $('bHc').setAttribute('aria-pressed',S.hc);$('bDark').setAttribute('aria-pressed',S.dark);$('bZy').setAttribute('aria-pressed',S.zy);
+  document.querySelectorAll('#sumMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.mode));
+  document.querySelectorAll('#nQuick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.n));
+  document.querySelectorAll('#cQuick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.count));
+  document.querySelectorAll('#cols button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.cols));
+  $('nOut').textContent=S.n;$('cOut').textContent=S.count;
+  ['aMin','aMax','bMin','bMax'].forEach(k=>$(k).value=S[k]);
+  ['sNum','sHand','sTouch','sDot','noRep','showAns'].forEach(k=>$(k).checked=S[k]);
+  if($('title').value!==S.title)$('title').value=S.title;
+}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+  const P=pairs(),styles=[S.sNum&&'num',S.sHand&&'hand',S.sTouch&&'touch',S.sDot&&'dot'].filter(Boolean);
+  if(!styles.length) styles.push('num');
+  const sumTxt=(S.mode==='max'?'和最多到 ':'和剛好是 ')+S.n;
+  let info=`這樣設定可以出 <b>${P.length}</b> 種題目。`;
+  if(!P.length) info='<span class="warn">這樣設定出不了題目，請調大「和」或改「題目範圍」。</span>';
+  else if(S.noRep&&S.count>P.length) info+=`<span class="warn">題數比較多，只會出 ${P.length} 題；想出滿就取消「題目不可相同」。</span>`;
+  $('pairInfo').innerHTML=info;
+  const r=styles.length,cardH=r*11.5+9,rowsPer=Math.max(1,Math.min(10,Math.floor(240/(cardH+4)))),per=rowsPer*S.cols;
+  const pages=[];for(let i=0;i<probs.length;i+=per)pages.push(probs.slice(i,i+per));
+  if(!pages.length)pages.push([]);
+  const line=(a,b,st)=>{
+    let mid=st==='touch'?`<span class="rep tch">${touchSvg(b)||b}</span>`:st==='num'?`<span class="rep">${b}</span>`:st==='hand'?`<span class="rep">${handSvg(b)}</span>`:`<span class="rep dg">${b}${dotSvg(b)}</span>`;
+    return `<div class="ln"><span class="a">${a}</span><span class="p">＋</span>${mid}<span class="p">＝</span><span class="ans">(<i>${S.showAns?a+b:''}</i>)</span></div>`;
+  };
+  $('pages').innerHTML=pages.map((pg,pi)=>`<article class="page${S.cols===3?' c3':''}">
+    <div class="ph zy"><b>${esc(S.title)}${S.showAns?'（答案）':''}</b><small>${sumTxt}</small></div>
+    <div class="nm zy"><span>姓名：</span></div>
+    <div class="grid" style="grid-template-columns:repeat(${S.cols},minmax(0,1fr))">${pg.map((p,i)=>`<div class="q"><div class="qn">(${pi*per+i+1})</div>${styles.map(st=>line(p[0],p[1],st)).join('')}</div>`).join('')}</div>
+    <div class="pf zy"><span>${sumTxt}・被加數 ${Math.min(S.aMin,S.aMax)}～${Math.max(S.aMin,S.aMax)}・加數 ${Math.min(S.bMin,S.bMax)}～${Math.max(S.bMin,S.bMax)}</span><span>第 ${pi+1} 頁／共 ${pages.length} 頁</span></div>
+  </article>`).join('');
+  $('pvInfo').textContent=`預覽：共 ${probs.length} 題，${pages.length} 頁 A4`;
+  fit();
+}
+function fit(){
+  const pg=$('pages'),w=pg.parentElement.clientWidth,pw=794;
+  pg.style.zoom=Math.min(1,(w-8)/pw);
+}
+new ResizeObserver(fit).observe(document.querySelector('.pv'));
+
+function upd(k,v,regen=true){S[k]=v;save();syncUI();if(regen)makeProbs();render();}
+document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>upd('fs',+b.dataset.fs,false));
+$('bHc').onclick=()=>upd('hc',!S.hc,false);$('bDark').onclick=()=>upd('dark',!S.dark,false);$('bZy').onclick=()=>upd('zy',!S.zy,false);
+document.querySelectorAll('#sumMode button').forEach(b=>b.onclick=()=>upd('mode',b.dataset.v));
+document.querySelectorAll('#nQuick button').forEach(b=>b.onclick=()=>upd('n',+b.dataset.v));
+$('nDn').onclick=()=>upd('n',Math.max(1,S.n-1));$('nUp').onclick=()=>upd('n',Math.min(20,S.n+1));
+document.querySelectorAll('#cQuick button').forEach(b=>b.onclick=()=>upd('count',+b.dataset.v));
+$('cDn').onclick=()=>upd('count',Math.max(1,S.count-1));$('cUp').onclick=()=>upd('count',Math.min(60,S.count+1));
+document.querySelectorAll('#cols button').forEach(b=>b.onclick=()=>upd('cols',+b.dataset.v,false));
+['aMin','aMax','bMin','bMax'].forEach(k=>$(k).onchange=()=>upd(k,+$(k).value));
+['sNum','sHand','sTouch','sDot','showAns'].forEach(k=>$(k).onchange=()=>upd(k,$(k).checked,false));
+$('noRep').onchange=()=>upd('noRep',$('noRep').checked);
+$('title').oninput=()=>upd('title',$('title').value,false);
+$('bNew').onclick=()=>{makeProbs();render();};
+$('bPrint').onclick=()=>{try{window.print()}catch(e){}};
+
+syncUI();makeProbs();render();
+}
+</script>
+</body>
+</html>

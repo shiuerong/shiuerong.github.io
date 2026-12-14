@@ -11,6 +11,7 @@
 | `/dayue/` | 大約是幾百（含 ws/ 紙本學習單） | claude.ai/artifact/4NdbFjYBiM6e5JxHyU7LpK |
 | `/chengyu/` | 成語故事屋（二上成語故事、小偵探小柚、成語圖鑑） | claude.ai/artifact/Q4eiNKWjKfSENKSjoS8cKa（兩邊同步更新） |
 | `/shengtu/` | 批次生圖小幫手入口：打開就自動跳到最新的 Gemini 分享網址 | claude.ai/artifact/JCFRCxq1g1seYVBzU23yAw（保留，也指向同一個最新版） |
+| `/jiafa/` | 加法作業單產生器（和的範圍自訂、手指圖、點數法紅點，A4 列印；2026-12-14 新增，參考陳東甫老師 Gemini 版重做） | 無（直接放這裡，claude.ai 網頁會擋列印鈕） |
 
 - 2026-11-19 從 Claude 網頁搬過來。首頁課卡改連 `guoyu/`、`ciyu/`；引擎「分享練習」產生的網址改成 `https://shiuerong.github.io/guoyu/#…`。
 - 仍留在 Claude 網頁、首頁直接連過去的：字音小遊戲（用到 Claude 的資料庫存紀錄和老師編輯功能，搬到 GitHub 會失效）、班級與我課文指讀影片。
