@@ -21,3 +21,4 @@
 - 工具庫不搬，留在 claude.ai/artifact/4Yz7hmFRtCdxb3dUAtDFfx。
 - `shengtu/`：批次生圖小幫手改版時，只改 `shengtu/index.html` 裡按鈕那一行的網址和版本日期（頁面會讀按鈕的連結自動跳轉），Claude 入口頁也要一起換。
 - `chengyu/`：成語故事屋（2026-11-20 加入，首頁國語第二張課卡）。Claude 網頁版與這裡要同步更新；成語圖鑑的收集紀錄存在各自瀏覽器，兩個網址不共用。
+- 首頁「康軒第七冊」課卡（2026-12-15 加入，排在康軒第五冊後面）：直接連到四字語詞圖卡 claude.ai/artifact/Xr5WQ2z1Y7XwrqCACFVisf（L10 奇幻旋律），圖卡留在 Claude 網頁，不另存複本。
