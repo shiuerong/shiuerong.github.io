@@ -106,7 +106,7 @@ html.hc .go,html.hc .pr{background:#000;color:#ffe14d;border:4px solid #fff}
       <label class="opt"><span class="zy">數字旁邊排紅點</span><input type="checkbox" id="sDot"></label>
     </div>
     <div class="lab zy">學生慣用手</div>
-    <div class="seg" id="hdSel"><button data-v="L" aria-pressed="true"><span class="zy">右撇子（比左手）</span></button><button data-v="R" aria-pressed="false"><span class="zy">左撇子（比右手）</span></button></div>
+    <div class="seg" id="hdSel"><button data-v="L" aria-pressed="true"><span class="zy">右利者（比左手）</span></button><button data-v="R" aria-pressed="false"><span class="zy">左利者（比右手）</span></button></div>
     <p class="note zy">手指圖是學生看自己手心的樣子；6 以上要用兩隻手。</p>
     <p class="note zy">紅點點在數字上：小紅點數一下，有圈的紅點數兩下。</p>
     <p class="note zy" style="font-size:.8rem">點數法參考 TouchMath，數字與點由本工具自行繪製。</p>
@@ -143,6 +143,7 @@ html.hc .go,html.hc .pr{background:#000;color:#ffe14d;border:4px solid #fff}
 .ph b{font-size:19pt;font-family:var(--txt)}
 .ph small{font-size:10pt;color:#555;font-family:var(--ui)}
 .nm{display:flex;gap:6mm;font-size:12pt;margin-top:3mm}
+.nm{justify-content:space-between;align-items:flex-end}.hdtag{font-style:normal;font-size:12pt;border:.4mm solid #333;border-radius:2mm;padding:.5mm 2.5mm}
 .nm span{width:85mm;border-bottom:.3mm solid #555;padding-bottom:1mm}
 .grid{flex:1;display:grid;gap:4mm;margin-top:4mm;align-content:start}
 .q{border:.4mm solid #bbb;border-radius:3mm;padding:1.5mm 3mm 2mm;break-inside:avoid;position:relative}
@@ -304,7 +305,7 @@ function render(){
   };
   $('pages').innerHTML=pages.map((pg,pi)=>`<article class="page${S.cols===3?' c3':''}">
     <div class="ph zy"><b>${esc(S.title)}${S.showAns?'（答案）':''}</b><small>${sumTxt}</small></div>
-    <div class="nm zy"><span>姓名：</span></div>
+    <div class="nm zy"><span>姓名：</span>${S.sHand?`<em class="hdtag">${S.hd==='R'?'左利者（比右手）':'右利者（比左手）'}</em>`:''}</div>
     <div class="grid" style="grid-template-columns:repeat(${S.cols},minmax(0,1fr))">${pg.map((p,i)=>`<div class="q"><div class="qn">(${pi*per+i+1})</div>${styles.map(st=>line(p[0],p[1],st)).join('')}</div>`).join('')}</div>
     <div class="pf zy"><span>${sumTxt}・被加數 ${Math.min(S.aMin,S.aMax)}～${Math.max(S.aMin,S.aMax)}・加數 ${Math.min(S.bMin,S.bMax)}～${Math.max(S.bMin,S.bMax)}</span><span>第 ${pi+1} 頁／共 ${pages.length} 頁</span></div>
   </article>`).join('');
