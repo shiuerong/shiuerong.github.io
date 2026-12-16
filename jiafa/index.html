@@ -196,7 +196,7 @@ const icSvg=n=>ICONS[n]?'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="
 document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=icSvg(el.dataset.ic));
 
 /* 自畫手指（簡單可愛版）：伸出的指頭張開、收起的彎進掌心、大拇指壓住。1 食指、2 加中指、3 加無名指、4 加小指、5 加大拇指。
-   伸出的手指和手掌合成一個外框，不畫指根線。圖是學生看著自己手心的樣子。 */
+   每根手指和手掌各有外框（看得到指根線，好數）。圖是學生看著自己手心的樣子。 */
 const SK='#ffe3cc',SK2='#ffd3b3',HOL='#3b2a25';
 const HF=[[36,62,-14,38,16],[50,58,-3,44,16.5],[64,60,9,40,16],[77,67,23,29,14]];
 const capR=(bx,by,a,len,w)=>`<rect x="${bx-w/2}" y="${by-len}" width="${w}" height="${len+14}" rx="${w/2}" transform="rotate(${a} ${bx} ${by})"/>`;
@@ -209,7 +209,7 @@ function hand(n,dx,mir){
   if(n>=5) body+=capR(30,90,-40,30,17);
   body+=PALM;
   const th=n<5?`<rect x="21" y="80" width="${n===0?52:46}" height="18" rx="9" fill="${SK}" stroke="${HOL}" stroke-width="3" transform="rotate(-12 34 90)"/>`:'';
-  const sil=`<g fill="${HOL}" stroke="${HOL}" stroke-width="6" stroke-linejoin="round">${body}</g><g fill="${SK}">${body}</g>`;
+  const sil=`<g fill="${SK}" stroke="${HOL}" stroke-width="3" stroke-linejoin="round">${body}</g>`;
   return `<g transform="translate(${dx} 0)${mir?' translate(90 0) scale(-1 1)':''}">${sil}${fold}${th}</g>`;
 }
 /* hd：'L' 比左手（右撇子用）、'R' 比右手（左撇子用） */
