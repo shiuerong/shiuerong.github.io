@@ -105,6 +105,9 @@ html.hc .go,html.hc .pr{background:#000;color:#ffe14d;border:4px solid #fff}
       <label class="opt"><span class="zy">紅點點在數字上</span><input type="checkbox" id="sTouch" checked></label>
       <label class="opt"><span class="zy">數字旁邊排紅點</span><input type="checkbox" id="sDot"></label>
     </div>
+    <div class="lab zy">學生慣用手</div>
+    <div class="seg" id="hdSel"><button data-v="L" aria-pressed="true"><span class="zy">右撇子（比左手）</span></button><button data-v="R" aria-pressed="false"><span class="zy">左撇子（比右手）</span></button></div>
+    <p class="note zy">手指圖是學生看自己手背的樣子；6 以上要用兩隻手。</p>
     <p class="note zy">紅點點在數字上：小紅點數一下，有圈的紅點數兩下。</p>
     <p class="note zy" style="font-size:.8rem">點數法參考 TouchMath，數字與點由本工具自行繪製。</p>
   </div>
@@ -192,30 +195,27 @@ const ICONS={
 const icSvg=n=>ICONS[n]?'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+ICONS[n]+'</svg>':'';
 document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=icSvg(el.dataset.ic));
 
-/* 自畫手指（伸出的指頭張開、收起的指頭彎進掌心、大拇指壓住）：1 食指、2 加中指、3 加無名指、4 加小指、5 加大拇指 */
-const SK='#ffe3cc',SK2='#f6c9a6',HOL='#3b2a25';
-const F=[ // name, baseX, baseY, angle, len, width
- ['i',36,62,-14,40,15],['m',50,58,-3,46,15.5],['r',64,60,9,42,15],['p',77,67,23,31,13]];
-function cap(bx,by,a,len,w,fill,extra=''){
-  return `<g transform="rotate(${a} ${bx} ${by})"><rect x="${bx-w/2}" y="${by-len}" width="${w}" height="${len+14}" rx="${w/2}" fill="${fill}" stroke="${HOL}" stroke-width="2.6"/>${extra}</g>`;
-}
-function nail(bx,by,len,w){return `<path d="M${bx-w*0.28} ${by-len+w*0.75} q${w*0.28} -${w*0.45} ${w*0.56} 0" fill="none" stroke="${HOL}" stroke-width="1.4" stroke-linecap="round"/>`}
-function crease(bx,by,len,w){const y=by-len*0.42;return `<path d="M${bx-w*0.3} ${y} h${w*0.6}" stroke="${HOL}" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>`}
-function hand(n,dx=0){
+/* 自畫手指（簡單可愛版）：伸出的指頭張開、收起的彎進掌心、大拇指壓住。1 食指、2 加中指、3 加無名指、4 加小指、5 加大拇指 */
+const SK='#ffe3cc',SK2='#ffd3b3',HOL='#3b2a25';
+const HF=[[36,62,-14,38,16],[50,58,-3,44,16.5],[64,60,9,40,16],[77,67,23,29,14]];
+function hcap(bx,by,a,len,w,fill){return `<rect x="${bx-w/2}" y="${by-len}" width="${w}" height="${len+14}" rx="${w/2}" fill="${fill}" stroke="${HOL}" stroke-width="3" transform="rotate(${a} ${bx} ${by})"/>`}
+function hand(n,dx,mir){
   let up='',fold='';
-  F.forEach((f,i)=>{const [_,bx,by,a,len,w]=f;
-    if(i<Math.min(n,4)) up+=cap(bx,by,a,len,w,SK,nail(bx,by,len,w)+crease(bx,by,len,w));
-    else fold+=`<g transform="rotate(${a*0.3} ${bx} ${by})"><rect x="${bx-w/2}" y="${by-6}" width="${w}" height="26" rx="${w/2}" fill="${SK2}" stroke="${HOL}" stroke-width="2.4"/><path d="M${bx-w*0.3} ${by+11} q${w*0.3} 4 ${w*0.6} 0" fill="none" stroke="${HOL}" stroke-width="1.3" opacity=".7"/></g>`;
-  });
-  const palm=`<path d="M25 74 Q24 59 36 56 L76 57 Q87 61 86 74 L81 98 Q78 110 70 114 L70 124 L38 124 L38 114 Q30 110 29 100 Z" fill="${SK}" stroke="${HOL}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  const thumbUp=n>=5?cap(30,90,-40,32,16,SK,nail(30,90,32,16)):'';
-  const thumbFold=n<5?`<g transform="rotate(-12 34 90)"><rect x="22" y="80" width="${n===0?50:44}" height="17" rx="8.5" fill="${SK}" stroke="${HOL}" stroke-width="2.6"/></g>`:'';
-  const lines=`<path d="M44 100 q10 4 22 0" fill="none" stroke="${HOL}" stroke-width="1.2" opacity=".5"/>`;
-  return `<g transform="translate(${dx} 0)">${up}${thumbUp}${palm}${fold}${thumbFold}${n>=1?'':''}${lines}</g>`;
+  HF.forEach((f,i)=>{const [bx,by,a,len,w]=f;
+    if(i<Math.min(n,4)) up+=hcap(bx,by,a,len,w,SK);
+    else fold+=`<rect x="${bx-w/2}" y="${by-5}" width="${w}" height="22" rx="${w/2}" fill="${SK2}" stroke="${HOL}" stroke-width="2.8" transform="rotate(${a*0.3} ${bx} ${by})"/>`;});
+  const palm=`<path d="M25 76Q24 59 37 56L75 57Q88 60 86 76L82 98Q79 114 64 116L46 116Q31 114 28 98Z" fill="${SK}" stroke="${HOL}" stroke-width="3" stroke-linejoin="round"/>`;
+  const th=n>=5?hcap(30,90,-40,30,17,SK):`<rect x="21" y="80" width="${n===0?52:46}" height="18" rx="9" fill="${SK}" stroke="${HOL}" stroke-width="3" transform="rotate(-12 34 90)"/>`;
+  const body=n>=5?up+th+palm:up+palm+fold+th;
+  return `<g transform="translate(${dx} 0)${mir?' translate(90 0) scale(-1 1)':''}">${body}</g>`;
 }
-function handSvg(n){
-  if(n<=5) return `<svg viewBox="-6 2 100 124" role="img" aria-label="${n} 根手指">${hand(n)}</svg>`;
-  return `<svg viewBox="-6 2 198 124" role="img" aria-label="${n} 根手指">${hand(5)}${hand(n-5,96)}</svg>`;
+/* hand: 'L' 比左手（右撇子用）、'R' 比右手（左撇子用）。圖是學生看著自己手背的樣子 */
+function handSvg(n,hd){
+  const L=hd!=='R';
+  if(n<=5) return `<svg viewBox="-6 2 102 120" role="img" aria-label="${L?'左手':'右手'} ${n} 根手指">${hand(n,0,L)}</svg>`;
+  // 左手畫在左邊、右手畫在右邊
+  const left=L?hand(5,0,true):hand(n-5,0,true), right=L?hand(n-5,104,false):hand(5,104,false);
+  return `<svg viewBox="-6 2 206 120" role="img" aria-label="${n} 根手指">${left}${right}</svg>`;
 }
 function dotSvg(n){
   if(n===0) return '';
@@ -243,10 +243,11 @@ function touchSvg(n){
   return `<svg viewBox="-5 -2 51 66" role="img" aria-label="數字 ${n}，${n} 個點"><path d="${d[0]}" fill="none" stroke="#2b2420" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${one}${two}</svg>`;
 }
 const $=id=>document.getElementById(id);
-const DEF={mode:'max',n:10,aMin:1,aMax:9,bMin:1,bMax:5,sNum:true,sHand:true,sTouch:true,sDot:false,title:'加法練習單',count:16,cols:2,noRep:true,showName:true,showAns:false,fs:1,hc:false,dark:false,zy:false};
+const DEF={mode:'max',n:10,aMin:1,aMax:9,bMin:1,bMax:5,sNum:true,sHand:true,sTouch:true,sDot:false,hd:'L',title:'加法練習單',count:16,cols:2,noRep:true,showName:true,showAns:false,fs:1,hc:false,dark:false,zy:false};
 let S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('addSheetV1')||'{}'))}catch(e){}
 if(S.sTouch===undefined)S.sTouch=true;
+if(S.hd!=='R')S.hd='L';
 const save=()=>{try{localStorage.setItem('addSheetV1',JSON.stringify(S))}catch(e){}};
 
 function fillSel(id,lo,hi){$(id).innerHTML=Array.from({length:hi-lo+1},(_,i)=>`<option value="${lo+i}">${lo+i}</option>`).join('')}
@@ -276,6 +277,7 @@ function syncUI(){
   document.querySelectorAll('#nQuick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.n));
   document.querySelectorAll('#cQuick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.count));
   document.querySelectorAll('#cols button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.cols));
+  document.querySelectorAll('#hdSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.hd));
   $('nOut').textContent=S.n;$('cOut').textContent=S.count;
   ['aMin','aMax','bMin','bMax'].forEach(k=>$(k).value=S[k]);
   ['sNum','sHand','sTouch','sDot','noRep','showAns'].forEach(k=>$(k).checked=S[k]);
@@ -295,7 +297,7 @@ function render(){
   const pages=[];for(let i=0;i<probs.length;i+=per)pages.push(probs.slice(i,i+per));
   if(!pages.length)pages.push([]);
   const line=(a,b,st)=>{
-    let mid=st==='touch'?`<span class="rep tch">${touchSvg(b)||b}</span>`:st==='num'?`<span class="rep">${b}</span>`:st==='hand'?`<span class="rep">${handSvg(b)}</span>`:`<span class="rep dg">${b}${dotSvg(b)}</span>`;
+    let mid=st==='touch'?`<span class="rep tch">${touchSvg(b)||b}</span>`:st==='num'?`<span class="rep">${b}</span>`:st==='hand'?`<span class="rep">${handSvg(b,S.hd)}</span>`:`<span class="rep dg">${b}${dotSvg(b)}</span>`;
     return `<div class="ln${st==='hand'?' hd':''}"><span class="a">${a}</span><span class="p">＋</span>${mid}<span class="p">＝</span><span class="ans">(<i>${S.showAns?a+b:''}</i>)</span></div>`;
   };
   $('pages').innerHTML=pages.map((pg,pi)=>`<article class="page${S.cols===3?' c3':''}">
@@ -322,6 +324,7 @@ $('nDn').onclick=()=>upd('n',Math.max(1,S.n-1));$('nUp').onclick=()=>upd('n',Mat
 document.querySelectorAll('#cQuick button').forEach(b=>b.onclick=()=>upd('count',+b.dataset.v));
 $('cDn').onclick=()=>upd('count',Math.max(1,S.count-1));$('cUp').onclick=()=>upd('count',Math.min(60,S.count+1));
 document.querySelectorAll('#cols button').forEach(b=>b.onclick=()=>upd('cols',+b.dataset.v,false));
+document.querySelectorAll('#hdSel button').forEach(b=>b.onclick=()=>upd('hd',b.dataset.v,false));
 ['aMin','aMax','bMin','bMax'].forEach(k=>$(k).onchange=()=>upd(k,+$(k).value));
 ['sNum','sHand','sTouch','sDot','showAns'].forEach(k=>$(k).onchange=()=>upd(k,$(k).checked,false));
 $('noRep').onchange=()=>upd('noRep',$('noRep').checked);
