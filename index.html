@@ -2130,6 +2130,9 @@ const ZY = ((D) => {
   add('彈鋼琴 彈出音樂', {0:'tan2'}); add('彈一彈', {0:'tan2',2:'tan2'}); add('郵差', {1:'chai1'}); add('數一數', {0:'shu3',2:'shu3'});
   add('石頭縫', {2:'feng4'}); add('倒在地', {0:'dao3'}); add('對應', {1:'ying4'}); add('應用', {0:'ying4'});
   add('馬虎', {1:'hu1'}); add('馬馬虎虎', {2:'hu1',3:'hu1'}); add('轉個 多個 下個不停', {1:'ge5'});
+  // 2026-12-18 依教育部《國語辭典簡編本》最新資料核對
+  add('名字', {1:'zi5'}); add('當成', {0:'dang4'}); add('用處 好處', {1:'chu4'}); add('滴答', {1:'da1'}); add('挑剔', {0:'tiao1'});
+  add('強調 聲調', {1:'diao4'}); add('斧頭', {1:'5'}); add('高麗', {1:'li2'}); add('轉動', {0:'zhuan3'});
   const KEEP_HE = /和平|溫和|和諧|和氣|和好|和善|總和|和睦|柔和|平和|緩和|調和|和尚|暖和/;
   const NUM = '零一二三四五六七八九十百千萬兩0123456789０１２３４５６７８９';
   const tone = r => r ? r.slice(-1) : '';
@@ -2143,7 +2146,7 @@ const ZY = ((D) => {
     for (let i = 0; i < t.length; i++){
       const c = t[i], prev = t.slice(0,i).replace(/\s+$/,'').slice(-1), next = t[i+1] || '';
       if (c === '相' && !/照相|相片|長相|真相|首相|宰相|面相|相貌|相聲|相機/.test(t.slice(Math.max(0,i-1), i+2))) rd[i] = 'xiang1';
-      if (c === '個' && (NUM.includes(prev) || '這那哪每幾整某各'.includes(prev))) rd[i] = 'ge5';
+      if (c === '個' && next !== '性' && (NUM.includes(prev) || '這那哪每幾整某各'.includes(prev))) rd[i] = 'ge5';
       if (c === '和'){ const win = t.slice(Math.max(0,i-1), i+2); if (!KEEP_HE.test(win) || /^和平[常時日]/.test(t.slice(i))) rd[i] = 'han4'; }
       if (c === '喔' && (!next || /[，。！？、；：」』…!?]/.test(next))) rd[i] = 'o5';
     }
