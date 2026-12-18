@@ -737,6 +737,11 @@ const ZY = ((D) => {
   add('跌倒 打倒 摔倒 滑倒', {1:'dao3'}); add('倒下', {0:'dao3'});
   add('暖和', {1:'huo5'});
   add('和平 溫和 和諧 和氣 和好 和善 總和 和睦 柔和 平和 緩和 調和 和尚', {});
+  // 2026-12-18 老師確認：與共用標音規則（bpmf-word-polyphone）一致
+  add('免得 游得 估得 捨不得 」得', {'-1':'de5'}); add('耳朵', {1:'5'}); add('茄子 牌子 旗子 單子', {1:'5'});
+  add('彈鋼琴 彈出音樂', {0:'tan2'}); add('彈一彈', {0:'tan2',2:'tan2'}); add('郵差', {1:'chai1'}); add('數一數', {0:'shu3',2:'shu3'});
+  add('石頭縫', {2:'feng4'}); add('倒在地', {0:'dao3'}); add('對應', {1:'ying4'}); add('應用', {0:'ying4'});
+  add('馬虎', {1:'hu1'}); add('馬馬虎虎', {2:'hu1',3:'hu1'}); add('轉個 多個 下個不停', {1:'ge5'});
   const KEEP_HE = /和平|溫和|和諧|和氣|和好|和善|總和|和睦|柔和|平和|緩和|調和|和尚|暖和/;
   const NUM = '零一二三四五六七八九十百千萬兩0123456789０１２３４５６７８９';
   const tone = r => r ? r.slice(-1) : '';
@@ -751,14 +756,15 @@ const ZY = ((D) => {
       const c = t[i], prev = t.slice(0,i).replace(/\s+$/,'').slice(-1), next = t[i+1] || '';
       if (c === '相' && !/照相|相片|長相|真相|首相|宰相|面相|相貌|相聲|相機/.test(t.slice(Math.max(0,i-1), i+2))) rd[i] = 'xiang1';
       if (c === '個' && (NUM.includes(prev) || '這那哪每幾整某各'.includes(prev))) rd[i] = 'ge5';
-      if (c === '和'){ const win = t.slice(Math.max(0,i-1), i+2); if (!KEEP_HE.test(win)) rd[i] = 'han4'; }
+      if (c === '和'){ const win = t.slice(Math.max(0,i-1), i+2); if (!KEEP_HE.test(win) || /^和平[常時日]/.test(t.slice(i))) rd[i] = 'han4'; }
+      if (c === '喔' && (!next || /[，。！？、；：」』…!?]/.test(next))) rd[i] = 'o5';
     }
     // 一、不 變調（看下一個字原本的聲調）
     const baseTone = j => { const c = t[j]; if (!c) return ''; const r = rd[j] && tone(rd[j]) !== '5' ? rd[j] : (D.d[c] || (D.t[c] ? 'x' + D.t[c] : '')); return tone(r); };
     for (let i = 0; i < t.length; i++){
       const c = t[i], prev = t.slice(0,i).replace(/\s+$/,'').slice(-1), next = t[i+1] || '';
       if (c === '一'){
-        if (!/[一-鿿]/.test(next) || NUM.includes(next) || (prev && NUM.includes(prev)) || (prev && '第統唯單逐萬'.includes(prev)) || t.slice(i+1,i+3) === '年級' || t.slice(i-2,i) === '星期' || next === '月') rd[i] = 'yi1';
+        if (!/[一-鿿]/.test(next) || (NUM.includes(next) && !(next === '百' && !NUM.includes(prev || 'x'))) || (prev && NUM.includes(prev)) || (prev && '第統唯單逐萬'.includes(prev)) || t.slice(i+1,i+3) === '年級' || t.slice(i-2,i) === '星期' || next === '月') rd[i] = 'yi1';
         else { const bt = baseTone(i+1); rd[i] = bt === '4' ? 'yi2' : (bt ? 'yi4' : 'yi1'); }
       }
       if (c === '不'){ rd[i] = baseTone(i+1) === '4' ? 'bu2' : 'bu4'; }
