@@ -186,6 +186,16 @@ button{font-family:inherit;color:inherit}
 .fcard{width:min(420px,100%);min-height:min(420px,90vw);border:4px solid var(--card-line);border-radius:24px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:pointer;font-size:2.6rem}
 .fcard .tag{font-size:.3em;color:#4f5f55;font-family:var(--font-ui)}
 .fcard .pic{width:100%}
+/* 翻卡：大字、不加粗（筆畫才不會黏在一起）；正面背面的字一樣大、位置一樣 */
+.fcard.big{container-type:inline-size;width:min(560px,100%);height:clamp(440px,58vh,560px);min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:6px;padding:14px;font-size:1rem}
+.fcard.big .tag{font-size:1.1rem}
+.fcard.big .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;max-width:100%}
+.fcard.big .hzbig{font-size:var(--big);line-height:1.15;white-space:nowrap}
+.fcard.big .hzbig .zh,html.zy .fcard.big .hzbig .zh{font-weight:400;letter-spacing:0}
+.fcard.big.one .hzbig .zyf,html.zy .fcard.big.one .hzbig .zh{padding-left:.5em}
+.fcard.big .foot{min-height:3.4rem;display:flex;align-items:center;justify-content:center}
+.fcard.big .foot .hz{font-size:2.2rem;font-weight:400;letter-spacing:.04em}
+.fcard.big .foot .hz .zh{font-weight:400}
 :root[data-contrast="high"] .fcard{background:#000;border-color:#fff}
 :root[data-contrast="high"] .fcard .tag{color:#ffe600}
 .count{font-size:.85rem;color:var(--card-ink);min-width:4.5em;text-align:center}
@@ -196,7 +206,7 @@ button{font-family:inherit;color:inherit}
 .mspot .slot{min-height:5.8rem;width:100%;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:1.6rem;color:var(--card-ink)}
 .mspot .slot:empty::before{content:"放在這裡";font-size:.5em;opacity:.7;font-family:var(--font-ui)}
 .mspot.done{border-style:solid;border-color:var(--ok);background:var(--ok-bg);cursor:default}
-.mspot.shake,.opt.shake{animation:shake .4s}
+.mspot.shake,.opt.shake,.schip.shake{animation:shake .4s}
 .tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;min-height:64px}
 .ztile{border:none;background:none;padding:0;cursor:pointer;font-size:1.6rem;border-radius:18px}
 .ztile .zcard{min-width:64px;min-height:64px}
@@ -512,6 +522,9 @@ dialog.share .shn{font-size:.8rem;margin:12px 0 0;line-height:1.6}
 .sex .blk[data-blk],.sc-orig .blk[data-blk]{min-width:64px;min-height:64px;text-align:center;touch-action:manipulation}
 .blk,.schip,.sslot,.say{touch-action:manipulation}
 .blk.saying,.schip.saying,.sslot.saying{outline:5px solid #c2410c;outline-offset:2px}
+.schip.bad{border:6px solid #b3261e!important;background:#ffe1dd!important}
+:root[data-contrast="high"] .schip.bad{border-color:#ff8a80!important;background:#000!important;border-style:dashed!important}
+.schip.bad.saying{outline:none}
 .blk[data-blk]:focus-visible,.sslot[role="button"]:focus-visible{outline:4px solid #1d4ed8;outline-offset:2px}
 :root[data-contrast="high"] .blk.saying,:root[data-contrast="high"] .schip.saying,:root[data-contrast="high"] .sslot.saying,:root[data-contrast="high"] .blk[data-blk]:focus-visible,:root[data-contrast="high"] .sslot[role="button"]:focus-visible{outline-color:#ffe600}
 .clause.on{background:rgba(242,183,5,.45);box-shadow:0 0 0 3px #f2b705}
@@ -694,7 +707,7 @@ const blkKey=(c,iv)=>{ const b=c.replace(/[，。？！、：；…]+$/,''); ret
 function sayBlk(el,key,then){ speak(key,null,()=>{ el.classList.remove('saying'); if(then) then(); },60); el.classList.add('saying'); }
 const sayBtn = (key,label='聽聲音') => `<button class="say" type="button" data-id="${String(key).replace(/"/g,'&quot;')}" aria-label="${label}">${ICON.spk}</button>`;
 document.addEventListener('click',e=>{ const b=e.target.closest('.say[data-id]'); if(b){ e.stopPropagation(); speak(b.dataset.id,b); return; } const w=e.target.closest('.blk[data-blk]'); if(w){ e.stopPropagation(); sayBlk(w,w.dataset.blk); return; } const c=e.target.closest('.clause[data-say]'); if(c){ e.stopPropagation(); document.querySelectorAll('.clause.on').forEach(x=>x.classList.remove('on')); c.classList.add('on'); speak(c.dataset.say,null,()=>c.classList.remove('on')); } },true);
-const AV='1221c';
+const AV='1221d';
 let HUSH=false, beepEnd=0; let QUIET=store.get('g1.quiet')==='1';
 function beep(ok){ if(QUIET||HUSH) return; try{ AC(); if(ac.state!=='running') ac.resume(); beepEnd=ac.currentTime+.32; const ns=ok?[660,880]:[240,180];
   ns.forEach((f,i)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.type=ok?'triangle':'square'; o.frequency.value=f; const t=ac.currentTime+i*.12;
@@ -808,13 +821,15 @@ function render(){ clearTimers(); const st=$('#stage'); st.innerHTML=''; if(CUR&
 // ---------- 翻卡（語詞／生字）：正面國字，翻面看注音 ----------
 function flash(st,kind){ let cards=CUR[kind].slice(), i=0, back=false; if(!cards.length){ st.innerHTML='<p class="extra">這一課沒有資料。</p>'; return; }
   const mark=head(st,cards.length,k=>{i=k;show();});
-  const wrap=document.createElement('div'); wrap.className='flip'; const card=document.createElement('div'); card.className='fcard'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label','翻卡');
+  const wrap=document.createElement('div'); wrap.className='flip'; const card=document.createElement('div'); card.className='fcard big'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label','翻卡');
   const cnt=document.createElement('span'); cnt.className='count';
   const pv=btn('◀ 上一張','',()=>{i--;show();}), fl=btn('翻卡','main',()=>toggle()), nx=btn('下一張 ▶','',()=>{i++;show();}), mx=btn('洗牌','',()=>{cards=shuffle(cards);i=0;show();});
   const sp=document.createElement('div'); sp.className='row';
-  function show(){ back=false; const w=cards[i]; card.innerHTML=`<span class="tag">先唸唸看</span>${picHTML(w.h)}<span class="hzbig">${zh(w)}</span>`; cnt.textContent=`${i+1} / ${cards.length}`; pv.disabled=i===0; nx.disabled=i===cards.length-1;
+  // 注音字比國字寬約一半：依字數算出正反面共用的字級
+  const face=(w,tag,cls,foot,pic)=>{ const n=[...(w.h||w.c)].length; card.classList.toggle('one',!!w.c); card.style.setProperty('--big',`min(${(w.c?230:n<=2?170:120)}px, ${w.c?46:Math.floor(92/(n*1.5))}cqw)`); return `<span class="tag">${tag}</span><span class="mid">${pic}<span class="hzbig">${zh(w,cls)}</span></span><span class="foot">${foot}</span>`; };
+  function show(){ back=false; const w=cards[i]; card.innerHTML=face(w,'先唸唸看','','',picHTML(w.h)); cnt.textContent=`${i+1} / ${cards.length}`; pv.disabled=i===0; nx.disabled=i===cards.length-1;
     cards.forEach((_,k)=>mark(k,k<=i?'done':'')); mark(i,'cur'); sp.innerHTML=sayBtn(sayText(w)); }
-  function toggle(){ back=!back; const w=cards[i]; if(back){ card.innerHTML=`<span class="tag">看注音</span><span class="hzbig">${zh(w,'zyf')}</span>${w.c&&w.hint?`<span class="hz">${w.hint}的「${w.c}」</span>`:''}`; speak(sayText(w)); burst(card); } else show(); }
+  function toggle(){ back=!back; const w=cards[i]; if(back){ card.innerHTML=face(w,'看注音','zyf',w.c&&w.hint?`<span class="hz">${w.hint}的「${w.c}」</span>`:'',picHTML(w.h)); speak(sayText(w)); burst(card); } else show(); }
   card.onclick=toggle; card.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } };
   const r=document.createElement('div'); r.className='row'; r.append(pv,cnt,fl,nx,mx); wrap.append(card,sp,r); st.append(wrap); show(); }
 
@@ -1277,8 +1292,8 @@ function sorder(st){ const qs=shuffle(exAll().filter(e=>e.chunks&&e.chunks.lengt
         if(cks[k]===cks[next]){ const s=line.children[next]; s.innerHTML=ck(k); s.className='sslot on'+rc(k); s.setAttribute('role','button'); s.tabIndex=0; s.setAttribute('aria-label','聽：'+cks[k]);
           s.onclick=()=>sayBlk(s,key); s.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); s.click(); } };
           b.disabled=true; b.classList.add('used'); next++; const last=next===cks.length&&hush(true,line);
-          sayBlk(s,key,last?()=>{ beep(true); wait=later(()=>{ if(line.isConnected) speak(e.t); },QUIET?250:500); }:null); }
-        else { hush(false,b); sayBlk(b,key,()=>beep(false)); } };
+          sayBlk(s,key,last?()=>{ wait=later(()=>{ if(line.isConnected) speak(e.t); },250); }:null); }
+        else { hush(false,b); b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),1100); sayBlk(b,key); } };
       tray.append(b); });
     box.append(tray); if(first) later(()=>{ if(!touched) speak('h_sorder'); },300); }); }
 function sfill(st){ const all=exAll().filter(e=>e.key); if(!all.length) return noSents(st); const qs=shuffle(all);
