@@ -4,6 +4,7 @@
 const TONE = s => s.startsWith('˙') ? '5' : s.includes('ˊ') ? '2' : s.includes('ˇ') ? '3' : s.includes('ˋ') ? '4' : '1';
 const BLOCK = /眾矢之的|圖們江|自我反省|么麼|麼蝨|什佰|兵強主尊|他是男人/;
 
+// 讀音標準：共用技能「bpmf-word-polyphone」。確認過的詞寫在 zydict.json 的 ov；通則寫在這裡；檢查用 data/zytest.json
 function autoWord(word, D){
   const ch=[...word]; const z=ch.map(c=>(D.c[c]||[''])[0]); const sure=ch.map(c=>!/[一-鿿]/.test(c)||!D.c[c]||D.c[c].length<2);
   // 先找整個詞，再找詞裡較長的片段（例：好朋友 → 朋友）
@@ -13,13 +14,22 @@ function autoWord(word, D){
       if(r){ r.split(' ').forEach((s,k)=>{ if(!sure[i+k] || len===ch.length){ z[i+k]=s; sure[i+k]=true; } }); }
     }
   }
+  // 通則：量詞「個」輕聲；詞裡沒查到的「和」是連接詞ㄏㄢˋ、「著」輕聲（仍標黃色讓老師看一眼）
+  for(let i=0;i<ch.length;i++){
+    if(ch[i]==='個' && i>0 && '一二兩三四五六七八九十這那哪每幾'.includes(ch[i-1])){ z[i]='˙ㄍㄜ'; sure[i]=true; }
+    if(ch[i]==='和' && !sure[i] && ch.length>1) z[i]='ㄏㄢˋ';
+    if(ch[i]==='著' && !sure[i] && i>0) z[i]='˙ㄓㄜ';
+  }
+  // 「一」維持本調：第一、唯一、統一、同一、一月、一號、數數（一二三、一二一）
+  const keep1=i=>'第唯統同二'.includes(ch[i-1]||'x') || '月號二'.includes(ch[i+1]);
   const axa=[];
   // 「看一看」這種：前後同一個字，讀音一樣（用前一個字的讀音）
   for(let i=0;i+2<ch.length;i++){ if(ch[i+1]==='一'&&ch[i]===ch[i+2]&&!D.w[ch.slice(i,i+3).join('')]){ z[i+2]=z[i]; sure[i+1]=false; axa.push(i+1); } }
   // 一、不 變調（看下一個字的本調；下一個字是輕聲時看它的字典第一讀音）
   for(let i=0;i<ch.length-1;i++){
     const next = TONE(z[i+1])==='5' ? TONE((D.c[ch[i+1]]||[z[i+1]])[0]) : TONE(z[i+1]);
-    if(ch[i]==='一' && !'十'.includes(ch[i+1]) && D.c[ch[i+1]]) { z[i] = next==='4' ? 'ㄧˊ' : 'ㄧˋ'; sure[i]=true; }
+    if(ch[i]==='一' && keep1(i)){ z[i]='ㄧ'; sure[i]=true; }
+    else if(ch[i]==='一' && !'十'.includes(ch[i+1]) && D.c[ch[i+1]]) { z[i] = next==='4' ? 'ㄧˊ' : 'ㄧˋ'; sure[i]=true; }
     if(ch[i]==='不' && D.c[ch[i+1]]) { z[i] = next==='4' ? 'ㄅㄨˊ' : 'ㄅㄨˋ'; sure[i]=true; }
   }
   axa.forEach(k=>sure[k]=false);
