@@ -711,7 +711,7 @@ const blkKey=(c,iv)=>{ const b=c.replace(/[，。？！、：；…]+$/,''); ret
 function sayBlk(el,key,then){ speak(key,null,()=>{ el.classList.remove('saying'); if(then) then(); },60); el.classList.add('saying'); }
 const sayBtn = (key,label='聽聲音') => `<button class="say" type="button" data-id="${String(key).replace(/"/g,'&quot;')}" aria-label="${label}">${ICON.spk}</button>`;
 document.addEventListener('click',e=>{ const b=e.target.closest('.say[data-id]'); if(b){ e.stopPropagation(); speak(b.dataset.id,b); return; } const w=e.target.closest('.blk[data-blk]'); if(w){ e.stopPropagation(); sayBlk(w,w.dataset.blk); return; } const c=e.target.closest('.clause[data-say]'); if(c){ e.stopPropagation(); document.querySelectorAll('.clause.on').forEach(x=>x.classList.remove('on')); c.classList.add('on'); speak(c.dataset.say,null,()=>c.classList.remove('on')); } },true);
-const AV='1221i';
+const AV='1221j';
 let HUSH=false, beepEnd=0; let QUIET=store.get('g1.quiet')==='1';
 function beep(ok){ if(QUIET||HUSH) return; try{ AC(); if(ac.state!=='running') ac.resume(); beepEnd=ac.currentTime+.32; const ns=ok?[660,880]:[240,180];
   ns.forEach((f,i)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.type=ok?'triangle':'square'; o.frequency.value=f; const t=ac.currentTime+i*.12;
