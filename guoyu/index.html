@@ -525,7 +525,7 @@ dialog.share .shn{font-size:.8rem;margin:12px 0 0;line-height:1.6}
 .blk[data-blk],.sslot[role="button"]{cursor:pointer}
 .sex .blk[data-blk],.sc-orig .blk[data-blk]{min-width:64px;min-height:64px;text-align:center;touch-action:manipulation}
 .blk,.schip,.sslot,.say{touch-action:manipulation}
-.blk.saying,.schip.saying,.sslot.saying{outline:5px solid #c2410c;outline-offset:2px}
+.blk.saying,.schip.saying,.sslot.saying{outline:5px solid #2563eb;outline-offset:2px}
 .schip.bad{border:6px solid #b3261e!important;background:#ffe1dd!important}
 :root[data-contrast="high"] .schip.bad{border-color:#ff8a80!important;background:#000!important;border-style:dashed!important}
 .schip.bad.saying{outline:none}
@@ -711,7 +711,7 @@ const blkKey=(c,iv)=>{ const b=c.replace(/[，。？！、：；…]+$/,''); ret
 function sayBlk(el,key,then){ speak(key,null,()=>{ el.classList.remove('saying'); if(then) then(); },60); el.classList.add('saying'); }
 const sayBtn = (key,label='聽聲音') => `<button class="say" type="button" data-id="${String(key).replace(/"/g,'&quot;')}" aria-label="${label}">${ICON.spk}</button>`;
 document.addEventListener('click',e=>{ const b=e.target.closest('.say[data-id]'); if(b){ e.stopPropagation(); speak(b.dataset.id,b); return; } const w=e.target.closest('.blk[data-blk]'); if(w){ e.stopPropagation(); sayBlk(w,w.dataset.blk); return; } const c=e.target.closest('.clause[data-say]'); if(c){ e.stopPropagation(); document.querySelectorAll('.clause.on').forEach(x=>x.classList.remove('on')); c.classList.add('on'); speak(c.dataset.say,null,()=>c.classList.remove('on')); } },true);
-const AV='1221e';
+const AV='1221f';
 let HUSH=false, beepEnd=0; let QUIET=store.get('g1.quiet')==='1';
 function beep(ok){ if(QUIET||HUSH) return; try{ AC(); if(ac.state!=='running') ac.resume(); beepEnd=ac.currentTime+.32; const ns=ok?[660,880]:[240,180];
   ns.forEach((f,i)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.type=ok?'triangle':'square'; o.frequency.value=f; const t=ac.currentTime+i*.12;
@@ -1293,7 +1293,7 @@ function sorder(st){ const qs=shuffle(exAll().filter(e=>e.chunks&&e.chunks.lengt
     const sm=chunkSlots(e.pat,e), ssl=ZYAUTO.structSlots(e.pat.struct); const rc=k=>sm[k]>=0?' r-'+roleOf(ssl[sm[k]]):'';
     order.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='schip'+rc(k); b.innerHTML=ck(k);
       b.onclick=()=>{ touched=true; clearTimeout(wait); const hush=(ok,el)=>{ HUSH=true; try{ return answer(ok,el); }finally{ HUSH=false; } }; const key=blkKey(cks[k],e.ivs[ivAt[k]]||0);
-        if(cks[k]===cks[next]){ const s=line.children[next]; s.innerHTML=ck(k); s.className='sslot on'+rc(k); s.setAttribute('role','button'); s.tabIndex=0; s.setAttribute('aria-label','聽：'+cks[k]);
+        if(cks[k]===cks[next]){ const old=box.querySelector('.fb'); if(old){ old.className='fb'; old.innerHTML=''; } tray.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad')); const s=line.children[next]; s.innerHTML=ck(k); s.className='sslot on'+rc(k); s.setAttribute('role','button'); s.tabIndex=0; s.setAttribute('aria-label','聽：'+cks[k]);
           s.onclick=()=>sayBlk(s,key); s.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); s.click(); } };
           b.disabled=true; b.classList.add('used'); next++; const last=next===cks.length&&hush(true,line);
           sayBlk(s,key,last?()=>{ wait=later(()=>{ if(line.isConnected) speak(e.t); },250); }:null); }
