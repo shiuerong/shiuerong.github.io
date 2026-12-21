@@ -20,8 +20,10 @@ function autoWord(word, D){
     if(ch[i]==='和' && !sure[i] && ch.length>1) z[i]='ㄏㄢˋ';
     if(ch[i]==='著' && !sure[i] && i>0) z[i]='˙ㄓㄜ';
   }
-  // 「一」維持本調：第一、唯一、統一、同一、一月、一號、數數（一二三、一二一）
-  const keep1=i=>'第唯統同二'.includes(ch[i-1]||'x') || '月號二'.includes(ch[i+1]);
+  // 「啊」：開頭的嘆詞ㄚ，句尾的語助詞˙ㄚ（國語小字典，2026-12-21）
+  for(let i=0;i<ch.length;i++) if(ch[i]==='啊'){ const p=ch[i-1]; z[i]=(ch.length>1&&(!p||/[「『，。！？：]/.test(p)))?'ㄚ':'˙ㄚ'; }
+  // 「一」維持本調：第一、唯一、統一、一月、一號、數數（一二三、一二一）；「同一」後面有字就照變調（同一個ㄧˊ、同一款ㄧˋ）
+  const keep1=i=>'第唯統二'.includes(ch[i-1]||'x') || '月號二'.includes(ch[i+1]);
   const axa=[];
   // 「看一看」這種：前後同一個字，讀音一樣（用前一個字的讀音）
   for(let i=0;i+2<ch.length;i++){ if(ch[i+1]==='一'&&ch[i]===ch[i+2]&&!D.w[ch.slice(i,i+3).join('')]){ z[i+2]=z[i]; sure[i+1]=false; axa.push(i+1); } }
