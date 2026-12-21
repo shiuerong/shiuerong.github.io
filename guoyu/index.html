@@ -186,6 +186,10 @@ button{font-family:inherit;color:inherit}
 .fcard{width:min(420px,100%);min-height:min(420px,90vw);border:4px solid var(--card-line);border-radius:24px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:pointer;font-size:2.6rem}
 .fcard .tag{font-size:.3em;color:#4f5f55;font-family:var(--font-ui)}
 .fcard .pic{width:100%}
+/* 芫荽體、注音體只有一種粗細，加粗是電腦硬描粗，筆畫會黏在一起：作答區的字和注音一律不加粗 */
+#stage :is(.zh,.hz,.stext,.clause,.skey,.blk,h2,.big,.hzbig,.zw){font-weight:400!important}
+html.zy body{font-synthesis-weight:none}
+html.zy #stage *{font-weight:400!important}
 /* 翻卡：大字、不加粗（筆畫才不會黏在一起）；正面背面的字一樣大、位置一樣 */
 .fcard.big{container-type:inline-size;width:min(560px,100%);height:clamp(440px,58vh,560px);min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:6px;padding:14px;font-size:1rem}
 .fcard.big .tag{font-size:1.1rem}
@@ -707,7 +711,7 @@ const blkKey=(c,iv)=>{ const b=c.replace(/[，。？！、：；…]+$/,''); ret
 function sayBlk(el,key,then){ speak(key,null,()=>{ el.classList.remove('saying'); if(then) then(); },60); el.classList.add('saying'); }
 const sayBtn = (key,label='聽聲音') => `<button class="say" type="button" data-id="${String(key).replace(/"/g,'&quot;')}" aria-label="${label}">${ICON.spk}</button>`;
 document.addEventListener('click',e=>{ const b=e.target.closest('.say[data-id]'); if(b){ e.stopPropagation(); speak(b.dataset.id,b); return; } const w=e.target.closest('.blk[data-blk]'); if(w){ e.stopPropagation(); sayBlk(w,w.dataset.blk); return; } const c=e.target.closest('.clause[data-say]'); if(c){ e.stopPropagation(); document.querySelectorAll('.clause.on').forEach(x=>x.classList.remove('on')); c.classList.add('on'); speak(c.dataset.say,null,()=>c.classList.remove('on')); } },true);
-const AV='1221d';
+const AV='1221e';
 let HUSH=false, beepEnd=0; let QUIET=store.get('g1.quiet')==='1';
 function beep(ok){ if(QUIET||HUSH) return; try{ AC(); if(ac.state!=='running') ac.resume(); beepEnd=ac.currentTime+.32; const ns=ok?[660,880]:[240,180];
   ns.forEach((f,i)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.type=ok?'triangle':'square'; o.frequency.value=f; const t=ac.currentTime+i*.12;
