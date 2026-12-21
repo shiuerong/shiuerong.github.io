@@ -2155,7 +2155,7 @@ const ZY = ((D) => {
     for (let i = 0; i < t.length; i++){
       const c = t[i], prev = t.slice(0,i).replace(/\s+$/,'').slice(-1), next = t[i+1] || '';
       if (c === '一'){
-        if (!/[一-鿿]/.test(next) || (NUM.includes(next) && !(next === '百' && !NUM.includes(prev || 'x'))) || (prev && NUM.includes(prev)) || (prev && '第統唯單逐萬'.includes(prev)) || t.slice(i+1,i+3) === '年級' || t.slice(i-2,i) === '星期' || next === '月') rd[i] = 'yi1';
+        if (!/[一-鿿]/.test(next) || (NUM.includes(next) && !(next === '百' && !NUM.includes(prev || 'x'))) || (prev && NUM.includes(prev)) || (prev && '第統唯單逐萬'.includes(prev)) || t.slice(i+1,i+3) === '年級' || (/[上下]/.test(next) && /^[、第冊（(・＋]/.test(t[i+2] || '') && !/[一-鿿]/.test(prev || '')) || t.slice(i-2,i) === '星期' || next === '月') rd[i] = 'yi1';
         else { const bt = baseTone(i+1); rd[i] = bt === '4' ? 'yi2' : (bt ? 'yi4' : 'yi1'); }
       }
       if (c === '不'){ rd[i] = baseTone(i+1) === '4' ? 'bu2' : 'bu4'; }
