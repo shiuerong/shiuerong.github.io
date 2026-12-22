@@ -15,7 +15,7 @@
 
 - 2026-11-19 從 Claude 網頁搬過來。首頁課卡改連 `guoyu/`、`ciyu/`；引擎「分享練習」產生的網址改成 `https://shiuerong.github.io/guoyu/#…`。
 - 仍留在 Claude 網頁、首頁直接連過去的：班級與我課文指讀影片。
-- `ziyin/`：字音小遊戲（2026-12-22 加入，首頁課卡改連這裡，學生用這個網址）。老師加課、改課、自動配詞仍在 Claude 版 claude.ai/artifact/4UFVGLpo3NvRKsr4YT2i6d，改完要同步過來（只換 `PAGE_URL`、加不加粗那一行）。GitHub 版的學習紀錄只存在該台裝置。
+- `ziyin/`：字音小遊戲（2026-12-22 加入，首頁課卡改連這裡，學生用這個網址）。老師加課、改課、自動配詞仍在 Claude 版 claude.ai/artifact/4UFVGLpo3NvRKsr4YT2i6d，改完要同步過來（只搬 `id="data"`、`id="catalog"` 兩段資料，不要整檔覆蓋：GitHub 版另有「分享這一課」按鈕、不加粗、`PAGE_URL` 和課次連結的修正）。GitHub 版的學習紀錄只存在該台裝置。
 - `yuwen/`：語文遊戲樂園（2026-11-19 搬來；舊網址 claude.ai/artifact/V1pn6VRB6zjCzbahnxCcd7）。老師專區 QR 連結自動填本頁網址。
 - 大約是幾百的「下載學習單」在 GitHub 上改成直接打開 ws/worksheet.pdf。
 - 每年更新：匯入頁下載的 `lessons.json`、`pics.json` 放進 `guoyu/data/`，圖片放 `guoyu/img/`；改了圖或錄音要把 `guoyu/index.html` 的 `AV` 版本號加一。

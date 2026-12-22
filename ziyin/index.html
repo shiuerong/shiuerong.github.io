@@ -290,6 +290,17 @@ html[data-bpmf="1"] .choice .sign{font-size:2.1rem}
       <div class="row">
         <label for="setsel" class="fl">題目</label>
         <select id="setsel"></select>
+        <button type="button" data-act="share" id="sharebtn" aria-expanded="false" aria-controls="sharebox"><span class="ic" aria-hidden="true" data-ic="link"></span>分享這一課</button>
+      </div>
+      <div id="sharebox" class="subcard qrbox hidden">
+        <p id="sharename"></p>
+        <img id="shareimg" alt="這一課的 QR code">
+        <p class="note">用平板掃描，就會直接開這一課。</p>
+        <input type="text" id="sharelink" class="txt" readonly aria-label="這一課的連結">
+        <div class="row" style="justify-content:center">
+          <button type="button" data-act="sharecopy"><span class="ic" aria-hidden="true" data-ic="link"></span><span id="sharecopytxt">複製連結</span></button>
+          <button type="button" data-act="shareclose"><span class="ic" aria-hidden="true" data-ic="check"></span>關閉</button>
+        </div>
       </div>
       <div class="row">
         <label for="stusel" class="fl">學生</label>
@@ -2732,15 +2743,24 @@ function publish(){
 })();
 
 /* ---------- QR code ---------- */
-function drawQR(text){
+function drawQR(text,img,box){
+  img=img||$("qrimg"); box=box||$("qrbox");
   try{
     var q=window.QRMake(text), n=q.getModuleCount(), s=10, m=4, cv=document.createElement("canvas");
     cv.width=cv.height=(n+m*2)*s; var cx=cv.getContext("2d");
     cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); cx.fillStyle="#000";
     for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) cx.fillRect((c+m)*s,(r+m)*s,s,s);
-    $("qrimg").src=cv.toDataURL("image/png"); $("qrbox").classList.remove("hidden");
-  }catch(e){ $("qrbox").classList.add("hidden"); }
+    img.src=cv.toDataURL("image/png"); box.classList.remove("hidden");
+  }catch(e){ box.classList.add("hidden"); }
 }
+function shareShow(on){
+  $("sharebtn").setAttribute("aria-expanded",on?"true":"false");
+  if(!on){ $("sharebox").classList.add("hidden"); return; }
+  var id=$("setsel").value, s=getSet(id), link=PAGE_URL+"#set-"+id;
+  $("sharename").textContent=s?s.name:""; $("sharelink").value=link; $("sharecopytxt").textContent="複製連結";
+  drawQR(link,$("shareimg"),$("sharebox"));
+}
+$("setsel").addEventListener("change",function(){ if(!$("sharebox").classList.contains("hidden")) shareShow(true); });
 /* ---------- 字庫 ---------- */
 var CATALOG=[];
 try{ CATALOG=JSON.parse(document.getElementById("catalog").textContent)||[]; }catch(e){}
@@ -2816,6 +2836,12 @@ document.addEventListener("click",function(e){
     case "rmimg": delete DATA.imgs[b.dataset.key]; renderRows(); flash($("teachmsg"),"圖拿掉了，記得按「儲存給學生」",true); break;
     case "hear": speak(promptText({c:b.dataset.key, w:b.dataset.w})); break;
     case "publish": publish(); break;
+    case "share": shareShow($("sharebox").classList.contains("hidden")); break;
+    case "shareclose": shareShow(false); $("sharebtn").focus(); break;
+    case "sharecopy":
+      var sl=$("sharelink"), sok=function(){ $("sharecopytxt").textContent="已複製"; }, sng=function(){ sl.focus(); sl.select(); toast("請長按上面的連結來複製"); };
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(sl.value).then(sok,sng); else sng();
+      break;
     case "copylink":
       var link=PAGE_URL+"#set-"+editId;
       var lb=$("linkbox"); lb.value=link; lb.classList.remove("hidden");
