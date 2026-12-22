@@ -1,9 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+/* 全頁不加粗：字型只有一種粗細，硬加粗筆畫會黏在一起（老師 2026-12-22 定案） */
+*{font-weight:400;font-synthesis:none}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 [hidden]{display:none!important}
 </style><style id="cuteic">button .ic{display:inline-flex!important;width:1.8em!important;height:1.8em!important;flex:none;vertical-align:-.5em;margin:0 .3em 0 0!important;padding:0!important;font-size:inherit!important}
 button .ic.post{margin:0 0 0 .3em!important}
 button .ic svg{width:100%;height:100%;overflow:visible;background:#fffdf8;border-radius:50%;padding:2px;box-sizing:border-box}
-button .ic.zyc{align-items:center;justify-content:center;width:1.5em!important;height:1.5em!important;border-radius:50%;background:#fffdf8;color:#3b2a25!important;font-weight:700;border:2px solid #3b2a25;line-height:1;box-sizing:border-box}
+button .ic.zyc{align-items:center;justify-content:center;width:1.5em!important;height:1.5em!important;border-radius:50%;background:#fffdf8;color:#3b2a25!important;font-weight:400;border:2px solid #3b2a25;line-height:1;box-sizing:border-box}
 button.mic .ic.spkic,button.spk .ic.spkic{margin:0!important;width:88%!important;height:88%!important;vertical-align:0}
 button.mic.withtext .ic.spkic{width:1.8em!important;height:1.8em!important;margin-right:.3em!important}
 button.mic{width:46px;height:46px}
@@ -89,7 +92,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 input[type=range]{width:100%;height:36px;accent-color:var(--dot)}
 .stars{font-size:1.412rem;letter-spacing:2px;color:var(--t)}
 .lvl .btn{font-size:0.882rem;min-height:42px;padding:6px 12px}
-.lvl .btn[aria-pressed="true"]{border-color:var(--h);color:var(--h);font-weight:700}
+.lvl .btn[aria-pressed="true"]{border-color:var(--h);color:var(--h);font-weight:400}
 .story{font-size:1.176rem;margin:0}
 
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -106,7 +109,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--dot)}
 html.zy{--display:"BpmfZY","Huninn","Microsoft JhengHei",sans-serif;--body:"BpmfZY","PingFang TC","Microsoft JhengHei",sans-serif}
 html.zy .bar,html.zy .bar *{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif!important}
 /* 工具列：同一個字級、同一個高度（A 大小按鈕例外，用來示意字的大小） */
-.bar .btn,.bar .fs.rate button,.bar .fs .lab{font-size:1.059rem;font-weight:700;min-height:48px}
+.bar .btn,.bar .fs.rate button,.bar .fs .lab{font-size:1.059rem;font-weight:400;min-height:48px}
 .bar .btn{padding:6px 16px}
 .fs.rate button{min-width:56px}
 .bar .fs .lab{color:var(--ink)}
@@ -116,7 +119,7 @@ html.zy .say,html.zy .story{line-height:2}
 .hero svg{margin-top:4px}
 .track-rail{stroke:var(--rail)}.track-sleeper{stroke:var(--sleeper)}
 .fs{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.fs button{border:none;background:transparent;color:var(--ink);min-width:46px;min-height:44px;cursor:pointer;font-weight:700;font-family:var(--body)}
+.fs button{border:none;background:transparent;color:var(--ink);min-width:46px;min-height:44px;cursor:pointer;font-weight:400;font-family:var(--body)}
 .fs .lab{display:grid;place-items:center;padding:0 12px;font-size:0.882rem;color:var(--muted);border-right:2px solid var(--line)}
 .fs button[aria-pressed="true"]{background:var(--h);color:#fff}
 .panel{border-top:7px solid var(--stage,var(--h))}
@@ -124,7 +127,7 @@ html.zy .say,html.zy .story{line-height:2}
 .paperbox{border-top-color:var(--t)}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .pages figure{margin:0;display:flex;flex-direction:column;gap:6px}
-.pages figcaption{font-weight:700}
+.pages figcaption{font-weight:400}
 .pages img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 summary{cursor:pointer;font-family:var(--display);font-size:1.176rem}
@@ -272,7 +275,7 @@ details p{margin:8px 0}
     <div class="h2row"><h2>第 6 關：乘法估一估</h2><button class="spk" data-read="5" aria-label="唸題目"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <p class="goal">先把數變成「整百」，再用整百來乘，就很好算。</p>
     <p class="story" id="q5"></p>
-    <p class="say" id="step5" style="font-weight:700"></p>
+    <p class="say" id="step5" style="font-weight:400"></p>
     <div class="row" id="opt5" style="justify-content:center"></div>
     <div class="svgbox"><svg id="svg5" viewBox="0 0 600 200" aria-hidden="true"></svg></div>
     <p class="say" id="say5"></p>

@@ -1,10 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+/* 全頁不加粗：字型只有一種粗細，硬加粗筆畫會黏在一起（老師 2026-12-22 定案） */
+*{font-weight:400;font-synthesis:none}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .games.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr))!important}
 /* 可愛圖示（cute-button-icons） */
 .ic{display:inline-flex;width:1.6em;height:1.6em;flex:none;vertical-align:-.35em}
 .ic svg{width:100%!important;height:100%!important;overflow:visible;background:none!important;padding:0!important}
 button[aria-pressed="true"] .ic svg,:root[data-contrast="high"] .ic svg{background:#fffdf8!important;border-radius:50%;padding:2px!important}
-.zyic{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:#fffdf8;color:#3b2a25;font-weight:700;border:2px solid #3b2a25;flex:none;line-height:1}
+.zyic{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:#fffdf8;color:#3b2a25;font-weight:400;border:2px solid #3b2a25;flex:none;line-height:1}
 .mode[aria-pressed="true"]::before{content:""!important;display:inline-block;border-left:.5em solid currentColor;border-top:.32em solid transparent;border-bottom:.32em solid transparent;margin-right:.25em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.3em}
 
@@ -67,7 +70,7 @@ button,a{font-family:inherit}
 .tool{min-height:52px;min-width:52px;border:3px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:4px 14px;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .tool[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .sizes{display:inline-flex;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
-.sizes button{min-height:46px;min-width:52px;font-size:.8rem;border:none;background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+.sizes button{min-height:46px;min-width:52px;font-size:.8rem;border:none;background:transparent;color:var(--ink);cursor:pointer;font-weight:400}
 .sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .sizes .s1{font-size:.75rem}.sizes .s2{font-size:.95rem}.sizes .s3{font-size:1.15rem}
 /* breadcrumb + back */
