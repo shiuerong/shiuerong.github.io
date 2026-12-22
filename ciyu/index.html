@@ -731,8 +731,8 @@ function xcPrint(){ const D=XCD(); let h=`<div class="wshead"><span>${T(D.head||
 function xcDlg(){ const D=XCD(); let d=document.getElementById('wsdlg'); if(d) d.remove();
   d=document.createElement('div'); d.id='wsdlg'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','下載學習單');
   d.innerHTML=`<div class="wsbox"><h2 class="ask">${T('下載學習單')}</h2><p class="note">${T('選一種格式：')}</p>
-    <a class="big go" href="ws/${D.wsfile}" download="${esc(D.wsname)}"><span class="ic" aria-hidden="true" data-ic="save"></span>${T('Word 檔（可以修改）')}</a>
-    <button class="big go" data-w="pdf"><span class="ic" aria-hidden="true" data-ic="save"></span>${T('PDF（列印或存成 PDF）')}</button>
+    <a class="big go" href="ws/${D.wsfile}" download="${esc(D.wsname)}"><span class="ic" aria-hidden="true" data-ic="save"></span>${T('Word 檔')}</a>
+    <button class="big go" data-w="pdf"><span class="ic" aria-hidden="true" data-ic="save"></span>${T('PDF 檔')}</button>
     <button class="big" data-w="close"><span class="ic" aria-hidden="true" data-ic="cross"></span>${T('關閉')}</button></div>`;
   document.body.appendChild(d); paintIcons(d);
   d.addEventListener('click',e=>{ const b=e.target.closest('[data-w],a'); if(e.target===d||(b&&b.dataset.w==='close')||(b&&b.tagName==='A')){ setTimeout(()=>d.remove(),b&&b.tagName==='A'?300:0); return; } if(b&&b.dataset.w==='pdf'){ d.remove(); xcPrint(); } });
