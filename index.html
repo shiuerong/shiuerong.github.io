@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.games.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr))!important}
 /* 可愛圖示（cute-button-icons） */
 .ic{display:inline-flex;width:1.6em;height:1.6em;flex:none;vertical-align:-.35em}
 .ic svg{width:100%!important;height:100%!important;overflow:visible;background:none!important;padding:0!important}
@@ -162,6 +163,7 @@ h2.page{font-size:1.5rem;margin:0;font-weight:400;display:flex;align-items:cente
 
 /* 注音字型（注音芫荽體 OFL）：開啟注音時改用含注音的字型；多音字由程式依詞語自動選讀音 */
 @font-face{font-family:"BpmfZY";src:url("zy.woff") format("woff");font-display:swap}
+@font-face{font-family:"BpmfZY";src:url("zy2.woff") format("woff");font-display:swap;unicode-range:U+65CB,U+5F8B,U+5320,U+65CF}
 html.zy{--font:"BpmfZY","Huninn","Microsoft JhengHei",sans-serif}
 html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
 </style>
@@ -202,7 +204,11 @@ html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
     {"id": "kx1", "title": "康軒首冊・第一冊", "meta": "首冊・語詞、注音符號、聲調\n一上・語詞、生字、句型", "thumb": "kx1", "href": "guoyu/", "sections": []},
      {"id": "chengyu", "title": "成語故事屋", "meta": "一上、一下、二上・聽故事、推理成語", "thumb": "chengyu", "href": "chengyu/", "sections": []},
     {"id": "kx5", "title": "康軒第五冊", "meta": "三上・語詞辨析（相似相反、理解語詞、選詞填寫）", "thumb": "kx5", "href": "ciyu/", "sections": []},
-    {"id": "kx7", "title": "康軒第七冊", "meta": "四上・成語・四字語詞（第十到十二課）", "thumb": "kx7", "href": "https://claude.ai/artifact/Xr5WQ2z1Y7XwrqCACFVisf", "sections": []},
+    {"id": "kx7", "title": "康軒第七冊", "meta": "四上・第十到十二課", "thumb": "kx7", "sections": [
+      {"key": "v", "title": "第十課　奇幻旋律", "sub": "成語・四字語詞，「扁」的字族", "games": [["idiom", "成語・四字語詞", "https://claude.ai/artifact/Xr5WQ2z1Y7XwrqCACFVisf#L10"], ["bian", "「扁」字家族", "https://claude.ai/artifact/NRWrWY7kmWXq5Sz6ozZAwX"]]},
+      {"key": "p1", "title": "第十一課　兔子先生等等我", "sub": "成語・四字語詞", "games": [["idiom", "成語・四字語詞", "https://claude.ai/artifact/Xr5WQ2z1Y7XwrqCACFVisf#L11"]]},
+      {"key": "p2", "title": "第十二課　老鞋匠和小精靈", "sub": "成語・四字語詞", "games": [["idiom", "成語・四字語詞", "https://claude.ai/artifact/Xr5WQ2z1Y7XwrqCACFVisf#L12"]]}
+    ]},
     {
      "id": "banji",
      "title": "班級與我",
@@ -2009,6 +2015,8 @@ const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return n
 const SPK='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 17h9l13-11v36L13 31H4z" fill="#7cc4f0" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 17q6 7 0 14" fill="none" stroke="#3b2a25" stroke-width="4.5" stroke-linecap="round"/><path d="M38 10q11 14 0 28" fill="none" stroke="#3b2a25" stroke-width="4.5" stroke-linecap="round"/></svg>';
 const BACK='<span class="ic" aria-hidden="true">'+'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 22 24 7l18 15" fill="#f07c6c" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 20v20a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V20L24 10z" fill="#fff3dc" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 22 24 7l18 15" fill="none" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="31" width="8" height="12" rx="3" fill="#c98a5a" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20.4" cy="23" r="1.4400000000000002" fill="#3b2a25"/><circle cx="27.6" cy="23" r="1.4400000000000002" fill="#3b2a25"/><path d="M21.84 25.7q2.16 1.9800000000000002 4.32 0" fill="none" stroke="#3b2a25" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="17.25" cy="25.25" rx="1.8" ry="1.1700000000000002" fill="#ff9fb0"/><ellipse cx="30.75" cy="25.25" rx="1.8" ry="1.1700000000000002" fill="#ff9fb0"/></svg>'+'</span>';
 const ICON = {
+ idiom:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="5" fill="#fff" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 37l11-12 8 8 5-5 9 9z" fill="#8fd18a" stroke="#3b2a25" stroke-width="2.5" stroke-linejoin="round"/><circle cx="33" cy="17" r="4" fill="#ffd45c" stroke="#3b2a25" stroke-width="2.2"/></svg>',
+ bian:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v23H8z" fill="#f2dcae" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 21l7-14h26l7 14z" fill="#7cc4f0" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="24" width="22" height="8" rx="2" fill="#8a4a36" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 28h12" stroke="#ffd45c" stroke-width="3" stroke-linecap="round"/><path d="M19 43v-7h10v7" fill="#c98a5a" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>',
  flash:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="26" height="32" rx="5" fill="#ffd54a" stroke="#1f2a33" stroke-width="2.5"/><rect x="16" y="6" width="26" height="32" rx="5" fill="#fff" stroke="#1f2a33" stroke-width="2.5"/><path d="M24 22h10M24 28h7" stroke="#1f2a33" stroke-width="2.5" stroke-linecap="round"/></svg>',
  match:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="16" height="12" rx="4" fill="#7fd3ff" stroke="#1f2a33" stroke-width="2.5"/><rect x="29" y="28" width="16" height="12" rx="4" fill="#ff9fc4" stroke="#1f2a33" stroke-width="2.5"/><path d="M19 14c8 0 4 20 10 20" fill="none" stroke="#1f2a33" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="14" r="3" fill="#1f2a33"/><circle cx="29" cy="34" r="3" fill="#1f2a33"/></svg>',
  unjumble:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="18" width="12" height="12" rx="3" fill="#8be08b" stroke="#1f2a33" stroke-width="2.5"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#ffd54a" stroke="#1f2a33" stroke-width="2.5"/><rect x="32" y="18" width="12" height="12" rx="3" fill="#ff9fc4" stroke="#1f2a33" stroke-width="2.5"/><path d="M10 12l4-4 4 4M30 36l4 4 4-4" fill="none" stroke="#1f2a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2237,7 +2245,7 @@ function lesson(s,l){
     <section class="section ${sec.key}" aria-labelledby="h-${sec.key}">
       <div class="sechead"><span class="num" aria-hidden="true"><span>${i+1}</span></span>
         <h3 id="h-${sec.key}">${esc(sec.title)}<small>${esc(sec.sub)}</small></h3>${spk(sec.title)}</div>
-      <div class="games">${sec.games.map(([m,name,url])=>`
+      <div class="games${l.id==='kx7'?' wide':''}">${sec.games.map(([m,name,url])=>`
         <a class="game" href="${url?esc(url):DATA.gameBase+'#'+l.id+'-'+sec.key+'-'+m}"${url?' data-ext="1"':''} target="_blank" rel="noopener" aria-label="${esc(sec.title)}：${esc(name)}（開新分頁）">
           ${ICON[m]||''}<span class="gname">${esc(name)}</span></a>`).join('')}</div>
     </section>`).join('')}`;
