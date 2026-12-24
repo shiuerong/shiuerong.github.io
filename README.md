@@ -34,3 +34,6 @@
 - 2026-12-24：「白」字族 A 組：網頁 https://claude.ai/artifact/ECrWfBNJ8iMHvBC6Mf1TFM （留在 Claude 網頁），學習單 `zizu/ws/白字族學習單-A`，首頁「字族」課卡 A 組。
 - 2026-12-24：「巴」字族 A 組：網頁 https://claude.ai/artifact/K7JyjS9A44mZwwQLSSNdZL （留在 Claude 網頁），學習單 `zizu/ws/巴字族學習單-A`，首頁「字族」課卡 A 組。
 - 2026-12-24：「可」字族 A 組：網頁 https://claude.ai/artifact/X2YCuxumvBYsZYf3sCkeco （留在 Claude 網頁），學習單 `zizu/ws/可字族學習單-A`，首頁「字族」課卡 A 組。
+- 2026-12-24（搬家）：八個字族網頁和第七冊「成語・四字語詞」從 Claude 網頁搬到這裡，因為從 Claude 開會先跳外框、關掉回不到教室。字族在 `zizu/代號/`（bao、ma、qing、zhu、bai、ba、ke、bian），成語・四字語詞在 `sizi/`（#L10～#L12 指定課次）。以後只更新這裡；Claude 舊網頁留著不再更新。上面寫「留在 Claude 網頁」的說明以這一條為準。
+  - 字族網頁的錄音拆成同資料夾的 `au.js`（網頁先開，錄音在背景下載）。重新產生：先做單檔網頁，再用字族教材包技能的 `scripts/tosite.py`。
+  - 「每日認字」紀錄存在各台裝置，換網址後重新開始。
