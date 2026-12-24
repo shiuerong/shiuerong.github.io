@@ -33,3 +33,4 @@
 - 2026-12-24：五份字族學習單（包、馬、青、主 A 組，扁 B 組）的注音改成直書（圖片，聲調放大），四個 A 組網頁的單獨注音也改直書；「馬」「包」網頁的「媽媽」第二字改輕聲錄音。
 - 2026-12-24：「白」字族 A 組：網頁 https://claude.ai/artifact/ECrWfBNJ8iMHvBC6Mf1TFM （留在 Claude 網頁），學習單 `zizu/ws/白字族學習單-A`，首頁「字族」課卡 A 組。
 - 2026-12-24：「巴」字族 A 組：網頁 https://claude.ai/artifact/K7JyjS9A44mZwwQLSSNdZL （留在 Claude 網頁），學習單 `zizu/ws/巴字族學習單-A`，首頁「字族」課卡 A 組。
+- 2026-12-24：「可」字族 A 組：網頁 https://claude.ai/artifact/X2YCuxumvBYsZYf3sCkeco （留在 Claude 網頁），學習單 `zizu/ws/可字族學習單-A`，首頁「字族」課卡 A 組。
