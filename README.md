@@ -28,3 +28,4 @@
 - 2026-12-22：全站網頁的標題、按鈕、題目都不加粗（粉圓、芫荽只有一種粗細，硬加粗筆畫會黏）。唯一例外是加法作業單「列印出來的算式數字」。成語故事屋只改 GitHub 版。
 - 2026-12-24：首頁國語加「字族」課卡（id `zizu`，排在康軒第七冊後面），分 A 組（「包」）、B 組（「扁」），連到 Claude 網頁。新的字族加在這張課卡對應組別的 games 裡。
 - 2026-12-24：「馬」字族 A 組：網頁 https://claude.ai/artifact/Xyej7PRJ44WmDTkHkZqzg9 （留在 Claude 網頁），學習單 `zizu/ws/馬字族學習單-A`，首頁「字族」課卡 A 組。
+- 2026-12-24：「青」字族 A 組：網頁 https://claude.ai/artifact/Cp3CxWa2de4fy8KDfRfBq8 （留在 Claude 網頁），學習單 `zizu/ws/青字族學習單-A`，首頁「字族」課卡 A 組。
