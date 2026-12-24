@@ -14,7 +14,7 @@
 | `/jiafa/` | 加法作業單產生器（和的範圍自訂、手指圖、點數法紅點，A4 列印；2026-12-14 新增，參考陳東甫老師 Gemini 版重做） | 無（直接放這裡，claude.ai 網頁會擋列印鈕） |
 
 - 2026-11-19 從 Claude 網頁搬過來。首頁課卡改連 `guoyu/`、`ciyu/`；引擎「分享練習」產生的網址改成 `https://shiuerong.github.io/guoyu/#…`。
-- 仍留在 Claude 網頁、首頁直接連過去的：班級與我課文指讀影片。
+- `zhidu/`：班級與我課文指讀（2026-12-24 從 Claude 網頁搬來，含影片 banji.mp4；舊網頁不再更新）。首頁已沒有連到 Claude 的課卡。
 - `ziyin/`：字音小遊戲（2026-12-22 加入，首頁課卡改連這裡，學生用這個網址）。老師加課、改課、自動配詞仍在 Claude 版 claude.ai/artifact/4UFVGLpo3NvRKsr4YT2i6d，改完要同步過來（只搬 `id="data"`、`id="catalog"` 兩段資料，不要整檔覆蓋：GitHub 版另有「分享這一課」按鈕、不加粗、`PAGE_URL` 和課次連結的修正）。GitHub 版的學習紀錄只存在該台裝置。
 - `yuwen/`：語文遊戲樂園（2026-11-19 搬來；舊網址 claude.ai/artifact/V1pn6VRB6zjCzbahnxCcd7）。老師專區 QR 連結自動填本頁網址。
 - 大約是幾百的「下載學習單」在 GitHub 上改成直接打開 ws/worksheet.pdf。
