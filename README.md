@@ -30,4 +30,4 @@
 - 2026-12-24：「馬」字族 A 組：網頁 https://claude.ai/artifact/Xyej7PRJ44WmDTkHkZqzg9 （留在 Claude 網頁），學習單 `zizu/ws/馬字族學習單-A`，首頁「字族」課卡 A 組。
 - 2026-12-24：「青」字族 A 組：網頁 https://claude.ai/artifact/Cp3CxWa2de4fy8KDfRfBq8 （留在 Claude 網頁），學習單 `zizu/ws/青字族學習單-A`，首頁「字族」課卡 A 組。
 - 2026-12-24：「主」字族 A 組：網頁 https://claude.ai/artifact/981HhoLEAVvAtyMgV6QR6d （留在 Claude 網頁），學習單 `zizu/ws/主字族學習單-A`，首頁「字族」課卡 A 組。
-- 2026-12-24：五份字族學習單（包、馬、青、主 A 組，扁 B 組）的注音改成直書；「馬」「包」網頁的「媽媽」第二字改輕聲錄音。
+- 2026-12-24：五份字族學習單（包、馬、青、主 A 組，扁 B 組）的注音改成直書（圖片，聲調放大），四個 A 組網頁的單獨注音也改直書；「馬」「包」網頁的「媽媽」第二字改輕聲錄音。
