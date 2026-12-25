@@ -267,6 +267,7 @@ let ZYON=false;
 function zyStr(t){ const L=DATA.zm[t]; const ch=[...t]; if(!ZYON) return ch; return ch.map((c,i)=>{ const n=L&&L[i]; return n?c+String.fromCodePoint(0xE01E0+n):c; }); }
 const T = t => esc(zyStr(t).join(''));
 // ---------- 朗讀：只用國語（臺灣） ----------
+let auFail=false; // 沒錄到音、改用裝置語音時才出現「換聲音」
 const TW_NAME=/Taiwan|臺灣|台灣|HsiaoChen|HsiaoYu|Yating|Mei-?Jia|Hanhan|Zhiwei|YunJhe/i;
 const NOT_TW=/zh[-_](CN|HK|SG|MO)|cmn[-_]CN|yue|Hans|China|Mainland|普通话|Hong ?Kong|粤|粵|Xiaoxiao|Yunxi|Yunyang|Xiaoyi|Tingting|Sinji|Liang/i;
 let tw=null, RATE=+(store.get('sd.rate')||0.85), QUIET=store.get('sd.quiet')==='1';
@@ -275,13 +276,13 @@ function pickVoice(){ if(!('speechSynthesis' in window)) return; const vs=speech
   const sc=v=>(/HsiaoChen|HsiaoYu|Yating|Mei-?Jia|Hanhan|female|女/i.test(v.name)?6:0)+(/Natural|Online|Neural/i.test(v.name)?4:0)+(/Google/i.test(v.name)?2:0);
   twList=c.sort((a,b)=>sc(b)-sc(a)); const sv=store.get('sd.voice'); tw=twList.find(v=>v.name===sv)||twList[0]||null; vcBadge(); }
 let twList=[];
-function vcBadge(){ const b=document.getElementById('vcBtn'); if(!b) return; b.hidden=!twList.length; if(tw){ let l=b.querySelector('.vlab'); if(!l){ l=document.createElement('span'); l.className='vlab'; [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.remove(); }); b.append(l); } l.textContent='換聲音 '+(twList.indexOf(tw)+1)+'/'+twList.length; } }
+function vcBadge(){ const b=document.getElementById('vcBtn'); if(!b) return; b.hidden=!auFail||!twList.length; if(tw){ let l=b.querySelector('.vlab'); if(!l){ l=document.createElement('span'); l.className='vlab'; [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.remove(); }); b.append(l); } l.textContent='換聲音 '+(twList.indexOf(tw)+1)+'/'+twList.length; } }
 document.addEventListener('click',e=>{ if(!e.target.closest('#vcBtn')||!twList.length) return; if(twList.length<2){ oneVoiceTip(); return; } tw=twList[(twList.indexOf(tw)+1)%twList.length]; store.set('sd.voice',tw.name); vcBadge(); try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('你好，我是這個聲音。'); u.voice=tw; u.lang=tw.lang||'zh-TW'; u.rate=RATE; speechSynthesis.speak(u); }catch(err){} });
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.addEventListener?.('voiceschanged',pickVoice); }
 function sayText(t){ let s=t; for(const [a,b] of DATA.tts) s=s.split(a).join(b); return s.replace(/＋/g,'加').replace(/－/g,'減').replace(/×/g,'乘以').replace(/＝/g,'等於'); }
 // 老師錄好的音（數讀題錄音）：有錄音就先用錄音，沒有才用臺灣語音
 let AUD={}, curAudio=null;
-fetch('audio.json').then(r=>r.json()).then(d=>{AUD=d;}).catch(()=>{});
+fetch('audio.json?v=12eb3b92').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{AUD=d;}).catch(()=>{});
 function stopAll(){ try{ speechSynthesis.cancel(); }catch(e){} if(curAudio){ curAudio.pause(); curAudio=null; } document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on')); }
 function playList(keys, btn){ stopAll(); if(btn) btn.classList.add('on'); let i=0;
   const next=()=>{ if(i>=keys.length){ btn&&btn.classList.remove('on'); curAudio=null; return; } const a=new Audio('data:audio/mpeg;base64,'+AUD[keys[i++]]); a.playbackRate=RATE===1?1:0.85; try{a.preservesPitch=true;}catch(e){} curAudio=a; a.onended=next; a.onerror=next; a.play().catch(()=>{ btn&&btn.classList.remove('on'); }); };
@@ -291,6 +292,7 @@ function speak(text, btn){
   if(AUD[text]) return playList([text],btn);
   if(parts.length>1 && parts.every(p=>AUD[p])) return playList(parts,btn);
   if(curAudio){ curAudio.pause(); curAudio=null; }
+  auFail=true; vcBadge();
   if(!('speechSynthesis' in window)) return;
   if(!tw) pickVoice();
   if(!tw){ const m=$('#voiceMsg'); m.hidden=false; m.innerHTML=T('這台平板（電腦）沒有臺灣國語語音，請到設定新增「中文（台灣）」語音。'); return; }
