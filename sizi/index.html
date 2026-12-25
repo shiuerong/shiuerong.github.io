@@ -110,7 +110,7 @@ main{position:relative;padding-right:100px}
 <button class="sz1" data-z="1" aria-label="字級小">A</button><button class="sz2" data-z="1.25" aria-label="字級中">A</button><button class="sz3" data-z="1.5" aria-label="字級大">A</button>
 <button id="hc" aria-pressed="false"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 7a17 17 0 0 1 0 34z" fill="#3b2a25"/><circle cx="24" cy="24" r="17" fill="none" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>高對比</button>
 <button id="bp" aria-pressed="false"><span class="zyic" aria-hidden="true">ㄅ</span>注音</button>
-<button id="rate"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="22" cy="28" rx="15" ry="11" fill="#8fd18a" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 26l8-6 8 6-8 6z" fill="#c8eebd" stroke="#3b2a25" stroke-width="2"/><circle cx="40" cy="25" r="6" fill="#b9e6a6" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="41.5" cy="23.5" r="1.4" fill="#3b2a25"/><path d="M11 38v3M30 38v3" stroke="#3b2a25" stroke-width="4" stroke-linecap="round"/></svg></span>慢</button><button id="voice"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 10h32a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffd0e0" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="20" r="1.6" fill="#3b2a25"/><circle cx="28" cy="20" r="1.6" fill="#3b2a25"/><path d="M21.6 23q2.4 2.2 4.8 0" fill="none" stroke="#3b2a25" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="16.5" cy="22.5" rx="2" ry="1.3" fill="#ff9fb0"/><ellipse cx="31.5" cy="22.5" rx="2" ry="1.3" fill="#ff9fb0"/></svg></span>換聲音</button>
+<button id="rate"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="22" cy="28" rx="15" ry="11" fill="#8fd18a" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 26l8-6 8 6-8 6z" fill="#c8eebd" stroke="#3b2a25" stroke-width="2"/><circle cx="40" cy="25" r="6" fill="#b9e6a6" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="41.5" cy="23.5" r="1.4" fill="#3b2a25"/><path d="M11 38v3M30 38v3" stroke="#3b2a25" stroke-width="4" stroke-linecap="round"/></svg></span>慢</button><button id="voice" hidden><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 10h32a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffd0e0" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="20" r="1.6" fill="#3b2a25"/><circle cx="28" cy="20" r="1.6" fill="#3b2a25"/><path d="M21.6 23q2.4 2.2 4.8 0" fill="none" stroke="#3b2a25" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="16.5" cy="22.5" rx="2" ry="1.3" fill="#ff9fb0"/><ellipse cx="31.5" cy="22.5" rx="2" ry="1.3" fill="#ff9fb0"/></svg></span>換聲音</button>
 </div>
 <div class="bar tabs" id="tabs">
 <select id="les" aria-label="選課次"><option value="10">第10課　奇幻旋律</option><option value="10b">第10課　補充山水語詞</option><option value="11">第11課　兔子先生等等我</option><option value="12">第12課　老鞋匠和小精靈</option></select>
@@ -287,11 +287,24 @@ const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,m.length>30?9000:4000)};
 // 點讀：朗讀用同音字，避免語音唸錯（畫面文字不變）
 const SAY=[['扁舟','偏舟'],['遍野','變野'],['為病所困','圍病所困'],['否極','痞極'],['相印','香印'],['天相','天像'],['彈琴','談琴'],['菲薄','匪博'],['背水','貝水'],['浹背','浹貝'],['長處','常處'],['傍水','棒水'],['「傍」','「棒」']];
+// 預錄臺灣女聲：每課一包 au課號.json，{朗讀文字:mp3的base64}；沒錄到或載入失敗時才用裝置的臺灣語音，這時才出現「換聲音」
+const AUV='fee34ac3',AU={},AUP={},au=new Audio();let tok=0;
+const auLoad=n=>AUP[n]??=fetch('au'+n+'.json?v='+AUV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{AU[n]=d}).catch(()=>{delete AUP[n];$('voice').hidden=false});
 let cur=null;const SS=window.speechSynthesis;
-const quiet=()=>{cur=null;document.querySelectorAll('.sp').forEach(e=>e.classList.remove('sp'));if(SS)SS.cancel()};
+const quiet=()=>{cur=null;document.querySelectorAll('.sp').forEach(e=>e.classList.remove('sp'));if(SS)SS.cancel();tok++;au.onended=null;au.pause()};
 function load(){vs=(SS?SS.getVoices():[]).filter(v=>/^(zh|cmn)([-_]Hant)?[-_]TW/i.test(v.lang))}
 load();if(SS)SS.onvoiceschanged=load;
-function speak(txt,el){load();const same=el&&cur===el;quiet();if(same)return;
+function speak(txt,el){const same=el&&cur===el;quiet();if(same)return;
+ const n=les,my=tok,play=()=>{const b=AU[n]&&AU[n][txt];if(!b){tts(txt,el);return}
+  if(el){cur=el;el.classList.add('sp')}
+  const end=()=>{if(my===tok){cur=null;el&&el.classList.remove('sp')}};
+  au.src='data:audio/mpeg;base64,'+b;au.preservesPitch=true;au.defaultPlaybackRate=au.playbackRate=rate;au.onended=end;au.play().catch(end)};
+ if(AU[n]){play();return}
+ // 錄音還在下載：先放一小段無聲，讓平板允許稍後播放
+ if(el){cur=el;el.classList.add('sp')}
+ au.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';au.play().catch(()=>{});
+ auLoad(n).then(()=>{if(my===tok)play()})}
+function tts(txt,el){load();$('voice').hidden=false;if(el){cur=null;el.classList.remove('sp')}
  if(!vs.length){toast('這台裝置沒有國語（臺灣）語音，不能朗讀。');return}
  const u=new SpeechSynthesisUtterance(SAY.reduce((t,[k,v])=>t.split(k).join(v),txt));u.voice=vs[vi%vs.length];u.lang='zh-TW';u.rate=rate;
  if(el){cur=el;el.classList.add('sp')}
@@ -361,12 +374,12 @@ $('prac').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.say)re
   $('prac').querySelector('.fb').scrollIntoView({block:'nearest'})}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
 // 課次
-function lesson(n){les=n;L=DATA[n];D=L.D;SV={};RD={fill:0,pick:0,match:0};i=0;$('les').value=n;keep({les:n});
+function lesson(n){les=n;auLoad(n);L=DATA[n];D=L.D;SV={};RD={fill:0,pick:0,match:0};i=0;$('les').value=n;keep({les:n});
  document.querySelector('[data-t=pick]').hidden=!L.G.pick;show(0);go('card');scrollTo({top:0})}
 $('les').onchange=e=>lesson(e.target.value);
 const setRate=r=>{rate=r;$('rate').innerHTML=r===1?ic('rabbit')+'快':ic('turtle')+'慢'};
 $('rate').onclick=()=>{quiet();setRate(rate===1?.85:1);keep({rate})};
-$('voice').onclick=()=>{vi++;load();keep({vi});speak('你好，換我來念。');if(vs.length)toast(vs.length>1?`聲音 ${vi%vs.length+1}／${vs.length}`:'這台平板只有一個臺灣國語聲音。iPad 到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（臺灣）」可以下載其他聲音。')};
+$('voice').onclick=()=>{vi++;load();keep({vi});quiet(),tts('你好，換我來念。');if(vs.length)toast(vs.length>1?`聲音 ${vi%vs.length+1}／${vs.length}`:'這台平板只有一個臺灣國語聲音。iPad 到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（臺灣）」可以下載其他聲音。')};
 const setHc=v=>{document.documentElement.classList.toggle('hc',v);$('hc').setAttribute('aria-pressed',v)};
 $('hc').onclick=()=>{const v=!document.documentElement.classList.contains('hc');setHc(v);keep({hc:v})};
 const setBp=v=>{bp=v;document.body.classList.toggle('bp',v);$('bp').setAttribute('aria-pressed',v)};
