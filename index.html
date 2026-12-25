@@ -348,6 +348,70 @@ html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
      ]
     },
     {
+     "id": "shenghuo",
+     "title": "生活小達人",
+     "meta": "三上、三下・社會總複習",
+     "thumb": "backpack",
+     "sections": [
+      {
+       "key": "v",
+       "title": "升級詞",
+       "sub": "認識 24 個書面語",
+       "games": [
+        [
+         "flash",
+         "翻卡"
+        ],
+        [
+         "match",
+         "配對"
+        ],
+        [
+         "quiz",
+         "選擇題"
+        ]
+       ]
+      },
+      {
+       "key": "p1",
+       "title": "換成升級詞",
+       "sub": "把常說的話換成書面語",
+       "games": [
+        [
+         "flash",
+         "翻卡"
+        ],
+        [
+         "unjumble",
+         "重組句子"
+        ]
+       ]
+      },
+      {
+       "key": "p2",
+       "title": "生活小考：是非題",
+       "sub": "對的選「對」，錯的選「錯」",
+       "games": [
+        [
+         "quiz",
+         "是非題"
+        ]
+       ]
+      },
+      {
+       "key": "p3",
+       "title": "生活小考：選擇題",
+       "sub": "選出最好的答案",
+       "games": [
+        [
+         "quiz",
+         "選擇題"
+        ]
+       ]
+      }
+     ]
+    },
+    {
      "id": "zhenzhu",
      "title": "珍珠奶茶",
      "meta": "六上・說明文",
@@ -2085,6 +2149,7 @@ const ZGICON='<svg class="icon" viewBox="0 0 120 120" aria-hidden="true"><rect x
 const THUMB = {
   ziyin:'<svg class="th" viewBox="0 0 200 226" role="img" aria-label="地鼠舉著字卡的圖"><rect x="40" y="14" width="120" height="70" rx="12" fill="#fff" stroke="#3b2a25" stroke-width="6"/><text x="100" y="68" font-size="46" text-anchor="middle" font-weight="700" fill="#3b2a25">字</text><path d="M36 214V140q0-56 64-56t64 56v74z" fill="#6f5446" stroke="#3b2a25" stroke-width="6"/><ellipse cx="100" cy="170" rx="44" ry="34" fill="#a98a78"/><circle cx="80" cy="138" r="6" fill="#1d1a17"/><circle cx="120" cy="138" r="6" fill="#1d1a17"/><ellipse cx="100" cy="158" rx="14" ry="10" fill="#ef8e9c" stroke="#8c3d4a" stroke-width="3"/><path d="M88 176q12 9 24 0" fill="none" stroke="#3b2a25" stroke-width="4" stroke-linecap="round"/><ellipse cx="58" cy="86" rx="20" ry="14" fill="#f1b7a3" stroke="#3b2a25" stroke-width="4"/><ellipse cx="142" cy="86" rx="20" ry="14" fill="#f1b7a3" stroke="#3b2a25" stroke-width="4"/><ellipse cx="100" cy="216" rx="90" ry="10" fill="#3d2b1c"/></svg>',
   shudu:'<svg viewBox="0 0 200 150"><rect x="30" y="14" width="140" height="122" rx="14" fill="#fff" stroke="#1f2a33" stroke-width="4"/><path d="M50 42h100M50 66h100M50 90h60" stroke="#1f2a33" stroke-width="6" stroke-linecap="round"/><rect x="46" y="58" width="44" height="16" rx="4" fill="#ffd54a" opacity=".85"/><circle cx="138" cy="108" r="20" fill="#2a6fb0"/><path d="M128 108h20M138 98v20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
+  backpack:'<svg viewBox="0 0 200 226" role="img" aria-label="笑臉書包的圖"><path d="M70 48q0-34 30-34t30 34" fill="none" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 214v-116q0-58 64-58t64 58v116q0 6-8 6H44q-8 0-8-6z" fill="#6fb3dc" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="120" width="26" height="70" rx="12" fill="#4f93bd" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="160" y="120" width="26" height="70" rx="12" fill="#4f93bd" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="146" width="92" height="58" rx="12" fill="#ffd45c" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 168h92" fill="none" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="90" y="160" width="20" height="18" rx="4" fill="#fff6e8" stroke="#3b2a25" stroke-width="5"/><circle cx="76" cy="96" r="8" fill="#3b2a25"/><circle cx="124" cy="96" r="8" fill="#3b2a25"/><path d="M84 112q16 16 32 0" fill="none" stroke="#3b2a25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58" cy="112" r="9" fill="#ff9fb0"/><circle cx="142" cy="112" r="9" fill="#ff9fb0"/></svg>',
   classroom:'<svg viewBox="0 0 200 220" role="img" aria-label="教室黑板和同學舉手的圖"><rect x="24" y="24" width="152" height="88" rx="8" fill="#2f7d5b" stroke="#6d4c41" stroke-width="8"/><path d="M44 56h50M44 76h80" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/><g stroke="#3b2a25" stroke-width="4"><circle cx="58" cy="156" r="18" fill="#ffe1c4"/><circle cx="100" cy="150" r="18" fill="#ffe1c4"/><circle cx="142" cy="156" r="18" fill="#ffe1c4"/></g><path d="M40 214q18-40 36 0M82 214q18-46 36 0M124 214q18-40 36 0" fill="#64b5f6" stroke="#3b2a25" stroke-width="4"/><path d="M118 160l14-40" stroke="#3b2a25" stroke-width="10" stroke-linecap="round"/><path d="M118 160l14-40" stroke="#ffe1c4" stroke-width="6" stroke-linecap="round"/><g fill="#3b2a25"><circle cx="52" cy="156" r="2.5"/><circle cx="64" cy="156" r="2.5"/><circle cx="94" cy="150" r="2.5"/><circle cx="106" cy="150" r="2.5"/><circle cx="136" cy="156" r="2.5"/><circle cx="148" cy="156" r="2.5"/></g></svg>',
   
  bubbletea:'<svg viewBox="0 0 200 220" role="img" aria-label="珍珠奶茶的圖"><path d="M118 6l-14 52" stroke="#e8573f" stroke-width="12" stroke-linecap="round"/><ellipse cx="100" cy="60" rx="70" ry="16" fill="#fff6e8" stroke="#3b2a25" stroke-width="5"/><path d="M32 62l12 132a14 14 0 0 0 14 13h84a14 14 0 0 0 14-13l12-132" fill="#e9c9a3" stroke="#3b2a25" stroke-width="5" stroke-linejoin="round"/><path d="M36 80h128" stroke="#fff6e8" stroke-width="10" opacity=".7"/><g fill="#3b2a25"><circle cx="66" cy="182" r="10"/><circle cx="90" cy="188" r="10"/><circle cx="114" cy="188" r="10"/><circle cx="138" cy="182" r="10"/><circle cx="78" cy="166" r="10"/><circle cx="102" cy="170" r="10"/><circle cx="126" cy="166" r="10"/><circle cx="114" cy="150" r="10"/></g><g fill="#fff" opacity=".85"><circle cx="63" cy="179" r="3"/><circle cx="87" cy="185" r="3"/><circle cx="111" cy="185" r="3"/><circle cx="135" cy="179" r="3"/><circle cx="75" cy="163" r="3"/><circle cx="99" cy="167" r="3"/><circle cx="123" cy="163" r="3"/><circle cx="111" cy="147" r="3"/></g><circle cx="78" cy="112" r="6" fill="#3b2a25"/><circle cx="122" cy="112" r="6" fill="#3b2a25"/><path d="M90 124q10 10 20 0" fill="none" stroke="#3b2a25" stroke-width="5" stroke-linecap="round"/><ellipse cx="66" cy="126" rx="9" ry="6" fill="#ff9f9f" opacity=".75"/><ellipse cx="134" cy="126" rx="9" ry="6" fill="#ff9f9f" opacity=".75"/></svg>',
