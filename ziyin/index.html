@@ -2547,7 +2547,7 @@ function teachModel(level){
   else if(it.w){
     w.className="mword"; w.innerHTML="";
     var wt=it.w.indexOf(it.c)>=0?it.w:it.w+"的"+it.c, za=ZY.ann(wt).match(/[^\u{E01E0}-\u{E01EF}][\u{E01E0}-\u{E01EF}]?/gu)||[];
-    Array.from(wt).forEach(function(ch2,k2){ var s=document.createElement("span"); if(!(ch2===it.c&&level>0)) s.dataset.zy=za[k2]; if(ch2===it.c){ s.className=level===0?"tg":"tg masked"; s.textContent=level===0?ch2:"□"; } else s.textContent=ch2; w.appendChild(s); });
+    Array.from(wt).forEach(function(ch2,k2){ var s=document.createElement("span"); if(!(ch2===it.c&&(level>0||(ZYFIX[ch2]&&it.w.indexOf(it.c)<0)))) s.dataset.zy=za[k2]; if(ch2===it.c){ s.className=level===0?"tg":"tg masked"; s.textContent=level===0?ch2:"□"; } else s.textContent=ch2; w.appendChild(s); });
   } else { w.textContent=""; w.className="mword"; }
   var d=$("tdots"); d.innerHTML="";
   for(var i=0;i<3;i++){ var s=document.createElement("span"); s.className="dot"+(i<streak?" on":""); s.textContent=i<streak?"★":"☆"; d.appendChild(s); }
