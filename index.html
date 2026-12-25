@@ -2199,7 +2199,7 @@ const ZY = ((D) => {
     for (let i = 0; i < t.length; i++){
       const c = t[i], prev = t.slice(0,i).replace(/\s+$/,'').slice(-1), next = t[i+1] || '';
       if (c === '相' && !/照相|相片|長相|真相|首相|宰相|面相|相貌|相聲|相機/.test(t.slice(Math.max(0,i-1), i+2))) rd[i] = 'xiang1';
-      if (c === '個' && next !== '性' && (NUM.includes(prev) || '這那哪每幾整某各'.includes(prev))) rd[i] = 'ge5';
+      if (c === '個' && t.trim().length > 1 && next !== '性' && ((prev && (NUM.includes(prev) || '這那哪每幾整某各'.includes(prev))) || (prev !== '個' && !'子別案體人個'.includes(next || 'x')))) rd[i] = 'ge5';
       if (c === '和'){ const win = t.slice(Math.max(0,i-1), i+2); if (!KEEP_HE.test(win) || /^和平[常時日]/.test(t.slice(i))) rd[i] = 'han4'; }
       if (c === '喔' && (!next || /[，。！？、；：」』…!?]/.test(next))) rd[i] = 'o5';
     }

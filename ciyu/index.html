@@ -416,7 +416,7 @@ function testHTML(p){ return `<div class="test">${R(UI.testQ,'p','note')}`+p.tes
     return `<div class="sent"><button class="say" data-say="${esc(t.s[0]+(c?p[c]:'，什麼，')+t.s[1])}" aria-label="唸句子"><span class="ic" aria-hidden="true" data-ic="speaker"></span></button>${T(t.s[0])}<span class="blank ${cls}">${c?T(p[c]):''}</span>${T(t.s[1])}
       <button class="pick" data-act="test" data-n="${n}" data-c="a">${T(p.a)}</button><button class="pick" data-act="test" data-n="${n}" data-c="b">${T(p.b)}</button>
       ${c?`<span class="msg ${c===t.ok?'':'no'}" style="margin:0">${c===t.ok?icSvgS('ok'):icSvgS('cross')}${T(c===t.ok?UI.testOk:UI.testNo)}</span>`:''}</div>`; }).join('')+`</div>`; }
-function render(){
+function render(){ auPre();
   const lvg=document.querySelector('.grp[aria-label="提示多少"]'); if(lvg) lvg.hidden=S.mode!=='ciyu';
   if(S.mode!=='ciyu') return renderLJ();
   const p=cur(), lens=p.says[S.k], st=V.step, guided=st!=='exam';
@@ -743,15 +743,27 @@ function xcDlg(){ const D=XCD(); let d=document.getElementById('wsdlg'); if(d) d
 function go(di){ const p=cur(); let k=S.k+di, i=S.i;
   if(k>=p.says.length){ i=(i+1)%pairs().length; k=0; } else if(k<0){ i=(i-1+pairs().length)%pairs().length; k=pairs()[i].says.length-1; }
   S.i=i; S.k=k; save(); reset(); render(); window.scrollTo(0,0); }
-// 朗讀：只用國語（臺灣）語音
+// 朗讀：預錄臺灣女聲，每課兩包 au/課號-c.json（相似相反）、au/課號-p.json（理解語詞、選詞填寫），{朗讀文字:mp3的base64}
+// 沒錄到或載入失敗時才用裝置的國語（臺灣）語音，這時才出現「換聲音」
+const AUV='fcaaa3aa',AU={},AUP={},auEl=new Audio(); let auTok=0, auFail=false;
+const auKey=()=>LESSONS[S.L].id+(S.mode==='ciyu'?'-c':'-p');
+const auLoad=k=>AUP[k]=AUP[k]||fetch('au/'+k+'.json?v='+AUV).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ AU[k]=d; }).catch(()=>{ delete AUP[k]; auFail=true; vBadge(); });
+function auPre(){ const k=auKey(), o=k.replace(/-(c|p)$/,(m,x)=>x==='c'?'-p':'-c'); auLoad(k).then(()=>auLoad(o)); }
 const SAYFIX=[['爸爸和媽媽','爸爸汗媽媽'],['樣子和環境','樣子汗環境'],['哥哥和弟弟','哥哥汗弟弟'],['我和姊姊','我汗姊姊'],['他和我','他汗我'],['是和我','是汗我'],['哥哥和我','哥哥汗我'],['螃蟹和水鳥','螃蟹汗水鳥'],['我和爸爸','我汗爸爸'],['朝陽','招陽'],['「朝」','「招」'],['傍晚','幫晚'],['」和「','」，汗，「'],['東西和地方','東西汗地方'],['手和腳','手汗腳'],['教讀書','交讀書'],['還教我們','還交我們'],['長在同一','掌在同一'],['是和別','是汗別'],['是和一般','是汗一般'],['子和順序','子汗順序']];
 const NOVEL=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|祖母|祖父|奶奶|爺爺/i; const vid=v=>v.voiceURI||v.name;
 const NOT_TW=/zh[-_](CN|HK|SG|MO)|China|Mainland|普通话|Hong ?Kong|粤|粵/i;
 let TW=[];
 function twVoices(){ try{ TW=speechSynthesis.getVoices().filter(v=>/zh[-_]TW/i.test(v.lang)&&!NOT_TW.test(v.name)&&!NOVEL.test(v.name)).filter((v,i,a)=>a.findIndex(y=>vid(y)===vid(v))===i); TW.sort((a,b)=>(/Mei|美佳|Yating|雅婷|HsiaoChen|曉臻|Hanhan/i.test(b.name)?1:0)-(/Mei|美佳|Yating|雅婷|HsiaoChen|曉臻|Hanhan/i.test(a.name)?1:0)); }catch(e){ TW=[]; } vBadge(); return TW; }
 const curVoice=()=>TW.find(v=>vid(v)===S.voice)||TW.find(v=>v.name===S.voice)||TW[0]||null;
-function vBadge(){ const b=$('#bVoice'); if(!b) return; b.hidden=!TW.length; const v=curVoice(); if(v) $('#vLab').textContent='換聲音 '+(TW.indexOf(v)+1)+'/'+TW.length; }
-function speak(t){ const sy=window.speechSynthesis; if(!sy||!window.SpeechSynthesisUtterance) { $('#novoice').style.display='block'; return; }
+function vBadge(){ const b=$('#bVoice'); if(!b) return; b.hidden=!auFail||!TW.length; const v=curVoice(); if(v) $('#vLab').textContent='換聲音 '+(TW.indexOf(v)+1)+'/'+TW.length; }
+function speak(t){ const my=++auTok, k=auKey(); auEl.onended=null; auEl.pause(); try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){}
+  const play=()=>{ const b=AU[k]&&AU[k][t]; if(!b){ auFail=true; vBadge(); tts(t); return; }
+    auEl.src='data:audio/mpeg;base64,'+b; auEl.preservesPitch=true; auEl.defaultPlaybackRate=auEl.playbackRate=S.rate; auEl.play().catch(()=>{}); };
+  if(AU[k]){ play(); return; }
+  // 錄音還在下載：先放一小段無聲，讓平板允許稍後播放
+  auEl.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; auEl.play().catch(()=>{});
+  auLoad(k).then(()=>{ if(my===auTok) play(); }); }
+function tts(t){ const sy=window.speechSynthesis; if(!sy||!window.SpeechSynthesisUtterance) { $('#novoice').style.display='block'; return; }
   const vs=sy.getVoices(); const tw=TW.length?TW:twVoices();
   if(vs.length&&!tw.length){ $('#novoice').style.display='block'; return; }
   SAYFIX.forEach(([a,b])=>{ t=t.split(a).join(b); });
@@ -803,7 +815,7 @@ document.querySelector('.bar').addEventListener('click',e=>{ const b=e.target.cl
   if(b.dataset.fs) S.fs=+b.dataset.fs;
   else if(b.dataset.lv){ S.lv=+b.dataset.lv; save(); reset(); render(); return; }
   else if(b.id==='bZy') S.zy=!S.zy; else if(b.id==='bHc') S.hc=!S.hc; else if(b.id==='bPic'){ S.pic=!S.pic; setTimeout(function(){ if(S.pic&&!document.querySelector('.pic')) tipMsg('圖片會在「①全提示」的第二步「看詞語」出現。',5000); },300); }
-  else if(b.id==='bVoice'){ if(!TW.length) return; if(TW.length<2){ oneVoiceTip(); return; } const v=curVoice(); S.voice=vid(TW[(TW.indexOf(v)+1)%TW.length]); vBadge(); speak('你好，我是這個聲音。'); }
+  else if(b.id==='bVoice'){ if(!TW.length) return; if(TW.length<2){ oneVoiceTip(); return; } const v=curVoice(); S.voice=vid(TW[(TW.indexOf(v)+1)%TW.length]); vBadge(); auTok++; auEl.pause(); tts('你好，我是這個聲音。'); }
   else if(b.id==='bSnd'){ S.snd=!S.snd; if(S.snd) tone(GOOD); }
   else if(b.id==='bRate'){ S.rate=S.rate<1?1:0.85; speak(S.rate<1?'慢':'快'); }
   save(); render(); });

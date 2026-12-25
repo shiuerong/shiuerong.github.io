@@ -277,10 +277,10 @@ function shut(){$('#pk')?.remove();at=-1;lab()}
 function pick(i,msg=''){$('#pk')?.remove();at=i;pt=0;const b=HB[i],w=b.closest('.sen');if(one>=0&&+w.dataset.i!==one){one=+w.dataset.i;oneV()}lab();
 const d=document.createElement('div');d.id='pk';put(d,`${msg}<p>框起來的空󠇡格，要填哪一󠇡個󠇡字？</p><div class="ops">${mix(PK[i][0]).map(c=>`<button data-c="${S(c)}">${c}</button>`).join('')}</div><button id="pH">${ic('bulb')}給我提示</button><div id="pF"></div>`);w.after(d);d.scrollIntoView({block:'nearest'})}
 const nextB=from=>{for(let n=1;n<=HB.length;n++){const j=(from+n)%HB.length;if(!HB[j].classList.contains('open'))return j}return -1};
-function cnt(){const n=HB.filter(b=>b.classList.contains('open')).length;put($('#senT'),hid()?`點空󠇡格，選出正確的字。填好 ${n} 個，一󠇡共 ${HB.length} 個。`:'點紅色的字，看它的意思󠇢。')}
+function cnt(){const n=HB.filter(b=>b.classList.contains('open')).length;put($('#senT'),hid()?`點空󠇡格，選出正確的字。填好 ${n} 個󠇡，一󠇡共 ${HB.length} 個󠇡。`:'點紅色的字，看它的意思󠇢。')}
 function cover(v){$('#sens').classList.toggle('hid',v);$('#hide').setAttribute('aria-pressed',v);HB.forEach(b=>b.classList.remove('open'));pm.clear();shut();cnt();if(v)pick(one<0?0:HB.findIndex(b=>+b.closest('.sen').dataset.i===one))}
 function fill(gave){const i=at,b=HB[i];b.classList.add('open');cnt();const m=fb(!gave,(gave?'看正確答案：':'答對了！')+'「'+b.z1+'」，'+PK[i][1]),n=nextB(i);
-if(n>=0){pick(n,m);return}const w=b.closest('.sen');shut();const d=document.createElement('div');d.id='pk';put(d,`${m}<h3>全部填好了！</h3><p>第一次就答對 ${HB.length-pm.size} 個，一󠇡共 ${HB.length} 個。</p><div class="row" style="margin-top:.6rem"><button class="big" id="pA">${ic('retry')}再練一󠇡次</button><button id="pX">${ic('eyes')}看完整文章</button></div>`);w.after(d);d.scrollIntoView({block:'nearest'})}
+if(n>=0){pick(n,m);return}const w=b.closest('.sen');shut();const d=document.createElement('div');d.id='pk';put(d,`${m}<h3>全部填好了！</h3><p>第一次就答對 ${HB.length-pm.size} 個󠇡，一󠇡共 ${HB.length} 個󠇡。</p><div class="row" style="margin-top:.6rem"><button class="big" id="pA">${ic('retry')}再練一󠇡次</button><button id="pX">${ic('eyes')}看完整文章</button></div>`);w.after(d);d.scrollIntoView({block:'nearest'})}
 HB.forEach((b,i)=>{b.z1=PK[i][0].find(c=>S(c)===S(b.textContent))});
 $('#sens').addEventListener('click',e=>{const b=e.target.closest('#pk button');if(!b)return;if(b.id==='pA'){if(one>=0){one=0;oneV()}cover(true);return}if(b.id==='pX'){one=-1;oneV();cover(false);return}
 if(b.id==='pH'){put($('#pF'),fb(0,PK[at][1]));return}if(!b.dataset.c)return;stop();if(b.dataset.c===S(HB[at].textContent)){fill();return}

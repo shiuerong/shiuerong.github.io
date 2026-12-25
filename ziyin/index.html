@@ -1816,6 +1816,7 @@ M["index.js"]=M["index"];window.QRMake=function(t){var Q=R("index"),L=R("QRError
       });
       if(best>0) idx[i]=best;
     }
+    for(i=0;i<n;i++) if(a[i]==="個"&&!idx[i]&&n>1&&a[i-1]!=="個"&&"子性別案體人個".indexOf(a[i+1]||"x")<0) idx[i]=1;
     for(i=0;i<n;i++) if(a[i]==="和"&&n>1&&!HE.test(a.join("").slice(Math.max(0,i-2),i+3))) idx[i]=1;
     for(i=0;i<n;i++){
       var ch=a[i]; if(ch!=="一"&&ch!=="不") continue;
