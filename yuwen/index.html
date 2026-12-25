@@ -607,7 +607,7 @@ function speakFix(t){ const fx=(state.lesson.speakFix||{}); for(const [a,b] of O
 let speakingEl=null, speakRun=0;
 // 預錄臺灣女聲：au/ui.json（共用說明）和 au/課代號-句型.json，{朗讀文字（去掉頭尾標點）:mp3的base64}
 // 沒錄到或載入失敗時才用裝置的臺灣語音，這時才出現「換聲音」
-const AUV='b77da48a', AU={}, AUP={}, auEl=new Audio(); let auFail=false;
+const AUV='6023a21c', AU={}, AUP={}, auEl=new Audio(); let auFail=false;
 const auN=t=>t.replace(/^[，、；：。「」『』\s]+|[，、；：。\s」』]+$/g,'');
 const auKey=()=>state.pat?state.lesson.lesson.id+'-'+state.pat.pat:'ui';
 const auMiss=()=>{ if(!auFail){ auFail=true; inappTip(document.getElementById('voiceMsg')); } setVoiceBadge(); };
