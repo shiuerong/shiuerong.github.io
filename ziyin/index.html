@@ -2000,6 +2000,16 @@ $("setsel").addEventListener("change",function(){ save("set",this.value); });
 /* ---------- 語音：只用臺灣國語 ---------- */
 var synth=window.speechSynthesis, zhVoices=[], enVoice=null, vIdx=parseInt(load("voice")||"0",10)||0;
 var rate=load("rate")==="1"?1:0.85;
+/* 和國語遊戲第一冊連動（只有 GitHub 版）：生字讀音讀 guoyu/data/lessons.json，錄音讀 zi_115a-1_n.json；讀不到就用網頁裡的備份 */
+(function(){
+  if(!/github\.io$|^127\.|^localhost$/.test(location.hostname)) return;
+  var get=function(f){ return fetch("../guoyu/data/"+f,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); };
+  get("zi_115a-1_n.json").then(function(d){ DATA.au=Object.assign(DATA.au||{},d); }).catch(function(){});
+  get("lessons.json").then(function(d){
+    d.lessons.forEach(function(l){ if(l.book===1) l.chars.forEach(function(x){ ZYFIX[x.c]=x.c+(x.ivs>0?String.fromCodePoint(0xE01E0+x.ivs):""); }); });
+    zyAll();
+  }).catch(function(){});
+})();
 /* 預錄臺灣女聲：放在 DATA.au，{朗讀文字:mp3的base64}；沒錄到的字才用裝置的臺灣語音，這時才出現「換聲音」 */
 var auEl=new Audio(), auFail=false;
 function hush(){ auEl.onended=auEl.onerror=null; auEl.pause(); if(synth) synth.cancel(); }

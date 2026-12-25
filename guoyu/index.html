@@ -673,11 +673,22 @@ async function loadPack(L){ if(!L||!L.apack||L._pk) return; L._pk=1; try{ const 
 let ac=null; const AC=()=>{ if(!ac){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} ac=new (window.AudioContext||window.webkitAudioContext)(); } return ac; };
 const SBUF={};
 const SP={}, SPOK={}; const packOf=()=>CUR&&(state.sec.id==='c'?CUR.spack:CUR.wpack);
+// 第一冊生字的錄音和字音小遊戲（ziyin/）共用：data/zi_115a-1_n.json、_s.json。要改發音用 tools/zi_record.py，改一處兩邊一起變
+let ZIP=null; const loadZi=()=>ZIP=ZIP||Promise.all(['n','s'].map(m=>fetch('data/zi_115a-1_'+m+'.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }))).then(([n,s])=>({n,s})).catch(()=>{ ZIP=null; return null; });
+const b64buf=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer;
+const edge=d=>{ let i=0,j=d.length-1; while(i<j&&Math.abs(d[i])<.002) i++; while(j>i&&Math.abs(d[j])<.002) j--; return [i,j+1]; };
+// 把「字」和「詞的字」兩段接成「字，詞的字」
+async function joinZi(c,a,b,gap){ const [x,y]=await Promise.all([a,b].map(v=>new Promise((ok,no)=>c.decodeAudioData(b64buf(v),ok,no))));
+  const p=x.getChannelData(0), q=y.getChannelData(0), [i,j]=edge(p), [k,l]=edge(q), r=x.sampleRate, lead=Math.round(r*.02), g=Math.round(r*gap);
+  const o=c.createBuffer(1,lead+(j-i)+g+(l-k)+lead,r), d=o.getChannelData(0); d.set(p.subarray(i,j),lead); d.set(q.subarray(k,l),lead+(j-i)+g); return o; }
 function loadSpack(U){ if(!U) return Promise.resolve(); if(SP[U]) return SP[U];
   return SP[U]=(async()=>{ try{ const r=await fetch(U+'?v='+AV); if(!r.ok) throw 0; const j=await r.json(), c=AC(), jobs=[];
     for(const r of [RATE===1?'n':'s',RATE===1?'s':'n']) for(const k in j[r]){ const b=Uint8Array.from(atob(j[r][k]),x=>x.charCodeAt(0)).buffer;
       jobs.push(new Promise(ok=>c.decodeAudioData(b,buf=>{ const d=buf.getChannelData(0); let i=0; while(i<d.length&&Math.abs(d[i])<.002) i++; SBUF[U+r+k]={buf,off:i<d.length?Math.max(0,i/buf.sampleRate-.01):0}; ok(); },()=>ok()))); }
-    await Promise.all(jobs); SPOK[U]=1; }catch(e){ delete SP[U]; } })(); }
+    await Promise.all(jobs);
+    const zi=/wpack_\d+a-1-/.test(U)?await loadZi():null;
+    if(zi) await Promise.all(['n','s'].flatMap(m=>Object.keys(j[m]).map(async k=>{ const t=/^(.)，(.+的\1)$/u.exec(k); if(!t||!zi[m][t[1]]||!zi[m][t[2]]) return; try{ SBUF[U+m+k]={buf:await joinZi(c,zi[m][t[1]],zi[m][t[2]],m==='n'?.3:.35),off:0}; }catch(e){} })));
+    SPOK[U]=1; }catch(e){ delete SP[U]; } })(); }
 const VS=k=>k>0?String.fromCodePoint(0xE01E0+k):'';
 const zh=(w,cls='')=>`<span class="zh ${cls}" lang="zh-Hant">${[...w.h||w.c].map((c,k)=>c+VS((w.ivs&&w.ivs.length!==undefined?w.ivs[k]:w.ivs)||0)).join('')}</span>`;
 const zcw=w=>w.c?{h:w.c,z:[w.z]}:w;     // 生字也用同一個直排注音卡
@@ -714,7 +725,7 @@ const blkKey=(c,iv)=>{ const b=c.replace(/[，。？！、：；…]+$/,''); ret
 function sayBlk(el,key,then){ speak(key,null,()=>{ el.classList.remove('saying'); if(then) then(); },60); el.classList.add('saying'); }
 const sayBtn = (key,label='聽聲音') => `<button class="say" type="button" data-id="${String(key).replace(/"/g,'&quot;')}" aria-label="${label}">${ICON.spk}</button>`;
 document.addEventListener('click',e=>{ const b=e.target.closest('.say[data-id]'); if(b){ e.stopPropagation(); speak(b.dataset.id,b); return; } const w=e.target.closest('.blk[data-blk]'); if(w){ e.stopPropagation(); sayBlk(w,w.dataset.blk); return; } const c=e.target.closest('.clause[data-say]'); if(c){ e.stopPropagation(); document.querySelectorAll('.clause.on').forEach(x=>x.classList.remove('on')); c.classList.add('on'); speak(c.dataset.say,null,()=>c.classList.remove('on')); } },true);
-const AV='1225b';
+const AV='1225c';
 let HUSH=false, beepEnd=0; let QUIET=store.get('g1.quiet')==='1';
 function beep(ok){ if(QUIET||HUSH) return; try{ AC(); if(ac.state!=='running') ac.resume(); beepEnd=ac.currentTime+.32; const ns=ok?[660,880]:[240,180];
   ns.forEach((f,i)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.type=ok?'triangle':'square'; o.frequency.value=f; const t=ac.currentTime+i*.12;
