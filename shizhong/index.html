@@ -217,7 +217,7 @@ const lab=m=>tx(m)+(mod(m)%60===30?`<span class="alt">${Z('也可以說')} ${H(m
 let st,ring=1;
 const SET={r:READ,h:DAY,n:AFTER},L=()=>SET[st.m]||[],Q=()=>L()[st.i]||null;
 function start(m){hush();st={m,i:0,first:0,miss:0,state:'ask',hint:'',t:450,b:450,step:0,wrong:[],flip:Array.from({length:9},()=>Math.random()<.5)};setup();draw()}
-function setup(){const q=Q();st.miss=0;st.hint='';st.step=0;st.wrong=[];st.state=q?'ask':st.m==='f'?'free':'end';
+function setup(){const q=Q();if(q)ring=st.m==='r'&&st.i>=4?0:1;st.miss=0;st.hint='';st.step=0;st.wrong=[];st.state=q?'ask':st.m==='f'?'free':'end';
  if(!q)return;if(st.m==='r')st.b=st.t=mins(q.a);else if(st.m==='h')st.b=st.t=(q.h-12)*60+q.n;else st.b=st.t=mins(q.a)}
 const can=()=>st.state==='free'||st.m==='n'&&st.state==='ask';
 function move(d){if(!can())return;if(st.m==='n'&&st.t+d<st.b)return;st.t+=d;st.hint='';draw()}
@@ -230,7 +230,7 @@ function opts(){const q=Q();let o;
 const good=()=>{const q=Q();return st.m==='h'?q.o[0]:q.a[st.step]};
 function pick(v){if(st.state!=='ask')return;
  if(String(v)===String(good())){if(st.m==='r'&&!st.step){st.step=1;st.wrong=[];st.hint='';draw();say('q_min');return}return ok()}
- st.wrong.push(String(v));no(st.m==='h'?(Q().q.includes(':')?'h24':'h24b'):st.step?'min':'hour')}
+ st.wrong.push(String(v));if(st.m==='r'&&st.step)ring=1;no(st.m==='h'?(Q().q.includes(':')?'h24':'h24b'):st.step?'min':'hour')}
 function check(){const d=st.t-st.b-Q().n;if(!d)return ok();no(d<0?'less':'more')}
 const qk=()=>st.m==='r'?(st.step?'q_min':'q_hour'):'q_'+Q().id;
 function next(){st.i++;setup();draw();if(st.state==='ask')say(qk())}
@@ -254,6 +254,7 @@ function panel(){const q=Q(),done=st.state==='ok',last=st.i===L().length-1;let h
  if(q)h+=`<p style="font-size:1.1rem">${st.i+1} / ${L().length}</p>`;
  if(st.m==='r'){h+=`<p class="big"><span class="slot ${st.step||done?'on':''}">${st.step||done?q.a[0]:'？'}</span> ${Z('點')} <span class="slot ${done?'on':''}">${done?q.a[1]:'？'}</span> ${Z('分')}</p>`;if(!done)h+=`<p class="nm">${Z(st.step?'長針指幾分？':'短針走過幾點？')}</p>`}
  if(st.m==='h')h+=`<p class="dig">${T(q.q)}</p><p class="nm">${done?`${Z('也就是')} <mark class="z">${T(q.o[0])}</mark>`:Z(q.q.includes(':')?'是幾點？':'要怎麼寫？')}</p>${done||st.hint?`<p class="big">${q.q.includes(':')?`${q.h}－12＝<mark>${done?q.h-12:'？'}</mark>`:`${q.h-12}＋12＝<mark>${done?q.h:'？'}</mark>`}</p>`:''}`;
+ if(st.m==='r'&&st.step&&!done&&st.hint)h+=`<p class="big">${q.a[1]/5}×5＝<mark>？</mark></p>`;
  if((st.m==='r'||st.m==='h')&&!done)h+=`<div class="mv">${opts().map(v=>`<button data-v="${v}" class="${st.wrong.includes(String(v))?'no':''}">${st.m==='h'?Z(String(v)):`${v} ${Z(st.step?'分':'點')}`}</button>`).join('')}</div>`;
  if(st.m==='n'){const d=st.t-st.b;h+=`<p class="nm z">${T(q.q)}</p><p class="now">${Z('現在')} <span class="big">${lab(st.t)}</span></p><p class="t2">${d?`${Z('走了')} <b>${d}</b> ${Z('分鐘')}`:Z('還沒走')}</p>`;if(!done)h+=`<div class="mv three">${mv(5,'走 5 分')}${mv(10,'走 10 分')}${mv(60,'走 1 小時')}</div>`}
  if(st.m==='f')h+=`<p class="now">${Z('現在')} <span class="big">${lab(st.t)}</span></p><p class="dig sm">${H(st.t)}:${String(mod(st.t)%60).padStart(2,'0')}</p><div class="mv">${mv(-5,'往回 5 分')}${mv(5,'往前 5 分')}${mv(-10,'往回 10 分')}${mv(10,'往前 10 分')}${mv(-60,'往回 1 小時')}${mv(60,'往前 1 小時')}</div>`;
