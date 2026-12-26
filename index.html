@@ -2082,7 +2082,8 @@ html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
      "thumb": "kuaiman",
      "sections": [
       {"key": "p1", "title": "比快慢", "sub": "先算 1 小時走多遠，再比", "games": [["quiz", "誰比較快", "kuaiman/#s"]]},
-      {"key": "p2", "title": "可以走多遠", "sub": "知道 1 小時走多遠，就能算出來", "games": [["hop", "走多遠", "kuaiman/#t"]]}
+      {"key": "p2", "title": "可以走多遠", "sub": "知道 1 小時走多遠，就能算出來", "games": [["hop", "走多遠", "kuaiman/#t"]]},
+      {"key": "p3", "title": "都先算 1 份", "sub": "比快慢和比便宜，想法一樣", "games": [["match", "兩題一起比", "yifen/#e"]]}
      ]
     },
     {
@@ -2094,7 +2095,8 @@ html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
       {"key": "p1", "title": "乘除兩步驟", "sub": "先算什麼，再算什麼？", "games": [["quiz", "兩步驟", "gouwu/#x"]]},
       {"key": "p2", "title": "促銷", "sub": "加 1 元多 1 件、第二件半價", "games": [["quiz", "算一算", "gouwu/#c"]]},
       {"key": "p3", "title": "打折", "sub": "付幾格，就是打幾折", "games": [["quiz", "十格圖", "gouwu/#z"]]},
-      {"key": "v", "title": "哪一家便宜", "sub": "兩家都算一算，再比一比", "games": [["match", "比一比", "gouwu/#b"]]}
+      {"key": "v", "title": "哪一家便宜", "sub": "兩家都算一算，再比一比", "games": [["quiz", "1 個多少元", "yifen/#u"], ["match", "比一比", "gouwu/#b"]]},
+      {"key": "p4", "title": "都先算 1 份", "sub": "比便宜和比快慢，想法一樣", "games": [["match", "兩題一起比", "yifen/#e"]]}
      ]
     },
     {
@@ -2363,7 +2365,7 @@ const NOT_TW=/zh[-_](CN|HK|SG|MO)|cmn[-_]CN|yue|Hans|China|Mainland|普通话|Ho
 let tw=null, tried=false, twList=[];
 // 預錄臺灣女聲：au.json，{朗讀文字:mp3的base64}。新增或改課卡名稱、段落名稱要補錄，並更新 AUV。
 // 沒錄到或載入失敗時才用裝置的臺灣語音，這時才出現「換聲音」
-const AUV='644e3091', auEl=new Audio(); let AU=null, auFail=false, auRun=0;
+const AUV='1cef21e1', auEl=new Audio(); let AU=null, auFail=false, auRun=0;
 const auMiss=()=>{ if(!auFail){ auFail=true; inappTip(document.getElementById('voiceMsg')); badge(); } };
 const auLoad=()=>fetch('au.json?v='+AUV).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ AU=d; }).catch(()=>{ AU={}; });
 const auReady=auLoad();
