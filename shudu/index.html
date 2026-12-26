@@ -367,12 +367,13 @@ GAMES.match = st => {
   head(st, MODES.match.how); const box=document.createElement('div'); st.append(box);
   const rounds=DATA.rounds; let r=0, sel=null, done=new Set(), miss=0;
   function draw(){ const ws=rounds[r];
-    box.innerHTML=`<p class="count" style="margin:0 0 10px">${r+1} ／ ${rounds.length}</p>
+    box.innerHTML=`<div class="row" style="margin:0 0 10px"><button class="btn" type="button" data-r="-1" aria-label="上一題"${r===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${r+1} ／ ${rounds.length}</span><button class="btn" type="button" data-r="1" aria-label="下一題"${r===rounds.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div>
       <div class="tray">${shuffle(ws).map(w=>`<button class="wtile${done.has(w)?' used':''}" type="button" data-w="${esc(w)}" aria-pressed="${sel===w}">${T(w)}</button>`).join('')}</div>
       <div class="mgrid">${ws.map(w=>({w,o:Math.random()})).sort((a,b)=>a.o-b.o).map(({w})=>`<button class="mspot${done.has(w)?' done':''}" type="button" data-p="${esc(w)}" aria-label="${done.has(w)?esc(w):'一張圖，放詞語'}"><span class="pic">${PIC[W[wIdx(w)][2]]}</span><span class="slot">${done.has(w)?T(w):''}</span></button>`).join('')}</div>
       <div class="fbx"></div>`;
   }
-  box.onclick=e=>{ const t=e.target.closest('.wtile'); const p=e.target.closest('.mspot');
+  box.onclick=e=>{ const g=e.target.closest('[data-r]'); if(g){ r+=+g.dataset.r; sel=null; draw(); (box.querySelector(`[data-r="${g.dataset.r}"]:not(:disabled)`)||box.querySelector('[data-r]:not(:disabled)')).focus(); return; }
+    const t=e.target.closest('.wtile'); const p=e.target.closest('.mspot');
     if(t&&!t.classList.contains('used')){ sel=t.dataset.w; box.querySelectorAll('.wtile').forEach(x=>x.setAttribute('aria-pressed',String(x===t))); speak(sel); return; }
     if(p&&!p.classList.contains('done')){ if(!sel){ box.querySelector('.fbx').innerHTML=`<span class="fb no">${T('先點一個詞，再點對的圖。')}</span>`; return; }
       if(p.dataset.p===sel){ done.add(sel); beep(true); sel=null;
@@ -395,9 +396,11 @@ GAMES.pick = st => {
     const q=qs[i];
     box.innerHTML=`<div class="progress">${qs.map((_,k)=>`<button class="dot ${res[k]||''}${k===i?' cur':''}" type="button" data-k="${k}" aria-label="第${k+1}題">${k+1}</button>`).join('')}</div>
       <div class="qtop"><span class="pic">${PIC[W[wIdx(q.w)][2]]}</span></div>
-      <div class="opts">${q.opts.map(o=>`<button class="opt word" type="button" data-o="${esc(o)}">${T(o)}</button>`).join('')}</div><div class="fbx"></div>`;
+      <div class="opts">${q.opts.map(o=>`<button class="opt word" type="button" data-o="${esc(o)}">${T(o)}</button>`).join('')}</div><div class="fbx"></div>
+      <div class="row" style="margin-top:16px"><button class="btn" type="button" data-j="-1"${i===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${i+1} ／ ${qs.length}</span><button class="btn" type="button" data-j="1"${i===qs.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div>`;
   }
   box.onclick=e=>{ const d=e.target.closest('.dot'); if(d){ i=+d.dataset.k; draw(); return; }
+    const g=e.target.closest('[data-j]'); if(g){ i+=+g.dataset.j; draw(); (box.querySelector(`[data-j="${g.dataset.j}"]:not(:disabled)`)||box.querySelector('[data-j]:not(:disabled)')).focus(); return; }
     const o=e.target.closest('.opt'); if(!o||o.disabled) return; const q=qs[i];
     if(o.dataset.o===q.w){ o.classList.add('right'); box.querySelectorAll('.opt').forEach(x=>x.disabled=true); if(!res[i]) res[i]='done'; beep(true); speak(q.w); box.querySelector('.fbx').innerHTML=FB(true)+`<div class="row"><button class="btn main" type="button" data-n="1">${T('下一張')}${ICON.next}</button></div>`; }
     else { o.classList.add('wrong'); o.disabled=true; res[i]='miss'; beep(false); box.querySelector('.fbx').innerHTML=FB(false); }
@@ -495,5 +498,6 @@ readHash(); go();
 window.addEventListener('hashchange',()=>{ readHash(); go(); });
 })();
 </script>
-<script>window.oneVoiceTip=function(){var d=document.getElementById('vtip');if(!d){d=document.createElement('div');d.id='vtip';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,640px);z-index:999;padding:14px 18px;border-radius:16px;background:#fff3dc;color:#3b2a25;border:3px solid #3b2a25;font-size:18px;line-height:1.6';d.addEventListener('click',function(){d.hidden=true;});document.body.appendChild(d);}d.textContent='這台平板只有一個臺灣國語聲音，所以還不能換。想多幾個聲音：iPad 到「設定 → 輔助使用 → 朗讀內容（或語音內容）→ 聲音 → 中文（臺灣）」下載其他聲音，再重新打開這個網頁。';d.hidden=false;clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true;},12000);};</script></body>
+<script>window.oneVoiceTip=function(){var d=document.getElementById('vtip');if(!d){d=document.createElement('div');d.id='vtip';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,640px);z-index:999;padding:14px 18px;border-radius:16px;background:#fff3dc;color:#3b2a25;border:3px solid #3b2a25;font-size:18px;line-height:1.6';d.addEventListener('click',function(){d.hidden=true;});document.body.appendChild(d);}d.textContent='這台平板只有一個臺灣國語聲音，所以還不能換。想多幾個聲音：iPad 到「設定 → 輔助使用 → 朗讀內容（或語音內容）→ 聲音 → 中文（臺灣）」下載其他聲音，再重新打開這個網頁。';d.hidden=false;clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true;},12000);};</script><script>window.PEN={el:function(){return document.getElementById('stage')},pad:function(){return document.querySelector('.wrap')},hc:function(){return document.documentElement.dataset.contrast==='high'},key:function(){var q=function(s){var e=document.querySelector(s);return e?e.textContent.trim():''};return [q('.lane[aria-selected="true"]'),q('.mode[aria-pressed="true"]'),q('#stage .count'),q('#stage .dot.cur'),q('#stage .qtext')].join('|')}};</script>
+<script src="../pen.js?v=dc26aef0"></script></body>
 </html>
