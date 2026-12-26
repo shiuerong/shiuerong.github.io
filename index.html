@@ -166,7 +166,7 @@ h2.page{font-size:1.5rem;margin:0;font-weight:400;display:flex;align-items:cente
 
 /* 注音字型（注音芫荽體 OFL）：開啟注音時改用含注音的字型；多音字由程式依詞語自動選讀音 */
 @font-face{font-family:"BpmfZY";src:url("zy.woff") format("woff");font-display:swap}
-@font-face{font-family:"BpmfZY";src:url("zy2.woff?v=7") format("woff");font-display:swap;unicode-range:U+4E01,U+50C9,U+5320,U+5462,U+5C07,U+5F8B,U+65CB,U+65CF,U+661C,U+738B,U+83AB,U+983B}
+@font-face{font-family:"BpmfZY";src:url("zy2.woff?v=8") format("woff");font-display:swap;unicode-range:U+4E01,U+50C9,U+5320,U+5462,U+5C07,U+5F8B,U+65CB,U+65CF,U+661C,U+738B,U+83AB,U+983B,U+4FC3,U+563B,U+6790,U+7FF9,U+8FA8,U+9D5D}
 html.zy{--font:"BpmfZY","Huninn","Microsoft JhengHei",sans-serif}
 html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
 </style>
@@ -2047,7 +2047,7 @@ html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
   {
    "id": "math",
    "name": "數學",
-   "sub": "估算・單位・時鐘",
+   "sub": "估算・單位・購物・時鐘",
    "color": "math",
    "lessons": [
     {
@@ -2065,13 +2065,36 @@ html.zy .tools{font-family:"Huninn","Microsoft JhengHei",sans-serif}
     {
      "id": "danwei",
      "title": "單位配對",
-     "meta": "生活單位・容量和重量",
+     "meta": "1 公升有多少・容量和重量",
      "thumb": "danwei",
      "sections": [
+      {"key": "p4", "title": "1 公升有多少", "sub": "一杯一杯倒倒看", "games": [["place", "倒倒看", "gongsheng/#p"], ["quiz", "多還是少", "gongsheng/#q"]]},
       {"key": "p1", "title": "容量", "sub": "看圖，也要看數字", "games": [["match", "選單位", "danwei/#v"], ["quiz", "一樣多", "danwei/#vs"]]},
       {"key": "p2", "title": "重量", "sub": "看圖，也要看數字", "games": [["match", "選單位", "danwei/#w"], ["quiz", "一樣重", "danwei/#ws"]]},
       {"key": "p3", "title": "全部一起", "sub": "先想：裝了多少，還是有多重？", "games": [["match", "四個單位", "danwei/#m"]]},
       {"key": "v", "title": "紙本學習單", "sub": "3 張練習，最後一頁是答案", "games": [["paper", "PDF 檔", "danwei/ws/生活單位學習單.pdf"], ["paper", "Word 檔", "danwei/ws/生活單位學習單.docx"]]}
+     ]
+    },
+    {
+     "id": "kuaiman",
+     "title": "比快慢",
+     "meta": "1 小時走多遠",
+     "thumb": "kuaiman",
+     "sections": [
+      {"key": "p1", "title": "比快慢", "sub": "先算 1 小時走多遠，再比", "games": [["quiz", "誰比較快", "kuaiman/#s"]]},
+      {"key": "p2", "title": "可以走多遠", "sub": "知道 1 小時走多遠，就能算出來", "games": [["hop", "走多遠", "kuaiman/#t"]]}
+     ]
+    },
+    {
+     "id": "gouwu",
+     "title": "聰明購物",
+     "meta": "兩步驟・促銷・打折",
+     "thumb": "gouwu",
+     "sections": [
+      {"key": "p1", "title": "乘除兩步驟", "sub": "先算什麼，再算什麼？", "games": [["quiz", "兩步驟", "gouwu/#x"]]},
+      {"key": "p2", "title": "促銷", "sub": "加 1 元多 1 件、第二件半價", "games": [["quiz", "算一算", "gouwu/#c"]]},
+      {"key": "p3", "title": "打折", "sub": "付幾格，就是打幾折", "games": [["quiz", "十格圖", "gouwu/#z"]]},
+      {"key": "v", "title": "哪一家便宜", "sub": "兩家都算一算，再比一比", "games": [["match", "比一比", "gouwu/#b"]]}
      ]
     },
     {
@@ -2195,6 +2218,8 @@ const THUMB = {
  guangjie:"<svg class=\"th\" viewBox=\"0 0 200 226\" role=\"img\" aria-label=\"逛街去的圖\"><path d=\"M70 70q0-44 30-44t30 44\" fill=\"none\" stroke=\"#3b2a25\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M36 70h128l12 140H24z\" fill=\"#ff6fa3\" stroke=\"#3b2a25\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M30 92h140\" stroke=\"#fff\" stroke-width=\"8\" opacity=\".6\"/><circle cx=\"78\" cy=\"130\" r=\"8\" fill=\"#3b2a25\"/><circle cx=\"122\" cy=\"130\" r=\"8\" fill=\"#3b2a25\"/><circle cx=\"76\" cy=\"127\" r=\"2.7\" fill=\"#fff\"/><circle cx=\"120\" cy=\"127\" r=\"2.7\" fill=\"#fff\"/><path d=\"M84 152q16 16 32 0\" fill=\"none\" stroke=\"#3b2a25\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"62\" cy=\"152\" rx=\"9\" ry=\"6\" fill=\"#ff9f9f\" opacity=\".8\"/><ellipse cx=\"138\" cy=\"152\" rx=\"9\" ry=\"6\" fill=\"#ff9f9f\" opacity=\".8\"/></svg>",
  jialefu:"<svg class=\"th\" viewBox=\"0 0 200 226\" role=\"img\" aria-label=\"家樂福購物的圖\"><path d=\"M10 50h30l24 110h104\" fill=\"none\" stroke=\"#3b2a25\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 72h140l-18 70H60z\" fill=\"#3fb6a8\" stroke=\"#3b2a25\" stroke-width=\"6\" stroke-linejoin=\"round\"/><rect x=\"82\" y=\"40\" width=\"30\" height=\"34\" rx=\"4\" fill=\"#ffc83d\" stroke=\"#3b2a25\" stroke-width=\"4\"/><circle cx=\"140\" cy=\"56\" r=\"16\" fill=\"#ef4b3c\" stroke=\"#3b2a25\" stroke-width=\"4\"/><circle cx=\"98\" cy=\"102\" r=\"7\" fill=\"#3b2a25\"/><circle cx=\"142\" cy=\"102\" r=\"7\" fill=\"#3b2a25\"/><circle cx=\"96\" cy=\"99\" r=\"2.3\" fill=\"#fff\"/><circle cx=\"140\" cy=\"99\" r=\"2.3\" fill=\"#fff\"/><path d=\"M108 118q12 12 24 0\" fill=\"none\" stroke=\"#3b2a25\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"190\" r=\"16\" fill=\"#fff\" stroke=\"#3b2a25\" stroke-width=\"6\"/><circle cx=\"156\" cy=\"190\" r=\"16\" fill=\"#fff\" stroke=\"#3b2a25\" stroke-width=\"6\"/></svg>",
  danwei:'<svg class="th" viewBox="0 0 200 226" role="img" aria-label="大瓶礦泉水和小湯匙的圖"><g transform="translate(4 20) scale(1.35)"><rect x="41" y="1" width="18" height="9" rx="3" fill="#ef7b7b" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 10 H57 V16 Q82 22 82 38 V97 H18 V38 Q18 22 43 16Z" fill="#cfe6f7" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="42" width="64" height="30" fill="#fff" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 82 H74 M26 90 H74" stroke="#3b2a25" stroke-width="2"/><circle cx="41" cy="56" r="2.4" fill="#3b2a25"/><circle cx="59" cy="56" r="2.4" fill="#3b2a25"/><path d="M46 60 Q50 65 54 60" fill="none" stroke="#3b2a25" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(112 40) scale(0.85)"><ellipse cx="34" cy="60" rx="24" ry="15" fill="#e3e3da" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="34" cy="59" rx="16" ry="8" fill="#9cc9ec"/><path d="M57 54 L92 34" stroke="#3b2a25" stroke-width="9" stroke-linecap="round"/><path d="M57 54 L92 34" stroke="#e3e3da" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(112 120) scale(0.85)"><path d="M28 20 L20 8 H80 L72 20 Q90 40 86 88 Q50 96 14 88 Q10 40 28 20Z" fill="#f3ead2" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 20 H72" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="54" font-size="26" text-anchor="middle" font-family="Iansui WS" fill="#3b2a25">米</text><circle cx="41" cy="68" r="2.4" fill="#3b2a25"/><circle cx="59" cy="68" r="2.4" fill="#3b2a25"/><path d="M46 72 Q50 77 54 72" fill="none" stroke="#3b2a25" stroke-width="2" stroke-linecap="round"/></g></svg>',
+ kuaiman:'<svg class="th" viewBox="0 0 200 226" role="img" aria-label="兩輛車比快慢的圖"><g transform="translate(88 34) scale(1.7)"><path d="M4 30V20h10l8-12h22l10 12h8v10z" fill="#ef7b7b" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round"/><path d="M24 12h8v8H18zM36 12h7l6 8H36z" fill="#eaf6ff" stroke="#3b2a25" stroke-width="2"/><circle cx="18" cy="31" r="6" fill="#3b2a25"/><circle cx="48" cy="31" r="6" fill="#3b2a25"/></g><rect x="10" y="104" width="176" height="14" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="4"/><g transform="translate(16 130) scale(1.7)"><path d="M4 30V20h10l8-12h22l10 12h8v10z" fill="#6fa8dc" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round"/><path d="M24 12h8v8H18zM36 12h7l6 8H36z" fill="#eaf6ff" stroke="#3b2a25" stroke-width="2"/><circle cx="18" cy="31" r="6" fill="#3b2a25"/><circle cx="48" cy="31" r="6" fill="#3b2a25"/></g><rect x="10" y="200" width="104" height="14" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="4"/></svg>',
+ gouwu:'<svg class="th" viewBox="0 0 200 226" role="img" aria-label="提袋和十格圖"><g transform="translate(36 2) scale(1.3)"><path d="M34 34 Q34 12 50 12 Q66 12 66 34" fill="none" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 34 H82 L88 88 H12Z" fill="#c9b6e4" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="41" cy="60" r="2.4" fill="#3b2a25"/><circle cx="59" cy="60" r="2.4" fill="#3b2a25"/><path d="M46 64 Q50 69 54 64" fill="none" stroke="#3b2a25" stroke-width="2" stroke-linecap="round"/></g><rect x="12" y="140" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="47" y="140" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="82" y="140" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="117" y="140" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="152" y="140" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="12" y="175" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="47" y="175" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="82" y="175" width="33" height="33" rx="5" fill="#ffd45c" stroke="#3b2a25" stroke-width="3"/><rect x="117" y="175" width="33" height="33" rx="5" fill="#eee6da" stroke="#3b2a25" stroke-width="3"/><rect x="152" y="175" width="33" height="33" rx="5" fill="#eee6da" stroke="#3b2a25" stroke-width="3"/></svg>',
  shizhong:'<svg class="th" viewBox="0 0 200 226" role="img" aria-label="笑臉時鐘的圖"><path d="M52 196l-14 20M148 196l14 20" stroke="#3b2a25" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="108" r="92" fill="#ffd45c" stroke="#3b2a25" stroke-width="6"/><circle cx="100" cy="108" r="80" fill="#fffdf6" stroke="#3b2a25" stroke-width="4"/><text x="133" y="58" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">1</text><text x="157" y="82" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">2</text><text x="166" y="115" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">3</text><text x="157" y="148" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">4</text><text x="133" y="172" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">5</text><text x="100" y="181" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">6</text><text x="67" y="172" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">7</text><text x="43" y="148" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">8</text><text x="34" y="115" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">9</text><text x="43" y="82" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">10</text><text x="67" y="58" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">11</text><text x="100" y="49" font-size="20" text-anchor="middle" fill="#3b2a25" font-family="Huninn,sans-serif">12</text><path d="M100 108 72 124" stroke="#3b2a25" stroke-width="14" stroke-linecap="round"/><path d="M100 108 72 124" stroke="#d6402b" stroke-width="8" stroke-linecap="round"/><path d="M100 108V62" stroke="#3b2a25" stroke-width="11" stroke-linecap="round"/><path d="M100 108V62" stroke="#2f86cf" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="108" r="7" fill="#3b2a25"/><path d="M86 140q14 12 28 0" fill="none" stroke="#3b2a25" stroke-width="4" stroke-linecap="round"/></svg>',
  baizhan:'<svg class="th" viewBox="0 0 200 226" role="img" aria-label="數線上的車站和小紅點"><rect x="14" y="34" width="56" height="56" rx="4" fill="#7fb8ff" stroke="#3b2a25" stroke-width="5"/><path d="M33 34v56M51 34v56M14 53h56M14 71h56" stroke="#3b2a25" stroke-width="2"/><rect x="82" y="34" width="14" height="56" rx="3" fill="#ffb26b" stroke="#3b2a25" stroke-width="5"/><rect x="108" y="74" width="16" height="16" rx="3" fill="#8be08b" stroke="#3b2a25" stroke-width="5"/><path d="M10 168h176" stroke="#3b2a25" stroke-width="7" stroke-linecap="round"/><path d="M194 168l-14-9v18z" fill="#3b2a25"/><path d="M60 162q20-34 40 0" fill="none" stroke="#e2801f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/><circle cx="30" cy="168" r="13" fill="#2f6bd0" stroke="#3b2a25" stroke-width="4"/><circle cx="160" cy="168" r="13" fill="#2f6bd0" stroke="#3b2a25" stroke-width="4"/><circle cx="60" cy="168" r="11" fill="#ff5f7a" stroke="#3b2a25" stroke-width="4"/><circle cx="56" cy="166" r="2.2" fill="#3b2a25"/><circle cx="64" cy="166" r="2.2" fill="#3b2a25"/><text x="30" y="210" font-size="22" text-anchor="middle" fill="#3b2a25" font-weight="700">300</text><text x="160" y="210" font-size="22" text-anchor="middle" fill="#3b2a25" font-weight="700">400</text><path d="M150 40l14 20h-28z" fill="#ffd54a" stroke="#3b2a25" stroke-width="4" stroke-linejoin="round"/></svg>',
  mianbao:"<svg class=\"th\" viewBox=\"0 0 200 226\" role=\"img\" aria-label=\"麵包小偷的圖\"><path d=\"M14 150q-6-50 40-72q46-18 92 0q46 22 40 72q-6 30-40 30H54q-34 0-40-30z\" fill=\"#e6a24b\" stroke=\"#3b2a25\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"#b9732a\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M60 86q-10 40 6 88M100 76v104M140 86q10 40-6 88\"/></g><path d=\"M60 40h80l-6 32H66z\" fill=\"#fff\" stroke=\"#3b2a25\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"100\" cy=\"36\" rx=\"40\" ry=\"18\" fill=\"#fff\" stroke=\"#3b2a25\" stroke-width=\"5\"/><circle cx=\"80\" cy=\"130\" r=\"7\" fill=\"#3b2a25\"/><circle cx=\"120\" cy=\"130\" r=\"7\" fill=\"#3b2a25\"/><circle cx=\"78\" cy=\"127\" r=\"2.3\" fill=\"#fff\"/><circle cx=\"118\" cy=\"127\" r=\"2.3\" fill=\"#fff\"/><path d=\"M88 150q12 12 24 0\" fill=\"none\" stroke=\"#3b2a25\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"62\" cy=\"150\" rx=\"9\" ry=\"6\" fill=\"#ff9f9f\" opacity=\".8\"/><ellipse cx=\"138\" cy=\"150\" rx=\"9\" ry=\"6\" fill=\"#ff9f9f\" opacity=\".8\"/></svg>",
@@ -2338,7 +2363,7 @@ const NOT_TW=/zh[-_](CN|HK|SG|MO)|cmn[-_]CN|yue|Hans|China|Mainland|普通话|Ho
 let tw=null, tried=false, twList=[];
 // 預錄臺灣女聲：au.json，{朗讀文字:mp3的base64}。新增或改課卡名稱、段落名稱要補錄，並更新 AUV。
 // 沒錄到或載入失敗時才用裝置的臺灣語音，這時才出現「換聲音」
-const AUV='2810595a', auEl=new Audio(); let AU=null, auFail=false, auRun=0;
+const AUV='644e3091', auEl=new Audio(); let AU=null, auFail=false, auRun=0;
 const auMiss=()=>{ if(!auFail){ auFail=true; inappTip(document.getElementById('voiceMsg')); badge(); } };
 const auLoad=()=>fetch('au.json?v='+AUV).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ AU=d; }).catch(()=>{ AU={}; });
 const auReady=auLoad();
