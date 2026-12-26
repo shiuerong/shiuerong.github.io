@@ -257,7 +257,7 @@ const pic=k=>`<span class="pic" aria-hidden="true">${PIC[k]}</span>`,HAN=/[一-�
 /* 「便宜」兩個字換顏色加底線 */
 const HL=h=>h.replace(/便[\u{E01E0}-\u{E01E4}]?宜/gu,m=>`<span class="ch">${m}</span>`);
 /* 題目切成一段一段，標出關鍵詞 */
-const TK=(s,on)=>s.tap.map(t=>!HAN.test(t)?t:on&&t===s.o[0]?`<mark class="kw z">${HL(T(t))}</mark>`:Z(t)).join('');
+const TK=(s,on)=>s.tap.map(t=>!HAN.test(t)?t:on&&t===s.o[0]?`<mark class="kw z">${HL(T(t))}</mark>`:Z(t)).join('').replace(/(<mark class="kw z">.*?<\/mark>)([，。？！、]+)/gu,'<span style="white-space:nowrap">$1$2</span>');
 const Q=()=>(QS[st.m]||[])[st.i]||null;
 /* 題庫：每一組抽幾題，組裡同一個折數只出一次；第一組和最後兩組的位置不變 */
 const BANK=typeof PICK==='object'?Object.fromEntries(Object.keys(PICK).map(k=>[k,QS[k]])):{};
