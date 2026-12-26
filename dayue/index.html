@@ -909,5 +909,5 @@ var pend=false;
 new MutationObserver(function(){ if(busy||pend) return; pend=true; requestAnimationFrame(function(){pend=false;run();}); }).observe(document.body,{childList:true,subtree:true,characterData:true});
 run();
 })();
-</script><script>window.PEN={el:function(){return document.querySelector('.panel:not([hidden]):not(.paperbox)')},watch:function(){return document.querySelector('.wrap')},pad:function(){return document.querySelector('.wrap')},key:function(){var t=document.querySelector('.tab[aria-selected="true"]'),p=this.el(),s=p&&p.querySelector('.story');return (t?t.dataset.s:'')+'|'+(s?s.textContent:'')}};</script>
+</script><script>window.PEN={el:function(){return document.querySelector('.panel:not([hidden]):not(.paperbox)')},watch:function(){return document.querySelector('.wrap')},pad:function(){return document.querySelector('.wrap')},key:function(){var t=document.querySelector('.tab[aria-selected="true"]'),p=this.el(),s=p&&p.querySelector('.big,.story');return (t?t.dataset.s:'')+'|'+(s?s.textContent.replace(/[\u{E0100}-\u{E01EF}]/gu,''):'')}};</script>
 <script src="../pen.js?v=dc26aef0"></script></body></html>
