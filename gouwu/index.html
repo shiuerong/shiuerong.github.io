@@ -116,6 +116,8 @@ html.hc .dig{background:#fff;color:#000}.day{width:100%;max-width:46rem;margin:a
 .tap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:1.6rem;margin-top:8px}.tap button{font-size:1.5rem;min-height:72px}.tap .no,.box .row .no{background:var(--bad);border-style:dashed}html.zy .tap button{font-size:1.15rem}
 .nums{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.nums button{font-size:1.9rem;min-width:68px;min-height:68px;border-radius:50%;padding:0}
 
+.mv button[data-ad]{text-wrap:balance}
+
 </style>
 </head>
 <body>
@@ -267,9 +269,9 @@ function count(){const n=st.n||0;return `<p class="big"><mark class="z">${T('一
 const adOf=()=>ADS.flatMap(g=>g[1]).find(x=>x[0]===(st.ad||'cnt'));
 function sayAd(all){const a=adOf(),d=a[3];if(a[0]==='cnt')return all?say('cheng'):hush();say(d&&d.ns?a[0]+d.ns[st.v??1]:a[0])}
 /* 數字可以換的廣告：同一種說法只放一個，換數字觀察圖怎麼變 */
-function vary(a){const d=a[3],k=st.v??1;return `${AD(HL(T(d.ad[k])))}<div class="nums">${d.ns.map((n,j)=>`<button data-nk="${j}" aria-pressed="${j===k}" aria-label="${d.ad[j]}">${n}</button>`).join('')}</div><div class="vis">${pct(d.pay[k],1)}</div><p class="nm z">${HL(T(d.m[k]))}</p><p class="t2">${HL(Z(d.note))}</p>`}
+function vary(a){const d=a[3],k=st.v??1;return `${AD((T(d.ad[k])))}<div class="nums">${d.ns.map((n,j)=>`<button data-nk="${j}" aria-pressed="${j===k}" aria-label="${d.ad[j]}">${n}</button>`).join('')}</div><div class="vis">${pct(d.pay[k],1)}</div><p class="nm z">${(T(d.m[k]))}</p><p class="t2">${(Z(d.note))}</p>`}
 function ADV(){const a=adOf();
- return `<div class="sp"><section class="item">${ADS.map(([g,l])=>`<p class="sh">${HL(Z(g))}</p><div class="mv">${l.map(x=>`<button data-ad="${x[0]}" aria-pressed="${x[0]===a[0]}">${HL(X(x[1]))}</button>`).join('')}</div>`).join('')}</section><section class="item">${a[0]==='cnt'?count():a[3]&&a[3].ns?vary(a):`${AD(HL(T(a[1])))}<p class="nm z">${HL(T(a[2]))}</p><div class="vis">${Array.isArray(a[3])?G(a[3].map(c=>`<span>${pic('shirt')}<span class="tag">${X(c)}</span></span>`),'few'):a[3]?pct(a[3],1):''}</div>`}<div class="row"><button id="hear">${ic('speaker')}${Z('聽意思')}</button></div></section></div>`}
+ return `<div class="sp"><section class="item">${ADS.map(([g,l])=>`<p class="sh">${(Z(g))}</p><div class="mv">${l.map(x=>`<button data-ad="${x[0]}" aria-pressed="${x[0]===a[0]}">${(X(x[1]))}</button>`).join('')}</div>`).join('')}</section><section class="item">${a[0]==='cnt'?count():a[3]&&a[3].ns?vary(a):`${AD((T(a[1])))}<p class="nm z">${(T(a[2]))}</p><div class="vis">${Array.isArray(a[3])?G(a[3].map(c=>`<span>${pic('shirt')}<span class="tag">${X(c)}</span></span>`),'few'):a[3]?pct(a[3],1):''}</div>`}<div class="row"><button id="hear">${ic('speaker')}${Z('聽意思')}</button></div></section></div>`}
 function VIS(q){const v=q.v;
  if(st.m==='y')return AD(q.s[0].tap?TK(q.s[0],st.k>0):T(v[0]))+(v[1]?pct(v[1],st.state==='ok'):'');
  if(st.m==='x')return G([...Array.from({length:v[1]},()=>one(v[0],v[2])),...(v[4]?[one(v[4],v[5])]:[])])+(v[3]?G(Array.from({length:v[3]},(_,i)=>one('u_adult',st.state==='ok'?`${q.s[1].r} 元`:'')),'men'):'');
