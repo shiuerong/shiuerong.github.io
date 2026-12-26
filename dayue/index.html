@@ -3,8 +3,8 @@
 *{font-weight:400;font-synthesis:none}
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 [hidden]{display:none!important}
-.qnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
-.qnav .qs{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.qnav .qp{min-height:56px;white-space:nowrap}
+.qnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;scroll-margin-top:8px}
+.qfoot{display:flex;gap:10px;justify-content:space-between;margin-top:6px}.qfoot .btn{min-height:64px;min-width:8.5rem}
 .qnav .qd{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-width:54px;min-height:54px;border-radius:999px;padding:0 6px;border-width:3px}.qnav .qd svg{width:.9em;height:.75em;margin-left:2px;vertical-align:baseline}
 .qnav .qd.dn{border-color:var(--good);color:var(--good)}.qnav .qd.dm{border-style:dashed;border-color:var(--t);color:var(--t)}.qnav .qd[aria-current]{background:var(--h);border-color:var(--h);color:#fff}
 </style><style id="cuteic">button .ic{display:inline-flex!important;width:1.8em!important;height:1.8em!important;flex:none;vertical-align:-.5em;margin:0 .3em 0 0!important;padding:0!important;font-size:inherit!important}
@@ -196,8 +196,8 @@ details p{margin:8px 0}
     <div class="row">
       <button class="btn primary" id="chk1">我拼好了</button>
       <button class="btn" id="clr1">全部清掉</button>
-      <button class="btn" id="nx1">下一題</button>
     </div>
+    <div class="qfoot"><button class="btn" id="pv1">上一題</button><button class="btn primary nx" id="nx1">下一題</button></div>
   </section>
 
   <!-- 關卡2 -->
@@ -211,7 +211,7 @@ details p{margin:8px 0}
     </div>
     <div class="svgbox"><svg id="svg2" viewBox="0 0 600 150" role="img" aria-label="0到1000的數線"></svg></div>
     <p class="say" id="say2"></p>
-    <div class="row"><button class="btn primary" id="nx2">下一題</button></div>
+    <div class="qfoot"><button class="btn" id="pv2">上一題</button><button class="btn primary nx" id="nx2">下一題</button></div>
   </section>
 
   <!-- 新關卡：自己放紅點（顯示為第 3 關） -->
@@ -233,7 +233,7 @@ details p{margin:8px 0}
     <div class="svgbox"><svg id="svgP" viewBox="0 0 600 170" role="img" aria-label="放大的數線，點一格放紅點"></svg></div>
     <div class="row" id="sideP" style="justify-content:center"></div>
     <p class="say" id="sayP"></p>
-    <div class="row"><button class="btn primary" id="nxP" hidden>下一題</button></div>
+    <div class="qfoot"><button class="btn" id="pvP">上一題</button><button class="btn primary nx" id="nxP">下一題</button></div>
   </section>
 
   <!-- 關卡3 -->
@@ -252,7 +252,7 @@ details p{margin:8px 0}
     <p class="say" id="say3" style="text-align:center"></p>
     <label class="goal" for="sl3">拖拉小紅點，換別的數試試：</label>
     <input type="range" id="sl3" min="1" max="99" value="21">
-    <div class="row"><button class="btn primary" id="nx3">下一題</button></div>
+    <div class="qfoot"><button class="btn" id="pv3">上一題</button><button class="btn primary nx" id="nx3">下一題</button></div>
   </section>
 
   <!-- 關卡4 -->
@@ -276,7 +276,7 @@ details p{margin:8px 0}
     <div class="svgbox"><svg id="svg4" viewBox="0 0 600 170" aria-hidden="true"></svg></div>
     <div class="row" id="side4" style="justify-content:center"></div>
     <p class="say" id="say4"></p>
-    <div class="row"><button class="btn primary" id="nx4" hidden>下一題</button></div>
+    <div class="qfoot"><button class="btn" id="pv4">上一題</button><button class="btn primary nx" id="nx4">下一題</button></div>
   </section>
 
   <!-- 關卡5 -->
@@ -289,7 +289,7 @@ details p{margin:8px 0}
     <div class="row" id="opt5" style="justify-content:center"></div>
     <div class="svgbox"><svg id="svg5" viewBox="0 0 600 200" aria-hidden="true"></svg></div>
     <p class="say" id="say5"></p>
-    <div class="row"><button class="btn primary" id="nx5">下一題</button></div>
+    <div class="qfoot"><button class="btn" id="pv5">上一題</button><button class="btn primary nx" id="nx5">下一題</button></div>
   </section>
 
   <section class="panel paperbox" id="paper">
@@ -365,14 +365,15 @@ function say(id,msg,kind){const p=$(id);p.textContent=msg;p.className="say"+(kin
 let userActed=false;document.addEventListener("pointerdown",()=>{userActed=true},{capture:true,once:true});document.addEventListener("keydown",()=>{userActed=true},{capture:true,once:true});
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
-/* 題號列：上一題、題號、下一題，可以跳題 */
+/* 題號在題目上面，可以跳題；上一題、下一題在題目下面 */
 let TOK=0;
-function qnav(id,n,cur,res,go){const box=$(id);box.innerHTML="";
-  const mk=(t,k,c)=>{const b=document.createElement("button");b.className=c;b.textContent=t;b.dataset.k=k;b.onclick=()=>{TOK++;go(k);
-    const w=c==="btn qp"?[...box.querySelectorAll(".qp")].find(x=>x.textContent.replace(/[\u{E0100}-\u{E01EF}]/gu,"").trim()===t&&!x.disabled):null;(w||box.querySelector("[aria-current]"))?.focus({preventScroll:true})};return b};
-  const p=mk("上一題",cur-1,"btn qp"),x=mk("下一題",cur+1,"btn qp"),d=document.createElement("span");d.className="qs";p.disabled=cur<=0;x.disabled=cur>=n-1;
-  for(let k=0;k<n;k++){const b=mk(String(k+1),k,"btn qd"+(res[k]===1?" dn":res[k]===0?" dm":""));b.setAttribute("aria-label",`第 ${k+1} 題${res[k]===1?"，答對了":res[k]===0?"，做完了":""}`);if(k===cur)b.setAttribute("aria-current","true");if(res[k]!=null)b.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l6 6L18 2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');d.append(b)}
-  box.append(p,d,x)}
+function qnav(id,n,cur,res,go){const box=$(id),pv=$("#pv"+id.slice(3));box.innerHTML="";
+  for(let k=0;k<n;k++){const b=document.createElement("button");b.className="btn qd"+(res[k]===1?" dn":res[k]===0?" dm":"");b.textContent=k+1;b.dataset.k=k;b.onclick=()=>{TOK++;go(k);box.querySelector("[aria-current]")?.focus({preventScroll:true})};
+    b.setAttribute("aria-label",`第 ${k+1} 題${res[k]===1?"，答對了":res[k]===0?"，做完了":""}`);if(k===cur)b.setAttribute("aria-current","true");
+    if(res[k]!=null)b.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l6 6L18 2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');box.append(b)}
+  pv.disabled=cur<=0;pv.onclick=()=>{TOK++;go(cur-1);toTop(box)}}
+const toTop=b=>{if(b.getBoundingClientRect().top<0)b.scrollIntoView()};
+document.addEventListener("click",e=>{const b=e.target.closest(".qfoot .nx");if(b)toTop(b.closest(".panel").querySelector(".qnav"))});
 const mkList=g=>{const a=[];while(a.length<10){const v=g();if(!a.some(x=>JSON.stringify(x)===JSON.stringify(v)))a.push(v)}return a};
 
 /* tabs */
@@ -507,12 +508,12 @@ function newP(){TOK++;sP.score=sP.res.filter(v=>v===1).length;qnav("#qnP",10,sP.
   if(sP.q>=10){$("#nP").innerHTML="";$("#kvP").innerHTML="";$("#svgP").innerHTML="";$("#sideP").innerHTML="";
     const up=sP.score>=8&&sP.lvl<3;
     say("#sayP",`這一組第一次就放對 ${sP.score} 題！`+(up?"可以換到下一個難度，把數線上的數字拿掉一些。":sP.score>=8?"好厲害，可以去第 4 關了！":"再練一輪，記得從左邊的車站 10 個 10 個數。"),sP.score>=8?"good":"");
-    $("#progP").textContent="";$("#nxP").hidden=false;$("#nxP").textContent="換一組題目";return}
+    $("#progP").textContent="";$("#nxP").textContent="換一組題目";return}
   sP.n=sP.list[sP.q];sP.first=true;const n=sP.n,H=Math.floor(n/100)*100;
   $("#progP").textContent="";$("#starsP").textContent=starsOf(sP.res);
   $("#nP").innerHTML=colorNum(n);
   $("#kvP").innerHTML=`<span>百位 <b class="dh">${Math.floor(n/100)}</b> → 從 <b>${H}</b> 出發</span><span>十位 <b class="dt">${Math.floor(n/10)%10}</b> → 數幾大格？</span>`;
-  $("#sideP").innerHTML="";$("#nxP").hidden=true;$("#nxP").textContent=sP.q<9?"下一題":"看成績";
+  $("#sideP").innerHTML="";$("#nxP").textContent=sP.q<9?"下一題":"看成績";
   say("#sayP",`${n} 要放在哪裡？從 ${H} 開始，10 個 10 個往前數，點那一格。`);
   placeLine($("#svgP"),H,n,sP.lvl,(ok,show)=>{
     const tens=Math.floor(n/10)%10;
@@ -521,7 +522,7 @@ function newP(){TOK++;sP.score=sP.res.filter(v=>v===1).length;qnav("#qnP",10,sP.
   });
   function finish(){const near=(n-H)>=50?H+100:H;if(sP.res[sP.q]==null)sP.res[sP.q]=sP.first?1:0;qnav("#qnP",10,sP.q,sP.res,goP);
     $("#starsP").textContent=starsOf(sP.res);
-    say("#sayP",(n-H===50?`剛好在中間點上，約定往前算，所以 ${n} 比較靠近 ${near}。`:`對！所以 ${n} 比較靠近 ${near}。`),"good");$("#nxP").hidden=false}
+    say("#sayP",(n-H===50?`剛好在中間點上，約定往前算，所以 ${n} 比較靠近 ${near}。`:`對！所以 ${n} 比較靠近 ${near}。`),"good");}
 }
 document.querySelectorAll("#lvlP [data-l]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#lvlP [data-l]").forEach(x=>x.setAttribute("aria-pressed",x===b));sP.lvl=Number(b.dataset.l);setP()});
@@ -594,13 +595,13 @@ function gen4(){
 function new4(){TOK++;s4.score=s4.res.filter(v=>v===1).length;qnav("#qn4",10,s4.q,s4.res,go4);
   if(s4.q>=10){$("#q4").textContent=`這一組答對 ${s4.score} 題！`;$("#opt4").innerHTML="";$("#svg4").innerHTML="";
     say("#say4",s4.score>=8?"好厲害，可以挑戰下一個難度了！":"再練一輪，記得先看十位喔。",s4.score>=8?"good":"");
-    const b=$("#nx4");b.hidden=false;b.textContent="換一組題目";$("#prog4").textContent="";return}
+    const b=$("#nx4");b.textContent="換一組題目";$("#prog4").textContent="";return}
   s4.n=s4.list[s4.q];s4.answered=false;const H=Math.floor(s4.n/100)*100;
   $("#prog4").textContent="";$("#stars4").textContent=starsOf(s4.res);
   $("#q4").innerHTML=`<span class="big">${colorNum(s4.n)}</span>　大約是幾百？`;
   const o=$("#opt4");o.innerHTML="";
   [H,H+100].forEach(v=>{const b=document.createElement("button");b.className="btn choice";b.textContent=v;b.onclick=()=>ans4(v,b);o.appendChild(b)});
-  $("#svg4").innerHTML="";$("#side4").innerHTML="";say("#say4","");$("#nx4").hidden=true;$("#nx4").textContent=s4.q<9?"下一題":"看成績";
+  $("#svg4").innerHTML="";$("#side4").innerHTML="";say("#say4","");$("#nx4").textContent=s4.q<9?"下一題":"看成績";
   if(s4.hint==="place"){
     o.hidden=true;const n=s4.n;
     say("#say4",`先在數線上放 ${n} 的紅點：十位是幾，就從 ${H} 往前數幾大格。`);
@@ -618,7 +619,7 @@ function ans4(v,b){
   const why=n-H===50?`剛好在中間，約定往前算 ${near}`:tens<5?`十位是 ${tens}，比 5 小，往回到 ${near}`:`十位是 ${tens}，5 或比 5 大，往前到 ${near}`;
   say("#say4",(v===near?"答對！":`大約是 ${near}。`)+why+"。",v===near?"good":"bad");
   $("#stars4").textContent=starsOf(s4.res);
-  if(s4.hint==="place"){$("#nx4").hidden=false;return}
+  if(s4.hint==="place")return;
   const s=$("#svg4"),X=x=>30+(x-H)*5.4;s.innerHTML="";s.setAttribute("viewBox","0 0 600 120");
   el("rect",{x:X(H),y:30,width:270,height:24,fill:css("--h-soft")},s);el("rect",{x:X(H+50),y:30,width:270,height:24,fill:css("--o-soft")},s);
   el("line",{x1:X(H),y1:42,x2:X(H+100),y2:42,stroke:css("--ink"),"stroke-width":3},s);
@@ -627,7 +628,7 @@ function ans4(v,b){
   el("path",{d:`M${X(n)} 42 L${X(near)} 42`,stroke:css("--dot"),"stroke-width":6,"stroke-linecap":"round",opacity:.5},s);
   el("circle",{cx:X(n),cy:42,r:8,fill:css("--dot")},s);
   const t=txt(s,X(n),20,n,18);t.setAttribute("fill",css("--dot"));
-  $("#nx4").hidden=false;
+  
 }
 document.querySelectorAll("#lvl4 [data-l]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#lvl4 [data-l]").forEach(x=>x.setAttribute("aria-pressed",x===b));

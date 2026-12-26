@@ -115,6 +115,7 @@ html.zy .zyon .eq{font-family:var(--font-ui)}
 .dot.miss{background:#b3261e;border-color:#b3261e;color:#fff}
 .dot.cur{outline:4px solid #f2b705;outline-offset:2px}
 
+.qft{justify-content:space-between!important;width:100%;margin-top:16px}.qft .btn{min-height:64px;min-width:7.5rem}
 /* 翻卡 */
 .flip{display:grid;place-items:center;gap:14px}
 .fcard{width:min(480px,100%);min-height:min(360px,80vw);border:4px solid var(--card-line);border-radius:24px;background:#fff;color:#22302a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:pointer;font-size:3.2rem;font-family:var(--font-text);font-weight:400}
@@ -367,12 +368,14 @@ GAMES.match = st => {
   head(st, MODES.match.how); const box=document.createElement('div'); st.append(box);
   const rounds=DATA.rounds; let r=0, sel=null, done=new Set(), miss=0;
   function draw(){ const ws=rounds[r];
-    box.innerHTML=`<div class="row" style="margin:0 0 10px"><button class="btn" type="button" data-r="-1" aria-label="上一題"${r===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${r+1} ／ ${rounds.length}</span><button class="btn" type="button" data-r="1" aria-label="下一題"${r===rounds.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div>
+    box.innerHTML=`<div class="progress">${rounds.map((_,j)=>`<button class="dot ${j===r?' cur':''}" type="button" data-k="${j}" aria-label="第${j+1}題">${j+1}</button>`).join('')}</div>
       <div class="tray">${shuffle(ws).map(w=>`<button class="wtile${done.has(w)?' used':''}" type="button" data-w="${esc(w)}" aria-pressed="${sel===w}">${T(w)}</button>`).join('')}</div>
       <div class="mgrid">${ws.map(w=>({w,o:Math.random()})).sort((a,b)=>a.o-b.o).map(({w})=>`<button class="mspot${done.has(w)?' done':''}" type="button" data-p="${esc(w)}" aria-label="${done.has(w)?esc(w):'一張圖，放詞語'}"><span class="pic">${PIC[W[wIdx(w)][2]]}</span><span class="slot">${done.has(w)?T(w):''}</span></button>`).join('')}</div>
-      <div class="fbx"></div>`;
+      <div class="fbx"></div>
+      <div class="row qft"><button class="btn" type="button" data-r="-1" aria-label="上一題"${r===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${r+1} ／ ${rounds.length}</span><button class="btn" type="button" data-r="1" aria-label="下一題"${r===rounds.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div>`;
   }
-  box.onclick=e=>{ const g=e.target.closest('[data-r]'); if(g){ r+=+g.dataset.r; sel=null; draw(); (box.querySelector(`[data-r="${g.dataset.r}"]:not(:disabled)`)||box.querySelector('[data-r]:not(:disabled)')).focus(); return; }
+  box.onclick=e=>{ const d=e.target.closest('.dot'); if(d){ r=+d.dataset.k; sel=null; draw(); box.querySelector('.dot.cur').focus(); return; }
+    const g=e.target.closest('[data-r]'); if(g){ r+=+g.dataset.r; sel=null; draw(); (box.querySelector(`[data-r="${g.dataset.r}"]:not(:disabled)`)||box.querySelector('[data-r]:not(:disabled)')).focus(); return; }
     const t=e.target.closest('.wtile'); const p=e.target.closest('.mspot');
     if(t&&!t.classList.contains('used')){ sel=t.dataset.w; box.querySelectorAll('.wtile').forEach(x=>x.setAttribute('aria-pressed',String(x===t))); speak(sel); return; }
     if(p&&!p.classList.contains('done')){ if(!sel){ box.querySelector('.fbx').innerHTML=`<span class="fb no">${T('先點一個詞，再點對的圖。')}</span>`; return; }
@@ -397,12 +400,12 @@ GAMES.pick = st => {
     box.innerHTML=`<div class="progress">${qs.map((_,k)=>`<button class="dot ${res[k]||''}${k===i?' cur':''}" type="button" data-k="${k}" aria-label="第${k+1}題">${k+1}</button>`).join('')}</div>
       <div class="qtop"><span class="pic">${PIC[W[wIdx(q.w)][2]]}</span></div>
       <div class="opts">${q.opts.map(o=>`<button class="opt word" type="button" data-o="${esc(o)}">${T(o)}</button>`).join('')}</div><div class="fbx"></div>
-      <div class="row" style="margin-top:16px"><button class="btn" type="button" data-j="-1"${i===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${i+1} ／ ${qs.length}</span><button class="btn" type="button" data-j="1"${i===qs.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div>`;
+      <div class="row qft"><button class="btn" type="button" data-j="-1"${i===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${i+1} ／ ${qs.length}</span><button class="btn" type="button" data-j="1"${i===qs.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div>`;
   }
   box.onclick=e=>{ const d=e.target.closest('.dot'); if(d){ i=+d.dataset.k; draw(); return; }
-    const g=e.target.closest('[data-j]'); if(g){ i+=+g.dataset.j; draw(); (box.querySelector(`[data-j="${g.dataset.j}"]:not(:disabled)`)||box.querySelector('[data-j]:not(:disabled)')).focus(); return; }
+    const g=e.target.closest('[data-j]'); if(g){ i+=+g.dataset.j; draw(); (box.querySelector(`[data-j="${g.dataset.j}"]:not(:disabled)`)||box.querySelector('[data-j]:not(:disabled)')||box.querySelector('.btn'))?.focus(); return; }
     const o=e.target.closest('.opt'); if(!o||o.disabled) return; const q=qs[i];
-    if(o.dataset.o===q.w){ o.classList.add('right'); box.querySelectorAll('.opt').forEach(x=>x.disabled=true); if(!res[i]) res[i]='done'; beep(true); speak(q.w); box.querySelector('.fbx').innerHTML=FB(true)+`<div class="row"><button class="btn main" type="button" data-n="1">${T('下一張')}${ICON.next}</button></div>`; }
+    if(o.dataset.o===q.w){ o.classList.add('right'); box.querySelectorAll('.opt').forEach(x=>x.disabled=true); if(!res[i]) res[i]='done'; beep(true); speak(q.w); box.querySelector('.fbx').innerHTML=FB(true); const nb=box.querySelector('[data-j="1"]'); nb.disabled=false; nb.classList.add('main'); nb.focus({preventScroll:true}); nb.scrollIntoView({block:'nearest'}); }
     else { o.classList.add('wrong'); o.disabled=true; res[i]='miss'; beep(false); box.querySelector('.fbx').innerHTML=FB(false); }
     if(e.target.closest('[data-n]')){} };
   box.addEventListener('click',e=>{ if(e.target.closest('[data-n]')){ i++; draw(); box.querySelector('.opt,.btn')?.focus(); } });
@@ -432,15 +435,17 @@ GAMES.read = st => {
   head(st, MODES.read.how); const box=document.createElement('div'); st.append(box);
   const R=DATA.reads; let i=0, back=false, mk=store.get('sd.mk')==='1';
   function draw(){ const [q,p,eq,a]=R[i];
-    box.innerHTML=`<div class="rcard">
+    box.innerHTML=`<div class="progress">${R.map((_,j)=>`<button class="dot ${j===i?' cur':''}" type="button" data-k="${j}" aria-label="第${j+1}題">${j+1}</button>`).join('')}</div><div class="rcard">
       <div class="row"><button class="btn" type="button" data-a="mk" aria-pressed="${mk}">${ICON.mark}${T('找關鍵字')}</button></div>
       ${mk?`<div class="legend"><span><i style="background:#c9ecc4"></i>${T('一共')}</span><span><i style="background:#fbd0c9"></i>${T('剩下')}</span><span><i style="background:#cfe0ff"></i>${T('比')}</span><span><i style="background:#fff0a8"></i>${T('幾')}</span></div>`:''}
       <div class="rq">${p?`<div class="pic">${PIC[p]}</div>`:''}<div class="cls">${clauses(q,mk)}</div></div>
       <p class="tip">${T('點一段題目，就會唸那一段。')}</p>
       ${back?`<div class="ans">${eq?`<span class="eq">${esc(eq)}</span>`:''}<span class="a">${T('答')}：${T(a)}</span></div>`:''}
-      <div class="row"><button class="btn" type="button" data-a="prev" aria-label="上一張">${ICON.prev}</button>${sayBtn(q,'題目')}<button class="btn main" type="button" data-a="flip">${ICON.flipi}${T('翻面')}</button><span class="count">${i+1} ／ ${R.length}</span><button class="btn" type="button" data-a="next" aria-label="下一張">${ICON.next}</button></div></div>`;
+      <div class="row">${sayBtn(q,'題目')}<button class="btn main" type="button" data-a="flip">${ICON.flipi}${T('翻面')}</button></div>
+      <div class="row qft"><button class="btn" type="button" data-a="prev"${i===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${i+1} ／ ${R.length}</span><button class="btn" type="button" data-a="next"${i===R.length-1?' disabled':''}>${T('下一題')}${ICON.next}</button></div></div>`;
   }
-  box.onclick=e=>{ const a=e.target.closest('[data-a]'); if(!a) return; const k=a.dataset.a;
+  box.onclick=e=>{ const d=e.target.closest('.dot'); if(d){ i=+d.dataset.k; back=false; draw(); box.querySelector('.dot.cur').focus(); return; }
+    const a=e.target.closest('[data-a]'); if(!a) return; const k=a.dataset.a;
     if(k==='mk'){ mk=!mk; store.set('sd.mk',mk?'1':'0'); }
     if(k==='flip'){ back=!back; if(back){ const [,,eq,an]=R[i]; speak((eq?eq+'，':'')+'答：'+an); } }
     if(k==='next'){ i=(i+1)%R.length; back=false; } if(k==='prev'){ i=(i-1+R.length)%R.length; back=false; }
@@ -460,7 +465,7 @@ GAMES.eq = st => {
       <div class="qtop">${sayBtn(q,'題目')}<p class="qtext cls">${clauses(q,false)}</p></div><p class="tip" style="margin-bottom:10px">${T('點一段題目，就會唸那一段。')}</p>
       <div class="opts">${order.map((o,n)=>`<button class="opt${pk.includes(o)?(o===ans?' right':' wrong'):''}" type="button" data-o="${o}"${pk.includes(o)||solved?' disabled':''}><span class="lb">${'ABC'[n]}</span><span class="eq">${esc(opts[o])}</span></button>`).join('')}</div>
       <div class="fbx">${solved?FB(true):(pk.length?FB(false):'')}</div>
-      <div class="row" style="margin-top:16px"><button class="btn" type="button" data-p="1" aria-label="上一題"${i===0?' disabled':''}>${ICON.prev}</button><span class="count">${i+1} ／ ${qs.length}</span><button class="btn" type="button" data-n="1" aria-label="下一題">${ICON.next}</button></div>`;
+      <div class="row qft"><button class="btn" type="button" data-p="1"${i===0?' disabled':''}>${ICON.prev}${T('上一題')}</button><span class="count">${i+1} ／ ${qs.length}</span><button class="btn${solved?' main':''}" type="button" data-n="1">${T('下一題')}${ICON.next}</button></div>`;
   }
   box.onclick=e=>{ const d=e.target.closest('.dot'); if(d){ i=+d.dataset.k; draw(); return; }
     if(e.target.closest('[data-n]')){ i++; draw(); box.querySelector('.opt')?.focus(); return; }
