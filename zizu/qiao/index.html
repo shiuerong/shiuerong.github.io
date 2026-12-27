@@ -114,6 +114,7 @@ canvas{width:100%;aspect-ratio:1;background:#fffdf6;border:var(--bw) solid var(-
 #ws{position:fixed;inset:0;z-index:8;background:#0009;display:grid;place-items:center;padding:16px}#ws .card{width:min(100%,560px);display:grid;gap:.7rem;margin:0}#ws p,#ws h2{margin:0}
 .dlb{font:400 1.1rem/1.4 Huninn,Iansui,sans-serif;min-height:72px;display:flex;align-items:center;justify-content:center;gap:.4rem;border:var(--bw) solid var(--line);border-radius:18px;background:var(--on);color:var(--onink);text-decoration:none;padding:.4rem .8rem}body.zy .dlb{font-family:BpmfIansui,Iansui,sans-serif}.dlb .ic svg{background:#fffdf8;border-radius:50%;padding:2px}.dlb:focus-visible{outline:5px solid var(--focus);outline-offset:3px}
 .hd{justify-content:space-between}#ft{margin-top:.9rem}#fix h3{margin-top:.8rem}.pad{margin-top:.7rem}
+.qn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:.8rem}.qn button{position:relative;min-width:60px;min-height:60px;padding:.2rem .5rem;font-size:1.25rem;border-radius:16px;gap:.15rem}.qn .ic{width:1.15em;height:1.15em}.qn .ms{border-style:dashed}.qn [aria-current]{background:var(--on)!important;color:var(--onink)!important;border-width:6px}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.7rem;margin-top:1rem}.pn button{min-height:68px;font-size:1.15rem;padding:.4rem 1.1rem}#qm{margin:.8rem 0 0}
 </style>
 <section id="lian" hidden><div class="sets" id="sets"></div><div class="card" id="quiz"></div><div class="card" id="ref" hidden></div><div class="row"><button id="dl"><span class="ic" data-ic="save"></span>下載學習單</button></div></section>
 </main>
@@ -308,33 +309,42 @@ b:{t:"填句子󠇡",q:[["河水把木頭󠇡做的小＿沖走了，大家只�
 c:{t:"找錯字",q:[["上學的路上，會經過一󠇡座紅色的天僑。", "僑", "橋", ["轎", "橋", "喬"], "讓人走過馬路的，要用哪個󠇡字？", "以前用木頭󠇡蓋，所以是「橋」。"], ["贏了比賽，也不󠇡要太嬌傲。", "嬌", "驕", ["矯", "轎", "驕"], "這裡是說看不起別人，不󠇡是裝可愛。", "原本是說高大的馬，是「驕傲」。"], ["新娘坐在花驕裡，等著出發。", "驕", "轎", ["轎", "橋", "嬌"], "它可以載人。", "和󠇡車子󠇡一󠇡樣能載人，是「花轎」。"], ["弟弟󠇡不想走路，向爸爸󠇡撒󠇡矯。", "矯", "嬌", ["驕", "僑", "嬌"], "他裝出可愛的樣子󠇡。", "裝可愛，是「撒󠇡嬌」。"], ["舅舅󠇡是住在日本的華橋。", "橋", "僑", ["喬", "僑", "轎"], "這裡說的是人，不󠇡是可以走的東西󠇡。", "「亻」是人，所以是「華僑」。"], ["戴上牙套，可以轎正不整齊的牙齒。", "轎", "矯", ["矯", "驕", "喬"], "把不整齊的弄整齊。", "把不󠇡對的改過來，是「矯正」。"]]},
 d:{t:"想一󠇢想",q:[["大家為󠇡什麼差一󠇢點跌倒󠇡？", ["小安越走越快，沒有配合大家。", "石橋突然斷掉了。", "小美在裡面跳舞。"], "找到第三句，看看小安怎麼走。", "抬東西󠇡要一󠇢起走。一󠇡個󠇡人走太快，別人就跟不󠇡上。"], ["後來花轎為󠇡什麼能穩穩地󠇡過橋？", ["大家一󠇢起數󠇡口令，慢慢走。", "小安一󠇡個󠇡人用力抬。", "老師幫他們抬過去。"], "找到第四句和󠇡第五句，老師教󠇡了什麼方法？", "大家的腳步一󠇡樣，隊伍就不󠇡會搖來搖去。"], ["「驕傲」在這一󠇡句是什麼意思󠇢？「你救了小狗，我為󠇡你感到驕傲。」", ["覺得󠇡很光榮、很開心。", "覺得󠇡自己最厲害，看不起別人。", "覺得󠇡很生氣。"], "做了好事，別人會有什麼感覺？", "「驕傲」有兩個󠇡意思󠇢。看不起別人的驕傲不好；為󠇡別人感到驕傲，是覺得󠇡很光榮。"], ["從最後一󠇡句，可以看出小安學會了什麼？", ["要和󠇡別人合作，不能只想到自己。", "抬花轎很簡單，一󠇡個󠇡人就可以。", "下次不󠇡要再參加表演。"], "他說「不󠇡是我最厲害」，那是誰做到的？", "文章沒有直接寫出來，你從小安說的話推論出來了。"], ["「小鳥」的「鳥」也有「ㄧㄠ」的音。它是「喬」字家族的字嗎？", ["不󠇡是，因為󠇡「鳥」裡面沒有「喬」。", "是，因為󠇡讀音很像。", "是，因為󠇡小鳥會停在喬木上。"], "要進這個󠇡家族，字的裡面必須有什麼？", "讀音像還不󠇡夠，字的裡面要有「喬」，才是一󠇢家人。"]]}};
 const ONE='一'+String.fromCodePoint(0xE01E2);let k='a',st,mode='pick';
-function begin(s,list){k=s;st={L:list||Q[s].q.map((_,i)=>i),i:0,miss:[],retry:!!list};$('#ref').hidden=true;ask()}
+/* 跳題：離開時把整題收起來，回來時照原樣放回去 */
+const park=()=>{const z=$('#quiz');if(st.sh!==null)st.D[st.sh]={n:[...z.childNodes],t:st.t,done:st.done,mode};st.sh=null};
+const jump=j=>{const h=innerHeight,q=$('#qn');park();st.i=j;ask();const r=$('#quiz').getBoundingClientRect();if(r.top<0||r.top>h*.6)$('#quiz').scrollIntoView({block:'start'})};
+function nav(){const q=$('#qn');if(!q)return;const n=st.L.length,all=st.fin.size===n,last=st.i===n-1;
+q.innerHTML=st.L.map((id,i)=>{const f=st.fin.has(i),m=st.miss.includes(id);return`<button class="nz${f?' fin':''}${m?' ms':''}" data-j="${i}"${i===st.i?' aria-current="true"':''} aria-label="第 ${i+1} 題${f?'，做完了':''}${m?'，有答錯過':''}">${i+1}${f?ic('ok'):''}</button>`}).join('');
+$('.prog i').style.width=st.fin.size/n*100+'%';$('#pv').disabled=!st.i;const g=$('#go');g.disabled=last&&!all;g.classList.toggle('big',st.done&&!g.disabled);
+put(g,ic('next')+(last&&all?'看結果':'下一󠇢題'));$('#rs').hidden=!(all&&!last);$('#qm').hidden=!(last&&st.done&&!all)}
+const NT='還有題目沒做完，點上面的數字回去做。';
+function begin(s,list){k=s;st={L:list||Q[s].q.map((_,i)=>i),i:0,miss:[],retry:!!list,D:{},fin:new Set(),sh:null};$('#ref').hidden=true;ask()}
 function setsR(){put($('#sets'),Object.keys(Q).map(s=>`<button data-k="${s}" aria-pressed="${s===k}"><span>${Q[s].t}</span><small>${best[s]?`最好 ${best[s]}／${Q[s].q.length}`:`${Q[s].q.length} 題`}</small></button>`).join(''))}
 function ask(){stop();setsR();const z=$('#quiz');
-if(st.i>=st.L.length){const n=st.L.length,g=n-st.miss.length;if(!st.retry&&g>(best[k]||0)){best[k]=g;keep();setsR()}
+if(st.i>=st.L.length){const n=st.L.length,g=n-st.miss.length;if(!st.retry&&g>(best[k]||0)){best[k]=g;keep();setsR()}st.sh=null;
 const nx={a:'b',b:'c',c:'d'}[k];put(z,`<div class="ctr"><div class="ic" style="width:5rem;height:5rem">${icSvg(st.miss.length?'party':'trophy')}</div><h2>${st.miss.length?'做完了！':'全部答對！'}</h2><p>第一次就答對 ${g} 題，一󠇡共 ${n} 題。</p><div class="row" style="justify-content:center">${st.miss.length?`<button class="big" id="mis">${ic('pencil')}再練答錯的 ${st.miss.length} 題</button>`:''}<button id="aga">${ic('retry')}全部再做一󠇡次</button>${nx?`<button id="nx">${ic('next')}下一󠇢種：${Q[nx].t}</button>`:''}</div></div>`);
 $('#mis')&&($('#mis').onclick=()=>begin(k,st.miss));$('#aga').onclick=()=>begin(k);nx&&($('#nx').onclick=()=>begin(nx));return}
-const q=Q[k].q[st.L[st.i]];st.t=0;st.done=false;
+const q=Q[k].q[st.L[st.i]];const sv=st.D[st.i];delete st.D[st.i];if(sv&&(sv.done||sv.mode===mode)){z.replaceChildren(...sv.n);st.t=sv.t;st.done=sv.done;st.sh=st.i;zy(z);nav();return}
+st.t=sv?sv.t:0;st.done=false;
 const TI={a:'加上哪個󠇡部首，才合乎意思󠇢？',b:'哪個󠇡字填進去才對？',c:'有一󠇡個󠇡字寫錯了，把它點出來。',d:'讀一󠇢讀，想一󠇢想。'}[k];
 const sayT=k==='b'?S(q[0]).replace(/＿+/g,'，空󠇡格，'):q[0];
-let h=`<div class="row hd"><h2>${TI}</h2><span>第 ${st.i+1} 題，共 ${st.L.length} 題</span></div><div class="prog"><i style="width:${st.i/st.L.length*100}%"></i></div>`;
+let h=`<div class="qn" id="qn" role="group" aria-label="跳到第幾題"></div><div class="row hd"><h2>${TI}</h2><span>第 ${st.i+1} 題，共 ${st.L.length} 題</span></div><div class="prog"><i style="width:${st.i/st.L.length*100}%"></i></div>`;
 if(k==='b')h+=`<div class="row" style="margin-bottom:.6rem"><button data-m="pick" aria-pressed="${mode==='pick'}">${ic('target')}用選的</button><button data-m="write" aria-pressed="${mode==='write'}">${ic('pencil')}用寫的</button></div>`;
 if(k!=='c')h+=`<div class="sen" style="padding:0">${spk(sayT)}<p class="q">${k==='b'?q[0].replace(/＿/g,'<span class="bl">　</span>'):zt(q[0])}</p></div>`;
 if(k==='a')h+=`<p class="big2 ctr pl" id="eq" style="line-height:1.4;font-size:2.4rem;margin:.6rem 0">${({b:`<span class="vs"><span>喬</span><span class="bl">？</span></span>`,t:`<span class="vs"><span class="bl">？</span><span>喬</span></span>`,r:`喬＋<span class="bl">？</span>`})[POS[S(q[1])]]||`<span class="bl">？</span>＋喬`}</p><div class="ops r">${q[3].map(r=>`<button data-o="${S(r)}"><span class="pl">${S(r)}</span><small>${RN[S(r)]||''}</small></button>`).join('')}</div>`;
 if(k==='b')h+=mode==='pick'?`<div class="ops">${q[2].map(c=>`<button data-o="${S(c)}">${c}</button>`).join('')}</div>`:`<div class="pad"><canvas id="cv2" aria-label="手寫區"></canvas><div class="col" id="wc"><p>在格子󠇡裡寫出要填的字。</p><button id="w1">${ic('retry')}擦掉重󠇡寫</button><button class="big" id="w2">${ic('ok')}寫好了，看答案</button></div></div>`;
 if(k==='c')h+=`<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${spk(q[0])}<div class="fc" style="margin:0">${[...q[0].matchAll(/(.)([\u{E01E0}-\u{E01EF}]?)/gsu)].map(m=>/[，。]/.test(m[1])?`<span>${m[1]}</span>`:`<button data-f="${m[1]}">${m[0]}</button>`).join('')}</div></div><div id="fix"></div>`;
 if(k==='d')h+=`<div class="ops t">${mix([0,1,2]).map(i=>`<button data-o="${i}">${q[1][i]}</button>`).join('')}</div>`;
-h+=`<div id="fb"></div><div class="row" id="ft"><button id="hint">${ic('bulb')}給我提示</button>${k==='d'?`<button id="rf">${ic('eyes')}看文章</button>`:''}<button class="big" id="go" hidden>${ic('next')}${st.i+1<st.L.length?'下一󠇢題':'看結果'}</button></div>`;
-put(z,h);if(k==='b'&&mode==='write'){const c=S(q[1]),p=pad($('#cv2'),c,false);$('#w1').onclick=p.clear;$('#w2').onclick=()=>{if(p.empty()){tell(0,'先在格子󠇡裡寫寫看。');return}p.lock();put($('#wc'),`<p class="ctr">正確的字</p><div class="ans">${q[1]}</div><p>比一󠇢比，部首和󠇡「喬」都寫對了嗎？</p><button class="big" id="w3">${ic('ok')}我寫對了</button><button id="w4">${ic('retry')}不一󠇡樣，再寫一󠇡次</button>`);$('#w3').onclick=()=>{$('#wc').querySelectorAll('button').forEach(b=>b.remove());win()};$('#w4').onclick=()=>{miss();const f=st.t;ask();st.t=f}}}}
+h+=`<div id="fb"></div><div class="row" id="ft"><button id="hint">${ic('bulb')}給我提示</button>${k==='d'?`<button id="rf">${ic('eyes')}看文章</button>`:''}</div><p id="qm" hidden>${NT}</p><div class="pn"><button id="pv">${ic('prev')}上一󠇢題</button><button id="rs" hidden>${ic('ok')}看結果</button><button id="go">${ic('next')}下一󠇢題</button></div>`;
+put(z,h);st.sh=st.i;nav();if(k==='b'&&mode==='write'){const c=S(q[1]),p=pad($('#cv2'),c,false);$('#w1').onclick=p.clear;$('#w2').onclick=()=>{if(p.empty()){tell(0,'先在格子󠇡裡寫寫看。');return}p.lock();put($('#wc'),`<p class="ctr">正確的字</p><div class="ans">${q[1]}</div><p>比一󠇢比，部首和󠇡「喬」都寫對了嗎？</p><button class="big" id="w3">${ic('ok')}我寫對了</button><button id="w4">${ic('retry')}不一󠇡樣，再寫一󠇡次</button>`);$('#w3').onclick=()=>{$('#wc').querySelectorAll('button').forEach(b=>b.remove());win()};$('#w4').onclick=()=>{miss();const f=st.t;ask();st.t=f}}}}
 const tell=(ok,t)=>put($('#fb'),fb(ok,t));
 const cq=()=>Q[k].q[st.L[st.i]],HI={a:4,b:3,c:4,d:2},EX={a:5,b:4,c:5,d:3};
-function miss(){st.t++;const id=st.L[st.i];if(!st.miss.includes(id))st.miss.push(id)}
-function win(gave){const q=cq();st.done=true;$('#hint').hidden=true;$('#go').hidden=false;
+function miss(){st.t++;const id=st.L[st.i];if(!st.miss.includes(id))st.miss.push(id);nav()}
+function win(gave){const q=cq();st.done=true;$('#hint').hidden=true;st.fin.add(st.i);
 if(k==='a'){const c=S(q[1]);put($('#eq'),cw(c,`<svg class="g" viewBox="0 -880 1000 1000" aria-hidden="true">${gl(c,'currentColor','var(--key)')}</svg>`)+'<span class="cap">點一󠇢點這個󠇡字，聽聽它的音。</span>');tell(!gave,`${gave?'答案是':'答對了！'}「${q[1]}」。${zt(q[5]||by(c).d+by(c).k)}`)}
 else{if(k==='b')$$('#quiz .bl').forEach(b=>{b.classList.add('f');put(b,q[1])});tell(!gave,zt((gave?'看正確答案。':'答對了！')+q[EX[k]]))}
-$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'})}
+nav();$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'})}
 $('#lian').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){begin(b.dataset.k);return}if(b.dataset.m){mode=b.dataset.m;ask();return}
-if(b.id==='go'){st.i++;ask();$('#sets').scrollIntoView({block:'start'});return}if(b.id==='hint'){tell(0,cq()[HI[k]]);return}
+if(b.dataset.j!==undefined){if(+b.dataset.j!==st.i)jump(+b.dataset.j);return}if(b.id==='pv'||b.id==='go'||b.id==='rs'){jump(b.id==='pv'?st.i-1:b.id==='rs'||st.i===st.L.length-1?st.L.length:st.i+1);return}if(b.id==='hint'){tell(0,cq()[HI[k]]);return}
 if(b.id==='rf'){const r=$('#ref');r.hidden=!r.hidden;if(!r.hidden){put(r,`<h2>老街上的花轎</h2>`+A.map((s,i)=>`<p>${i+1}、${M(s)}</p>`).join(''));r.scrollIntoView({block:'nearest'})}return}
 if(st.done)return;const q=cq();
 if(b.dataset.f){if(b.dataset.f===S(q[1])){$$('.fc button').forEach(x=>x.disabled=x!==b);b.classList.add('no');$('#fb').innerHTML='';put($('#fix'),`<h3>找到了！應該改成哪個󠇡字？</h3><div class="ops">${q[3].map(c=>`<button data-o="${S(c)}">${c}</button>`).join('')}</div>`);$('#fix').scrollIntoView({block:'nearest'})}else if($('#fix').innerHTML==='')tell(0,'這個󠇡字沒有錯。先找有「喬」的字，再想意思󠇢。');return}
