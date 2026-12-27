@@ -12,6 +12,9 @@ button[aria-pressed="true"] .ic svg,:root[data-contrast="high"] .ic svg{backgrou
 
 .spk svg,.say svg{width:80%!important;height:80%!important;background:#fffdf8;border-radius:50%;padding:3px}
 [hidden]{display:none!important}
+.doclist{display:grid;gap:12px;margin-top:12px}.doclist .btn{width:100%;font-size:1.05rem;text-decoration:none;box-sizing:border-box}.doclist .btn svg{width:2.2rem;height:2.2rem;flex:none}
+.modes .mode.dl{grid-column:1/-1;justify-content:center}
+html.zy #docDlg,html.zy #docDlg .shw{font-family:var(--font-zy)}html.zy #docDlg .btn{font-family:var(--font-zy);line-height:1.9}
 </style></head><body>
 <meta charset="utf-8">
 <title>國語遊戲</title>
@@ -810,6 +813,7 @@ function renderNav(){
     b.innerHTML=`<span class="bib" aria-hidden="true">${s.bib}</span><span class="ln"><span>${s.name}</span><small>${sub}</small></span>`; b.onclick=()=>go(s.id, s.modes[0]); L.append(b); });
   const M=$('#modes'); M.innerHTML='';
   state.sec.modes.forEach(m=>{ const b=document.createElement('button'); b.className='mode'; b.type='button'; b.setAttribute('aria-pressed',String(m===state.mode)); b.innerHTML=MICON[m]+MODES[m].name; b.onclick=()=>go(state.sec.id,m); M.append(b); });
+  const dk=docKind(); if(dk){ const b=document.createElement('button'); b.className='mode dl'; b.type='button'; b.id='dlBtn'; b.setAttribute('aria-haspopup','dialog'); b.innerHTML=PAPER+dk.name; b.onclick=()=>docOpen(dk); M.append(b); }
 }
 const TIMERS=new Set(); function later(fn,ms){ const t=setTimeout(()=>{ TIMERS.delete(t); fn(); },ms); TIMERS.add(t); return t; } function clearTimers(){ TIMERS.forEach(clearTimeout); TIMERS.clear(); }
 function openLesson(id,sid,mode){ CUR=LIB.find(l=>l.id===id)||LIB[0]; loadPack(CUR); renderLessonBar(); go(sid||state.sec.id,mode||state.mode); }
@@ -1324,6 +1328,16 @@ function sfill(st){ const all=exAll().filter(e=>e.key); if(!all.length) return n
       b.onclick=()=>{ const ok=o===e.key; if(answer(ok,b)){ b.classList.add('ok'); q.innerHTML=zhKey(e,e.key,'fill'); speak(e.t); } else if(!ok){ b.classList.add('no'); b.disabled=true; } }; opts.append(b); });
     box.append(opts); if(first) later(()=>speak('h_sfill'),300); }); }
 
+// ---------- 下載學習單、句型卡（data/docs.json：課號→{w:[[按鈕字,檔名]…], s:[…]}；檔案放 docs/，沒有檔案的課不顯示按鈕） ----------
+let DOCS={};
+const PAPER='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h18l9 9v29H11z" fill="#fff" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="#9fd3f5" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round"/><path d="M17 23h14M17 30h14" stroke="#3b2a25" stroke-width="3" stroke-linecap="round"/></svg>';
+function docKind(){ if(!CUR||CUR.zy) return null; const d=DOCS[CUR.id]||{}, c=state.sec.id==='c', l=c?d.s:d.w; return l&&l.length?{name:c?'下載句型卡':'下載學習單',list:l}:null; }
+function docOpen(k){ let d=$('#docDlg'); if(!d){ d=document.createElement('dialog'); d.className='share'; d.id='docDlg'; d.setAttribute('aria-labelledby','docT'); document.body.append(d); }
+  d.innerHTML=`<h2 id="docT">${k.name}</h2><p class="shw">第${CUR.no}課 ${CUR.title}</p><div class="doclist"></div>`; const box=d.querySelector('.doclist');
+  k.list.forEach(([t,f])=>{ const a=document.createElement('a'); a.className='btn'; a.href='docs/'+encodeURIComponent(f); a.download=f; a.innerHTML=PAPER+'<span></span>'; a.lastChild.textContent=t; box.append(a); });
+  const c=document.createElement('button'); c.type='button'; c.className='btn main'; c.textContent='關閉'; c.onclick=()=>{ try{ d.close(); }catch(e){ d.removeAttribute('open'); } const b=$('#dlBtn'); if(b) b.focus(); }; box.append(c);
+  try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } }
+
 // ---------- 分享練習（連結＋QR） ----------
 const BASE='https://shiuerong.github.io/guoyu/';
 function shareOpen(){ const url=BASE+'#'+CUR.id+'_'+state.sec.id+'_'+state.mode; const d=$('#shareDlg');
@@ -1336,7 +1350,8 @@ $('#shCopy').onclick=async()=>{ const u=$('#shUrl'); let ok=false; try{ await na
 // ---------- 開始 ----------
 async function start(){
   if(!LIB.length){ const d=await (await fetch('data/lessons.json?v='+AV)).json(); LIB=d.lessons; (d.audio||[]).forEach(a=>AUDIO.add(a)); DATARULES=(d.zyrules||[]).slice().sort((a,b)=>b[0].length-a[0].length).reverse();
-    try{ PICS=await (await fetch('data/pics.json?v='+AV)).json(); }catch(e){ PICS={}; } }
+    try{ PICS=await (await fetch('data/pics.json?v='+AV)).json(); }catch(e){ PICS={}; }
+    try{ const r=await fetch('data/docs.json',{cache:'no-cache'}); if(r.ok) DOCS=await r.json(); }catch(e){} }
   try{ Object.assign(PICS, JSON.parse(store.get('eng.previewPics')||'{}')); }catch(e){}
   try{ const pv=JSON.parse(store.get('eng.preview')||'[]'); pv.forEach(l=>{ const i=LIB.findIndex(x=>x.id===l.id); if(i>=0) LIB[i]=l; else LIB.push(l); }); }catch(e){}
   const h=decodeURIComponent(location.hash.slice(1)); if(h==='import'){ importPage(); return; }
