@@ -813,7 +813,7 @@ function renderNav(){
     b.innerHTML=`<span class="bib" aria-hidden="true">${s.bib}</span><span class="ln"><span>${s.name}</span><small>${sub}</small></span>`; b.onclick=()=>go(s.id, s.modes[0]); L.append(b); });
   const M=$('#modes'); M.innerHTML='';
   state.sec.modes.forEach(m=>{ const b=document.createElement('button'); b.className='mode'; b.type='button'; b.setAttribute('aria-pressed',String(m===state.mode)); b.innerHTML=MICON[m]+MODES[m].name; b.onclick=()=>go(state.sec.id,m); M.append(b); });
-  const dk=docKind(); if(dk){ const b=document.createElement('button'); b.className='mode dl'; b.type='button'; b.id='dlBtn'; b.setAttribute('aria-haspopup','dialog'); b.innerHTML=PAPER+dk.name; b.onclick=()=>docOpen(dk); M.append(b); }
+  docKinds().forEach(dk=>{ const b=document.createElement('button'); b.className='mode dl'; b.type='button'; b.setAttribute('aria-haspopup','dialog'); b.innerHTML=PAPER+dk.name; b.onclick=()=>docOpen(dk,b); M.append(b); });
 }
 const TIMERS=new Set(); function later(fn,ms){ const t=setTimeout(()=>{ TIMERS.delete(t); fn(); },ms); TIMERS.add(t); return t; } function clearTimers(){ TIMERS.forEach(clearTimeout); TIMERS.clear(); }
 function openLesson(id,sid,mode){ CUR=LIB.find(l=>l.id===id)||LIB[0]; loadPack(CUR); renderLessonBar(); go(sid||state.sec.id,mode||state.mode); }
@@ -1328,14 +1328,14 @@ function sfill(st){ const all=exAll().filter(e=>e.key); if(!all.length) return n
       b.onclick=()=>{ const ok=o===e.key; if(answer(ok,b)){ b.classList.add('ok'); q.innerHTML=zhKey(e,e.key,'fill'); speak(e.t); } else if(!ok){ b.classList.add('no'); b.disabled=true; } }; opts.append(b); });
     box.append(opts); if(first) later(()=>speak('h_sfill'),300); }); }
 
-// ---------- 下載學習單、句型卡（data/docs.json：課號→{w:[[按鈕字,檔名]…], s:[…]}；檔案放 docs/，沒有檔案的課不顯示按鈕） ----------
+// ---------- 下載學習單、句型卡（data/docs.json：課號→{w:一課一份學習單（三區都有）[[按鈕字,檔名]…], s:句型卡（只在句型區）[…]}；檔案放 docs/，沒有檔案的課不顯示按鈕） ----------
 let DOCS={};
 const PAPER='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h18l9 9v29H11z" fill="#fff" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="#9fd3f5" stroke="#3b2a25" stroke-width="3" stroke-linejoin="round"/><path d="M17 23h14M17 30h14" stroke="#3b2a25" stroke-width="3" stroke-linecap="round"/></svg>';
-function docKind(){ if(!CUR||CUR.zy) return null; const d=DOCS[CUR.id]||{}, c=state.sec.id==='c', l=c?d.s:d.w; return l&&l.length?{name:c?'下載句型卡':'下載學習單',list:l}:null; }
-function docOpen(k){ let d=$('#docDlg'); if(!d){ d=document.createElement('dialog'); d.className='share'; d.id='docDlg'; d.setAttribute('aria-labelledby','docT'); document.body.append(d); }
+function docKinds(){ if(!CUR||CUR.zy) return []; const d=DOCS[CUR.id]||{}; return [['下載學習單',d.w],['下載句型卡',state.sec.id==='c'&&d.s]].filter(x=>x[1]&&x[1].length).map(([name,list])=>({name,list})); }
+function docOpen(k,from){ let d=$('#docDlg'); if(!d){ d=document.createElement('dialog'); d.className='share'; d.id='docDlg'; d.setAttribute('aria-labelledby','docT'); document.body.append(d); }
   d.innerHTML=`<h2 id="docT">${k.name}</h2><p class="shw">第${CUR.no}課 ${CUR.title}</p><div class="doclist"></div>`; const box=d.querySelector('.doclist');
   k.list.forEach(([t,f])=>{ const a=document.createElement('a'); a.className='btn'; a.href='docs/'+encodeURIComponent(f); a.download=f; a.innerHTML=PAPER+'<span></span>'; a.lastChild.textContent=t; box.append(a); });
-  const c=document.createElement('button'); c.type='button'; c.className='btn main'; c.textContent='關閉'; c.onclick=()=>{ try{ d.close(); }catch(e){ d.removeAttribute('open'); } const b=$('#dlBtn'); if(b) b.focus(); }; box.append(c);
+  const c=document.createElement('button'); c.type='button'; c.className='btn main'; c.textContent='關閉'; c.onclick=()=>{ try{ d.close(); }catch(e){ d.removeAttribute('open'); } from.focus(); }; box.append(c);
   try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } }
 
 // ---------- 分享練習（連結＋QR） ----------
