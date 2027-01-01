@@ -160,7 +160,7 @@ details p{margin:8px 0}
     <div class="fs size" role="group" aria-label="字的大小"><button data-z="0.9" style="font-size:13px" aria-label="字小一點">A</button><button data-z="1" style="font-size:17px" aria-label="字標準">A</button><button data-z="1.2" style="font-size:22px" aria-label="字最大">A</button></div>
     <button class="btn" id="zyBtn" aria-pressed="false">注音</button>
     <button class="btn" id="autoV" aria-pressed="true">朗讀：開</button>
-    <div class="fs rate" role="group" aria-label="朗讀速度"><span class="lab">語速</span><button data-rate="0.6" aria-label="語速慢">慢</button><button data-rate="1" aria-label="語速快一點">快</button></div>
+    <div class="fs rate" role="group" aria-label="朗讀速度"><span class="lab">語速</span><button data-rate="0.85" aria-label="語速慢">慢</button><button data-rate="1" aria-label="語速快一點">快</button></div>
     <button class="btn" id="voiceBtn" hidden>換聲音</button>
   </div>
   <div class="voicemsg" id="vmsg" hidden></div>
@@ -330,7 +330,7 @@ details p{margin:8px 0}
 const $=s=>document.querySelector(s);
 /* ---------- 朗讀（中文・臺灣） ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let AUTO=store.get("bz.auto")!=="0",RATE=store.get("bz.rate")==="1"?1:0.6,tw=null,twList=[];
+let AUTO=store.get("bz.auto")!=="0",RATE=store.get("bz.rate")==="1"?1:0.85,tw=null,twList=[];
 /* 只用中文（臺灣）聲音；和薛老師的教室同一套挑選方式，可換聲音並記住上次選的 */
 const TW_NAME=/Taiwan|臺灣|台灣|HsiaoChen|HsiaoYu|Yating|Mei-?Jia|Hanhan|Zhiwei|YunJhe/i;
 const NOT_TW=/zh[-_](CN|HK|SG|MO)|cmn[-_]CN|yue|Hans|China|Mainland|普通话|Hong ?Kong|粤|粵|Xiaoxiao|Yunxi|Yunyang|Xiaoyi|Tingting|Sinji|Liang/i;
@@ -338,20 +338,44 @@ function pickVoice(){if(!("speechSynthesis" in window))return;const vs=speechSyn
   const c=vs.filter(v=>(/^zh[-_]TW$/i.test(v.lang)||TW_NAME.test(v.name))&&!NOT_TW.test(v.lang+" "+v.name));
   const sc=v=>(/HsiaoChen|HsiaoYu|Yating|Mei-?Jia|Hanhan|female|女/i.test(v.name)?6:0)-(/female/i.test(v.name)?0:(/Zhiwei|YunJhe|male|男/i.test(v.name)?6:0))+(/Natural|Online|Neural/i.test(v.name)?4:0)+(/Google/i.test(v.name)?2:0);
   twList=c.sort((a,b)=>sc(b)-sc(a));const saved=store.get("bz.voice");tw=twList.find(v=>v.name===saved)||twList[0]||null;voiceBadge();}
-function voiceBadge(){const b=document.getElementById("voiceBtn");if(!b)return;b.hidden=!twList.length;if(tw)b.textContent="換聲音 "+(twList.indexOf(tw)+1)+"/"+twList.length;}
+function voiceBadge(){const b=document.getElementById("voiceBtn");if(!b)return;b.hidden=!auFail||!twList.length;if(tw)b.textContent="換聲音 "+(twList.indexOf(tw)+1)+"/"+twList.length;}
 if("speechSynthesis" in window){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}setTimeout(pickVoice,1500)}
 /* 動詞「數」（ㄕㄨˇ）：語音引擎常唸成名詞的ㄕㄨˋ，朗讀時改用同音字「暑」 */
 function verbShu(t){
   return t.replace(/(往前|往回|往後|再|開始|10 ?個 ?)數(?![線字學量])/g,"$1暑")
           .replace(/數(?=一數|數看|幾)/g,"暑").replace(/(數一|暑一)數/g,"$1暑").replace(/數一暑/g,"暑一暑");
 }
-function speak(text){
+/* 預錄臺灣女聲（zh-TW-HsiaoChenNeural）：au/ui.json 是「文字片段:編號」，檔案在 au/t/編號.mp3；三位數以上的數字在 au/n/數字.mp3。
+   把片段的 mp3 接成一段來放；沒錄到或載入失敗時，才用裝置的臺灣語音，這時才出現「換聲音」 */
+/* 朗讀文字 → 片段：三位數以上的數字另外錄（au/n/），其餘文字整段錄（au/ui.json） */
+const auTxt=t=>String(t).replace(/[\u{E0100}-\u{E01EF}]/gu,"").replace(/×/g,"乘以").replace(/[＝=]/g,"等於").replace(/[★☆「」\s　]/g,"").replace(/＋/g,"加").replace(/−/g,"減").replace(/([？！])。/g,"$1");
+const auN=t=>t.replace(/^[，。：？！、…]+|[，。：？！、…]+$/g,"");
+function auParts(t){const o=[];auTxt(t).split(/(\d{3,})/).forEach(x=>{if(!x)return;if(/^\d/.test(x)){o.push(x);return}
+  const k=auN(x);if(!k){o.push("_");return}if(/^[，。：？！、…]/.test(x)&&o.length)o.push("_");o.push(k);if(/[，。：？！、…]$/.test(x))o.push("_")});while(o[o.length-1]==="_")o.pop();return o}
+const AUV="20270101",AUC=new Map(),auEl=new Audio();let AUI=null,AUIP=null,auRun=0,auFail=false,auUrl=null;
+const auUi=()=>AUIP=AUIP||fetch("au/ui.json?v="+AUV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{AUI=d}).catch(e=>{AUIP=null;throw e});
+const auGet=f=>{if(!AUC.has(f))AUC.set(f,fetch("au/"+f+".mp3?v="+AUV).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{AUC.delete(f);throw e}));return AUC.get(f)};
+auUi().catch(()=>{});
+/* iPad 要在手指點一下時先播一次（無聲），之後載入完的聲音才放得出來 */
+document.addEventListener("pointerdown",()=>{if(!auEl.src){auEl.src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";auEl.play().catch(()=>{})}},{capture:true,once:true});
+function auStop(){auRun++;auEl.pause();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+async function speak(text){
+  auStop();const run=auRun,ps=auParts(text);if(!ps.length)return;
+  try{
+    await auUi();if(run!==auRun)return;
+    const bufs=await Promise.all(ps.map(x=>{if(/^\d/.test(x))return auGet("n/"+x);if(AUI[x]==null)throw new Error("沒有錄音："+x);return auGet("t/"+AUI[x])}));if(run!==auRun)return;
+    if(auUrl)URL.revokeObjectURL(auUrl);auUrl=URL.createObjectURL(new Blob(bufs,{type:"audio/mpeg"}));
+    auEl.src=auUrl;auEl.preservesPitch=true;auEl.defaultPlaybackRate=auEl.playbackRate=RATE;
+  }catch(e){if(run===auRun){(window._miss=window._miss||[]).push(String(text));auFail=true;voiceBadge();speakDev(text)}return}
+  auEl.play().catch(()=>{});
+}
+function speakDev(text){
   if(!("speechSynthesis" in window))return;if(!tw)pickVoice();
   if(!tw){const m=$("#vmsg");m.hidden=false;m.textContent="這台裝置還沒有「中文（台灣）」語音。iPad：設定 → 輔助使用 → 語音內容 → 聲音 → 中文（臺灣）；Windows：設定 → 時間與語言 → 語音 → 新增語音 → 中文（台灣）。新增後重新打開網頁。";return}
-  const t=verbShu(String(text).replace(/[\u{E0100}-\u{E01EF}]/gu,"")).replace(/×/g,"乘以").replace(/[＝=]/g,"等於").replace(/[→]/g,"，").replace(/[★☆]/g,"").replace(/＋/g,"加").replace(/−/g,"減");
+  const run=auRun,t=verbShu(String(text).replace(/[\u{E0100}-\u{E01EF}]/gu,"")).replace(/×/g,"乘以").replace(/[＝=]/g,"等於").replace(/[→]/g,"，").replace(/[★☆]/g,"").replace(/＋/g,"加").replace(/−/g,"減");
   /* iPad 上 cancel 後立刻 speak，有時會忽略語速；先停掉、隔一下再唸 */
   let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel()}catch(e){}
-  const go=()=>{const u=new SpeechSynthesisUtterance(t);u.voice=tw;u.lang=tw.lang||"zh-TW";u.rate=RATE;u.pitch=1;speechSynthesis.speak(u)};
+  const go=()=>{if(run!==auRun)return;const u=new SpeechSynthesisUtterance(t);u.voice=tw;u.lang=tw.lang||"zh-TW";u.rate=RATE;u.pitch=1;speechSynthesis.speak(u)};
   if(busy)setTimeout(go,120);else go();
 }
 
@@ -703,7 +727,7 @@ function readQ(n){n=String(n);
   if(n==="5")speak($("#q5").textContent+"。"+$("#step5").textContent);
 }
 document.querySelectorAll(".spk").forEach(b=>b.onclick=()=>{userActed=true;readQ(b.dataset.read)});
-$("#autoV").onclick=()=>{AUTO=!AUTO;store.set("bz.auto",AUTO?"1":"0");syncBar();if(AUTO)speak("朗讀打開了")};
+$("#autoV").onclick=()=>{AUTO=!AUTO;store.set("bz.auto",AUTO?"1":"0");syncBar();if(AUTO)speak("朗讀打開了");else auStop()};
 document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{RATE=parseFloat(b.dataset.rate);store.set("bz.rate",String(RATE));syncBar();speak(RATE<1?"我會慢慢唸，一個字一個字唸清楚。":"我用快一點的速度唸。")});
 function syncBar(){$("#autoV").textContent="朗讀："+(AUTO?"開":"關");$("#autoV").setAttribute("aria-pressed",AUTO);
   document.querySelectorAll("[data-rate]").forEach(b=>b.setAttribute("aria-pressed",parseFloat(b.dataset.rate)===RATE))}
@@ -711,7 +735,7 @@ syncBar();
 function setZ(z){document.documentElement.style.setProperty("--fs",Math.round(17*parseFloat(z))+"px");document.querySelectorAll(".fs.size button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.z===String(z))));store.set("bz.z",String(z))}
 document.querySelectorAll(".fs.size button").forEach(b=>b.onclick=()=>setZ(b.dataset.z));
 setZ(store.get("bz.z")||"1");
-$("#voiceBtn").onclick=()=>{if(!twList.length)return;if(twList.length<2){oneVoiceTip();return;}tw=twList[(twList.indexOf(tw)+1)%twList.length];store.set("bz.voice",tw.name);voiceBadge();speak("你好，我是這個聲音。")};
+$("#voiceBtn").onclick=()=>{if(!twList.length)return;if(twList.length<2){oneVoiceTip();return;}tw=twList[(twList.indexOf(tw)+1)%twList.length];store.set("bz.voice",tw.name);voiceBadge();auStop();speakDev("你好，我是這個聲音。")};
 /* 從薛老師的教室開某一關：網址後面加 #s1～#s6（照畫面上的關卡編號） */
 (function(){const m=/^#s([1-6])$/.exec(location.hash||"");if(m){const id={1:"1",2:"2",3:"2b",4:"3",5:"4",6:"5"}[m[1]];const b=document.querySelector(`.tab[data-s="${id}"]`);if(b)b.click()}})();
 /* 紙本學習單連結 */
