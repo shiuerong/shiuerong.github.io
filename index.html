@@ -2374,7 +2374,7 @@ const NOT_TW=/zh[-_](CN|HK|SG|MO)|cmn[-_]CN|yue|Hans|China|Mainland|普通话|Ho
 let tw=null, tried=false, twList=[];
 // 預錄臺灣女聲：au.json，{朗讀文字:mp3的base64}。新增或改課卡名稱、段落名稱要補錄，並更新 AUV。
 // 沒錄到或載入失敗時才用裝置的臺灣語音，這時才出現「換聲音」
-const AUV='43618582', auEl=new Audio(); let AU=null, auFail=false, auRun=0;
+const AUV='20270101', auEl=new Audio(); let AU=null, auFail=false, auRun=0;
 const auMiss=()=>{ if(!auFail){ auFail=true; inappTip(document.getElementById('voiceMsg')); badge(); } };
 const auLoad=()=>fetch('au.json?v='+AUV).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ AU=d; }).catch(()=>{ AU={}; });
 const auReady=auLoad();

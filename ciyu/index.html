@@ -745,7 +745,7 @@ function go(di){ const p=cur(); let k=S.k+di, i=S.i;
   S.i=i; S.k=k; save(); reset(); render(); window.scrollTo(0,0); }
 // 朗讀：預錄臺灣女聲，每課兩包 au/課號-c.json（相似相反）、au/課號-p.json（理解語詞、選詞填寫），{朗讀文字:mp3的base64}
 // 沒錄到或載入失敗時才用裝置的國語（臺灣）語音，這時才出現「換聲音」
-const AUV='20270101',AU={},AUP={},auEl=new Audio(); let auTok=0, auFail=false;
+const AUV='20270101b',AU={},AUP={},auEl=new Audio(); let auTok=0, auFail=false;
 const auKey=()=>LESSONS[S.L].id+(S.mode==='ciyu'?'-c':'-p');
 const auLoad=k=>AUP[k]=AUP[k]||fetch('au/'+k+'.json?v='+AUV).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ AU[k]=d; }).catch(()=>{ delete AUP[k]; auFail=true; vBadge(); });
 function auPre(){ const k=auKey(), o=k.replace(/-(c|p)$/,(m,x)=>x==='c'?'-p':'-c'); auLoad(k).then(()=>auLoad(o)); }
